@@ -6,6 +6,8 @@ $esc       = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES,
 $baseEsc   = $esc($baseUrl);
 $canonical = $siteUrl . $baseUrl . '/puzzles';
 $island    = ['base' => $baseUrl, 'bands' => $bands, 'page' => Puzzles::PAGE];
+$lowest    = array_key_first($bands);
+$highest   = array_key_last($bands) + Puzzles::BAND;
 ob_start();
 ?>
 <article class="puzzles">
@@ -48,7 +50,7 @@ ob_start();
         <h2>Puzzles without a daily limit</h2>
         <p>The puzzles come from the <a href="https://database.lichess.org/#puzzles" rel="noopener">Lichess puzzle database</a>,
             which Lichess builds from real games and releases into the public domain. This page uses
-            puzzles that players liked and that many have tried, rated from 400 to almost 3000.</p>
+            puzzles that players liked and that many have tried, rated from <?= $lowest ?> to <?= $highest ?>.</p>
         <p>Every day there are also two short games: <a href="<?= $baseEsc ?>/games/guess-the-rating">guess the rating</a>
             and <a href="<?= $baseEsc ?>/games/guess-the-opening">guess the opening</a>.</p>
     </section>

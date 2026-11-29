@@ -16,7 +16,8 @@ The statistics come from the Lichess opening explorer and masters database, cach
 - [How to play against popular openings](https://chesscodex.org/how-to-play-against): the answer that scores best against each of the described openings, the most played one and Stockfish's choice
 - [Chess opening trends](https://chesscodex.org/opening-trends): the openings played more and less than in 2016, by their share of Lichess games each year; every popular line's page has its own year-by-year chart
 - [Chess opening trainer](https://chesscodex.org/train): practise the moves of an opening from memory, with the replies played for you and spaced-repetition review; every line's page has its own trainer
-- [Daily chess games](https://chesscodex.org/games): a daily quiz that plays five openings' moves and asks for each one's name, with more games from the Lichess open database
+- [Daily chess games](https://chesscodex.org/games): two daily games, guessing the rating of five Lichess games and naming five openings from their moves, with points for close answers
+- [Chess puzzles](https://chesscodex.org/puzzles): tactics from the Lichess puzzle database with no daily limit, picked to match the solver's puzzle rating
 - [About](https://chesscodex.org/about): who made it, where the data comes from, privacy
 
 ## Opening pages
