@@ -66,7 +66,7 @@ final class Routes
      * trainer with the description file.
      */
     private const TEMPLATE_CHANGED = [
-        'pages'    => '2026-10-13',   // home: first moves with their shares; /opening-trends in the nav
+        'pages'    => '2026-11-29',   // Games in the nav and footer; /games, the daily games, /puzzles
         'eco'      => '2026-10-08',   // specific ECO labels, the /eco explainer
         'openings' => '2026-10-21',   // the description's lead under the title, the description above the answers
     ];
@@ -143,6 +143,10 @@ final class Routes
         $add('pages', $base . '/search', $hubs);   // the opening identifier
         $add('pages', $base . '/train', $hubs);    // the opening trainer, and its indexed pages
         foreach (Opening::described() as $d) $add('pages', $base . '/train/' . $d['slug'], max($hubs, $described((string) $d['slug'])));
+        $add('pages', $base . '/games', $hubs);
+        $add('pages', $base . '/games/guess-the-opening', $hubs);
+        if (RatingGames::count() > 0) $add('pages', $base . '/games/guess-the-rating', $hubs);
+        if (Puzzles::bands()) $add('pages', $base . '/puzzles', $hubs);
         $add('pages', $base . '/about', $hubs);
         foreach (array_keys(Opening::allAlphabetical()) as $letter) {
             if (preg_match('/^[A-Z]$/', (string) $letter)) $add('pages', $base . '/openings/letter/' . strtolower((string) $letter), $hubs);
@@ -299,6 +303,46 @@ final class Routes
         if ($opening === null) { $render404('No opening matches that URL.'); return; }
         $lines = array_slice(Opening::withContinuations($opening), 0, 300);
         require __DIR__ . '/../templates/train.php';
+    }
+
+    /** /games — the daily games and the puzzles. */
+    public static function games(): void
+    {
+        global $baseUrl, $siteUrl;
+        $day        = Games::dayNumber();
+        $hasRating  = RatingGames::count() > 0;
+        $hasPuzzles = Puzzles::bands() !== [];
+        require __DIR__ . '/../templates/games.php';
+    }
+
+    /** /games/guess-the-rating[?day=N] — guess the players' rating in five Lichess games. */
+    public static function guessRating(): void
+    {
+        global $baseUrl, $siteUrl, $render404;
+        $today = Games::dayNumber();
+        $day   = Games::requestedDay($_GET['day'] ?? null, $today);
+        $games = RatingGames::forDay($day);
+        if (!$games) { $render404('This game has no games to show yet.'); return; }
+        require __DIR__ . '/../templates/guess_rating.php';
+    }
+
+    /** /games/guess-the-opening[?day=N] — name five lines from their moves. */
+    public static function guessOpening(): void
+    {
+        global $baseUrl, $siteUrl;
+        $today     = Games::dayNumber();
+        $day       = Games::requestedDay($_GET['day'] ?? null, $today);
+        $questions = Games::openingQuiz($day);
+        require __DIR__ . '/../templates/guess_opening.php';
+    }
+
+    /** /puzzles — puzzles from the Lichess database, without a daily limit. */
+    public static function puzzles(): void
+    {
+        global $baseUrl, $siteUrl, $render404;
+        $bands = Puzzles::bands();
+        if (!$bands) { $render404('The puzzles are not loaded yet.'); return; }
+        require __DIR__ . '/../templates/puzzles.php';
     }
 
     /** /repertoire — the lines saved with "+ Repertoire" (kept in the browser). */

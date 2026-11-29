@@ -125,6 +125,8 @@ codex_openings              ← 3,690 rows, the canonical opening list
 codex_stats_cache            ← Lichess explorer results per position (fen_hash PK)
 codex_level_stats            ← results by rating band + master games (tools/fetch-levels.php)
 codex_year_stats             ← games per year for a line, opening_id 0 = every game (tools/fetch-years.php)
+codex_rating_games           ← "Guess the rating": Lichess games in order of play (tools/import-rating-games.php)
+codex_puzzles                ← /puzzles: Lichess puzzles by 50-point band, random order per band (tools/import-puzzles.php)
 codex_submissions            ← suggested descriptions and problem reports
 codex_opening_lines          ← reserved
 ```
@@ -178,10 +180,14 @@ table is at the top of it.
 /rankings, /best-openings-for-white|black[/<level>], /popular-openings, /gambits, /best-gambits-for-beginners
 /search                             name search + identifier (moves, PGN, FEN)
 /play/<slug>, /train/<slug>         Stockfish (noindex), trainer
+/games                              the daily games and the puzzles
+/games/guess-the-rating, /games/guess-the-opening   daily games (?day=N: an earlier day, noindex)
+/puzzles                            Lichess puzzles without a daily limit
 /repertoire, /about, /random (302)
 /api/search      name / moves / fen lookups (JSON)
 /api/stats       Lichess numbers for an opening (from the cache)
 /api/subtree/<id>, /api/pgn, /api/suggest (POST)
+/api/puzzles     one page of a band's puzzles (JSON, cached a week at the edge)
 /admin/…         behind the admin login
 /robots.txt, /sitemap.xml, /og.php?slug=…[&kind=diagram[&format=webp]]
 ```

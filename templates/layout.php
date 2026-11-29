@@ -203,6 +203,7 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
                     <kbd class="kbd-hint" aria-hidden="true">/</kbd>
                 </a>
                 <a class="nav-train" href="<?= $baseEsc . $esc('/train') ?>" title="Practise an opening's moves from memory"<?= $navAria('/train') ?>>Trainer</a>
+                <a href="<?= $baseEsc . $esc('/games') ?>" title="Daily chess games and puzzles"<?= $navAria('/games') ?>>Games</a>
                 <a href="<?= $baseEsc . $esc('/repertoire') ?>" title="The lines you saved, to drill and download" rel="nofollow"<?= $navAria('/repertoire') ?>>Repertoire</a>
                 <?php if ($adminPending !== null): ?>
                 <a class="admin-link" href="<?= $baseEsc ?>/admin">
@@ -251,6 +252,7 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
                 <?php foreach (Rankings::LABELS as $fPath => $fLabel): ?><a href="<?= $baseEsc . $esc('/' . $fPath) ?>"><?= $esc($fLabel) ?></a>, <?php endforeach; ?>
                 <a href="<?= $baseEsc . $esc('/search') ?>">Opening identifier</a>,
                 <a href="<?= $baseEsc . $esc('/train') ?>">Opening trainer</a>,
+                <a href="<?= $baseEsc . $esc('/games') ?>">Daily chess games</a>,
                 <a href="<?= $baseEsc . $esc('/random') ?>" rel="nofollow">A random opening</a>
             </p>
         </nav>

@@ -232,6 +232,82 @@
     margin: var(--space-3) 0;
 }
 
+/* Games: the hub, Guess the rating, Guess the opening, Puzzles */
+.games-lead { color: var(--fg-soft); max-width: 62ch; }
+.games-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-6);
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.games-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+}
+.games-card h2 { margin-top: 0; font-size: 1.15rem; }
+.games-status { color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+.game-meta { margin: 0; color: var(--muted); font-size: 0.9rem; min-height: 1.4em; }
+.game-btn {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    color: var(--fg);
+    font-size: 0.95rem;
+    transition: border-color 0.1s, background 0.1s;
+}
+.game-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.game-btn.is-primary { background: var(--accent); border-color: var(--accent); color: var(--bg-elevated); font-weight: 600; }
+.game-btn.is-primary:hover { background: var(--accent-hover); }
+.guess-form { display: grid; gap: var(--space-2); }
+.guess-form label { color: var(--fg-soft); font-size: 0.9rem; }
+.guess-value { margin: 0; font-family: var(--font-num); font-size: 1.8rem; font-weight: 600; line-height: 1.2; }
+.guess-row { display: flex; align-items: center; gap: var(--space-2); }
+.guess-row input[type="range"] { flex: 1; min-width: 0; min-height: 2.75rem; margin: 0; accent-color: var(--accent); }
+.guess-row input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.guess-row .game-btn { padding-inline: var(--space-3); font-family: var(--font-num); }
+.game-reveal p { margin: 0 0 var(--space-2); }
+.game-verdict { font-weight: 600; }
+.game-verdict[data-sign="1"],
+.game-delta[data-sign="1"] { color: var(--accent); }
+.game-verdict[data-sign="-1"],
+.game-delta[data-sign="-1"] { color: var(--danger); }
+.game-delta { font-size: 1rem; }
+.score-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.score-table th { text-align: left; font-weight: 500; color: var(--muted); padding-bottom: var(--space-1); }
+.score-table td { padding: 3px 0; border-top: 1px solid var(--border); }
+.score-table td:last-child,
+.score-table th:last-child { text-align: right; font-family: var(--font-num); }
+.quiz-moves { margin: 0; min-height: 3em; font-family: var(--font-moves); color: var(--fg-soft); }
+.quiz-options { list-style: none; padding: 0; margin: 0 0 var(--space-3); display: grid; gap: var(--space-2); }
+.quiz-options button {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    color: var(--fg);
+}
+.quiz-options button:not(:disabled):hover { border-color: var(--accent); background: var(--accent-soft); }
+/* After the answer: the other names fade, the right one and a wrong pick stand out. */
+.quiz-options button:disabled { opacity: 1; cursor: default; color: var(--muted); }
+.quiz-options button.is-right { border: 2px solid var(--accent); background: var(--accent-soft); color: var(--fg); font-weight: 600; }
+.quiz-options button.is-wrong { border: 2px dashed var(--danger); color: var(--fg); }
+.play-sidebar .game-summary h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--fg); }
+.game-summary h2:focus { outline: none; }
+.game-summary-rows { padding-left: 1.4em; font-size: 0.92rem; }
+.game-summary-alltime,
+.game-summary-next { color: var(--muted); font-size: 0.9rem; }
+.game-summary-copy { display: flex; align-items: center; gap: var(--space-3); }
+.game-copied { color: var(--accent); font-size: 0.9rem; }
+
 /* Repertoire */
 .repertoire-side { margin-top: var(--space-5); }
 .repertoire-list li { display: flex; align-items: center; gap: var(--space-2); }

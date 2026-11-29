@@ -23,6 +23,9 @@ Live: <https://chesscodex.org>
 - **Practice** a line from memory with spaced repetition, keep a **repertoire**
   for White and Black, or **play on** from any opening against Stockfish in the
   browser. Repertoire and practice progress stay in the browser.
+- **Games**: two daily games, guessing the rating of five Lichess games and
+  naming five openings from their moves, and chess puzzles with no daily limit
+  that follow a puzzle rating. Scores stay in the browser.
 
 ## Running it locally
 
@@ -47,6 +50,13 @@ work but show no statistics. Results by rating band and master games are
 fetched by a slow background job (`tools/fetch-levels.php`), and the share of
 the games by year by another (`tools/fetch-years.php`); please keep to one
 request at a time — the explorer allows about 20 a minute.
+
+The games of "Guess the rating" and the puzzles come from the
+[Lichess open database](https://database.lichess.org/) (CC0), loaded once
+from the files rather than the API: `tools/import-rating-games.php` (a slice
+of one month's games) and `tools/import-puzzles.php`. Their headers show the
+commands. Without them those two pages answer 404; "Guess the opening" needs
+only the openings.
 
 ## Checks
 

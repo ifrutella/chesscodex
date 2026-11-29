@@ -121,6 +121,24 @@ trait RoutesApi
         echo json_encode($stats);
     }
 
+    /** /api/puzzles?band=1200&page=0 — one page of a rating band's puzzles (Puzzles::page). */
+    public static function apiPuzzles(): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        $band = filter_var($_GET['band'] ?? '', FILTER_VALIDATE_INT);
+        $page = filter_var($_GET['page'] ?? '', FILTER_VALIDATE_INT);
+        $puzzles = is_int($band) && is_int($page) ? Puzzles::page($band, $page) : null;
+        if ($puzzles === null) {
+            http_response_code(404);
+            header('Cache-Control: no-store');
+            echo json_encode(['error' => 'No such page of puzzles']);
+            return;
+        }
+        // A page changes only when the puzzles are loaded again.
+        header('Cache-Control: public, max-age=86400, s-maxage=604800');
+        echo json_encode(['band' => $band, 'page' => $page, 'puzzles' => $puzzles], JSON_UNESCAPED_SLASHES);
+    }
+
     /** /api/pgn?slugs=a,b&side=white — chosen lines as one PGN tree (the repertoire download). */
     public static function apiPgn(): void
     {
