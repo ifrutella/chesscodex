@@ -24,6 +24,7 @@ final class ParserTest extends TestCase
     {
         $this->assertSame('kadas-opening-bucker-gambit', chess_codex_slugify('Kádas Opening: Bücker Gambit'));
         $this->assertSame('reti-opening', chess_codex_slugify('Réti Opening'));
+        $this->assertSame('scandinavian-defense-mieses-kotrc-variation', chess_codex_slugify('Scandinavian Defense: Mieses-Kotrč Variation'));
     }
 
     #[TestDox('canonicalize_pgn strips move numbers and annotations')]

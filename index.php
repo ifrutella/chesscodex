@@ -37,6 +37,12 @@ $render404 = static function (string $reason = '') use ($baseUrl, $siteUrl) {
     $suggestions  = [];
     $failedSlug   = '';
     $rawPath404   = chess_codex_request_path();
+    // A line Lichess renamed or dropped: 301 to where it lives now.
+    if (preg_match('#^' . preg_quote($baseUrl, '#') . '/(openings|play|train)/([a-z0-9-]+)(\.pgn)?/?$#', $rawPath404, $mOld)
+        && ($newSlug = SlugRedirects::target($mOld[2])) !== null) {
+        header('Location: ' . $baseUrl . '/' . $mOld[1] . '/' . $newSlug . ($mOld[3] ?? ''), true, 301);
+        exit;
+    }
     if (preg_match('#/openings/([^/]+)/?$#', $rawPath404, $m404)) {
         $failedSlug = (string) $m404[1];
         try {

@@ -52,6 +52,9 @@ final class SmokeTest extends TestCase
             '//x/api/search'                 => ['//x/api/search?name=naj', 404, ''],
             '/openings/this-does-not-exist'  => ['/openings/this-does-not-exist', 404, 'Did you mean'],
             '/nonsense-page'                 => ['/nonsense-page', 404, 'Page not found'],
+            // A line Lichess renamed (db/redirects.tsv).
+            '/openings/<renamed>'            => ['/openings/indian-defense-budapest-defense', 301, ''],
+            '/openings/<renamed-target>'     => ['/openings/indian-defense-budapest-gambit', 200, 'Budapest Gambit'],
             '/og.php'                        => ['/og.php?slug=sicilian-defense', 200, ''],
         ];
     }

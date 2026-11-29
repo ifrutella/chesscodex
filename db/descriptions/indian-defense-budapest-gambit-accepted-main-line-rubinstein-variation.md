@@ -1,4 +1,4 @@
-The Rubinstein Variation of the [Budapest Gambit](/openings/indian-defense-budapest-defense) is 1.d4 Nf6 2.c4 e5 3.dxe5 Ng4 4.Bf4. It is named after the famous game Rubinstein–Vidmar, Berlin 1918, in which 4.Bf4 was first played. Various authors consider it the most dangerous move for Black. The bishop defends e5, and if Black answers ...Bc5, White can play e3 without blocking the bishop in, unlike in the [4.Nf3 line](/openings/indian-defense-budapest-defense-adler-variation).
+The Rubinstein Variation of the [Budapest Gambit](/openings/indian-defense-budapest-gambit) is 1.d4 Nf6 2.c4 e5 3.dxe5 Ng4 4.Bf4. It is named after the famous game Rubinstein–Vidmar, Berlin 1918, in which 4.Bf4 was first played. Various authors consider it the most dangerous move for Black. The bishop defends e5, and if Black answers ...Bc5, White can play e3 without blocking the bishop in, unlike in the [4.Nf3 line](/openings/indian-defense-budapest-gambit-accepted-main-line-adler-variation).
 
 ### The main line
 

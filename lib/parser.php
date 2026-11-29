@@ -12,7 +12,7 @@ const CHESS_CODEX_TRANSLIT = [
     'é' => 'e',
     'ó' => 'o', 'ö' => 'o', 'ø' => 'o',
     'ü' => 'u',
-    'ć' => 'c',
+    'ć' => 'c', 'č' => 'c',
     '–' => '-',
 ];
 
@@ -97,4 +97,21 @@ function chess_codex_resolve_parents(array $rows): array
         }
     }
     return $parents;
+}
+
+/**
+ * The FEN after the moves and the moves in UCI ("e2e4 c7c5"); [null, ''] when a move is illegal.
+ *
+ * @return array{0: string|null, 1: string}
+ */
+function chess_codex_play_pgn(string $pgn): array
+{
+    $chess = new \PChess\Chess\Chess();
+    $uci   = [];
+    foreach (preg_split('/\s+/', trim((string) preg_replace('/\d+\.(\.\.)?/', ' ', $pgn))) ?: [] as $san) {
+        $move = $chess->move($san);
+        if ($move === null) return [null, ''];
+        $uci[] = $move->from . $move->to . ($move->promotion ?? '');
+    }
+    return [$chess->fen(), implode(' ', $uci)];
 }

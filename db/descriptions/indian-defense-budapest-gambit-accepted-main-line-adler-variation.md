@@ -1,4 +1,4 @@
-The Adler Variation of the [Budapest Gambit](/openings/indian-defense-budapest-defense) is 1.d4 Nf6 2.c4 e5 3.dxe5 Ng4 4.Nf3. With this natural move White is ready to return the e5-pawn in order to develop quickly. The first known Budapest Gambit game was a casual game between Mór Adler and Géza Maróczy in Budapest on 5 March 1896.
+The Adler Variation of the [Budapest Gambit](/openings/indian-defense-budapest-gambit) is 1.d4 Nf6 2.c4 e5 3.dxe5 Ng4 4.Nf3. With this natural move White is ready to return the e5-pawn in order to develop quickly. The first known Budapest Gambit game was a casual game between Mór Adler and Géza Maróczy in Budapest on 5 March 1896.
 
 ### White's plans
 

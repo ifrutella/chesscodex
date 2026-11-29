@@ -10,7 +10,7 @@ The usual second move is 2.c4, taking a bigger share of the centre and preparing
 
 - 2...e6 is Black's most popular reply. It leads to the [Nimzo-Indian](/openings/nimzo-indian-defense) (3.Nc3 Bb4), the [Queen's Indian](/openings/queens-indian-defense) (3.Nf3 b6), the [Bogo-Indian](/openings/bogo-indian-defense) (3.Nf3 Bb4+) and the [Catalan](/openings/catalan-opening) (3.g3), among others.
 - 2...g6, the main alternative, prepares a kingside fianchetto and leads to the [King's Indian](/openings/kings-indian-defense) or the [Grünfeld](/openings/grunfeld-defense).
-- 2...c5 is the [Benoni Defense](/openings/benoni-defense), and 2...d6 the [Old Indian](/openings/old-indian-defense). 2...e5 is the [Budapest Gambit](/openings/indian-defense-budapest-defense).
+- 2...c5 is the [Benoni Defense](/openings/benoni-defense), and 2...d6 the [Old Indian](/openings/old-indian-defense). 2...e5 is the [Budapest Gambit](/openings/indian-defense-budapest-gambit).
 
 Black can also return to classical openings with ...d5, such as the Queen's Gambit Declined or the Slav; these are not counted as Indian openings.
 

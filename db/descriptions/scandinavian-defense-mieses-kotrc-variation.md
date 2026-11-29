@@ -1,4 +1,4 @@
-The Mieses-Kotroc Variation (1.e4 d5 2.exd5 Qxd5) is the classical form of the [Scandinavian Defense](/openings/scandinavian-defense): Black takes back the pawn with the queen at once. Black hopes for a free game with easy development, at the cost of a tempo, since the queen is usually chased with 3.Nc3.
+The Mieses-Kotrč Variation (1.e4 d5 2.exd5 Qxd5) is the classical form of the [Scandinavian Defense](/openings/scandinavian-defense): Black takes back the pawn with the queen at once. Black hopes for a free game with easy development, at the cost of a tempo, since the queen is usually chased with 3.Nc3.
 
 ### Origins
 
@@ -29,7 +29,7 @@ After 3.Nc3 the queen has to move again. Black then aims for quick development, 
 
 ### Who should play it
 
-The Mieses-Kotroc suits Black players who want a straightforward answer to 1.e4 with clear development, and Caro-Kann players looking for a related second weapon.
+The Mieses-Kotrč suits Black players who want a straightforward answer to 1.e4 with clear development, and Caro-Kann players looking for a related second weapon.
 
 ### The numbers
 

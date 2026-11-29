@@ -1,4 +1,4 @@
-The Modern Variation of the [Scandinavian Defense](/openings/scandinavian-defense) (1.e4 d5 2.exd5 Nf6) is the other main branch of the Scandinavian. Black delays recapturing on d5 and later takes back with the knight, avoiding the loss of time that the queen suffers in the [2...Qxd5 lines](/openings/scandinavian-defense-mieses-kotroc-variation).
+The Modern Variation of the [Scandinavian Defense](/openings/scandinavian-defense) (1.e4 d5 2.exd5 Nf6) is the other main branch of the Scandinavian. Black delays recapturing on d5 and later takes back with the knight, avoiding the loss of time that the queen suffers in the [2...Qxd5 lines](/openings/scandinavian-defense-mieses-kotrc-variation).
 
 ### The idea
 

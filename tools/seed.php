@@ -8,7 +8,9 @@ declare(strict_types=1);
  *   php tools/seed.php --force    drop the codex_* tables and rebuild — loses descriptions,
  *                                 submissions and the stats cache
  *
- * Reproduces the original import exactly, so ids and URLs stay the same:
+ * For a new, empty database only. A later Lichess release goes into an existing
+ * one with tools/update-openings.php, which keeps ids and URLs; seeding its TSVs
+ * from scratch would number lines differently. The rules:
  *   - ids follow TSV order (a.tsv → e.tsv);
  *   - duplicate slugs get -2, -3, … in (move_count, eco, pgn) order;
  *   - parent = row whose canonical PGN is the longest strict prefix, within
@@ -24,8 +26,6 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require __DIR__ . '/../_composer_vendor/autoload.php';
-
-use PChess\Chess\Chess;
 
 $force  = in_array('--force', $argv, true);
 
@@ -74,7 +74,7 @@ foreach (['a', 'b', 'c', 'd', 'e'] as $letter) {
         $id++;
 
         $canon = chess_codex_canonicalize_pgn($pgn);
-        [$fen, $uci] = seed_play($pgn);
+        [$fen, $uci] = chess_codex_play_pgn($pgn);
         if ($fen === null) $failed[] = "$id $name: $pgn";
 
         $rows[$id] = [
@@ -159,21 +159,4 @@ function seed_openings_count(PDO $pdo): int
     $exists = $pdo->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'codex_openings'")->fetchColumn();
     if (!$exists) return 0;
     return (int) $pdo->query('SELECT COUNT(*) FROM codex_openings')->fetchColumn();
-}
-
-/**
- * The FEN after the moves and the moves in UCI ("e2e4 c7c5"); [null, ''] when a move is illegal.
- *
- * @return array{0: string|null, 1: string}
- */
-function seed_play(string $pgn): array
-{
-    $chess = new Chess();
-    $uci   = [];
-    foreach (preg_split('/\s+/', trim((string) preg_replace('/\d+\.(\.\.)?/', ' ', $pgn))) ?: [] as $san) {
-        $move = $chess->move($san);
-        if ($move === null) return [null, ''];
-        $uci[] = $move->from . $move->to . ($move->promotion ?? '');
-    }
-    return [$chess->fen(), implode(' ', $uci)];
 }

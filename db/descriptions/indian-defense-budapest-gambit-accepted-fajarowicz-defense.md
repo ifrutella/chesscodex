@@ -1,4 +1,4 @@
-The Fajarowicz Variation is 1.d4 Nf6 2.c4 e5 3.dxe5 Ne4, the less common branch of the [Budapest Gambit](/openings/indian-defense-budapest-defense). Black makes no immediate effort to regain the gambit pawn and relies on active piece play and tactical tricks, such as ...Bb4+ at an awkward moment for White, ...Qf6 hitting b2 and f2, and pressure on d3.
+The Fajarowicz Defense, also called the Fajarowicz Variation, is 1.d4 Nf6 2.c4 e5 3.dxe5 Ne4, the less common branch of the [Budapest Gambit](/openings/indian-defense-budapest-gambit). Black makes no immediate effort to regain the gambit pawn and relies on active piece play and tactical tricks, such as ...Bb4+ at an awkward moment for White, ...Qf6 hitting b2 and f2, and pressure on d3.
 
 ### History
 

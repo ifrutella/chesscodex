@@ -15,7 +15,7 @@ The move is named after Paul Morphy, although he did not invent it. He played it
   - 5...Be7, the solid [Closed Defense](/openings/ruy-lopez-closed), the most common choice;
   - 5...Nxe4, the [Open Defense](/openings/ruy-lopez-open);
   - 5...b5 6.Bb3 Bb7, the [Arkhangelsk Variation](/openings/ruy-lopez-morphy-defense-arkhangelsk-variation);
-  - 5...Bc5, the [Neo-Arkhangelsk Variation](/openings/ruy-lopez-morphy-defense-neo-arkhangelsk-variation);
+  - 5...Bc5, the [Møller Variation](/openings/ruy-lopez-morphy-defense-moller-variation);
   - 5...d6, the [Steinitz Deferred](/openings/ruy-lopez-morphy-defense-steinitz-deferred).
 - White's fifth-move alternatives include 5.d3 ([Anderssen Variation](/openings/ruy-lopez-morphy-defense-anderssen-variation)), 5.Qe2 ([Wormald Attack](/openings/ruy-lopez-morphy-defense-wormald-attack)), 5.Nc3 ([Tarrasch Variation](/openings/ruy-lopez-morphy-defense-tarrasch-variation)) and 5.d4 ([Mackenzie Variation](/openings/ruy-lopez-morphy-defense-mackenzie-variation)).
 - Black's fourth-move alternatives include 4...d6, the [Modern Steinitz Defense](/openings/ruy-lopez-morphy-defense-modern-steinitz-defense), [4...Bc5](/openings/ruy-lopez-morphy-defense-classical-defense-deferred), and 4...b5 5.Bb3 Na5, the [Norwegian Variation](/openings/ruy-lopez-morphy-defense-norwegian-variation).

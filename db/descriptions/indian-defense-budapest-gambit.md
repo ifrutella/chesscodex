@@ -10,10 +10,10 @@ After 3.dxe5 Ng4, Black attacks e5 with the knight, and follows with ...Nc6, ...
 
 ### Main lines
 
-- [Adler Variation](/openings/indian-defense-budapest-defense-adler-variation) 4.Nf3: quick development.
-- [Rubinstein Variation](/openings/indian-defense-budapest-defense-rubinstein-variation) 4.Bf4: White defends e5 with pieces.
-- [Alekhine Variation](/openings/indian-defense-budapest-defense-alekhine-variation) 4.e4: White gives back the pawn for a strong centre. Alekhine developed it in 1925–26.
-- [Fajarowicz Variation](/openings/indian-defense-budapest-defense-fajarowicz-variation) 3...Ne4: a less common, tricky alternative.
+- [Adler Variation](/openings/indian-defense-budapest-gambit-accepted-main-line-adler-variation) 4.Nf3: quick development.
+- [Rubinstein Variation](/openings/indian-defense-budapest-gambit-accepted-main-line-rubinstein-variation) 4.Bf4: White defends e5 with pieces.
+- [Alekhine Variation](/openings/indian-defense-budapest-gambit-accepted-main-line-alekhine-variation) 4.e4: White gives back the pawn for a strong centre. Alekhine developed it in 1925–26.
+- [Fajarowicz Defense](/openings/indian-defense-budapest-gambit-accepted-fajarowicz-defense) 3...Ne4: a less common, tricky alternative.
 
 ### Strengths and weaknesses
 
