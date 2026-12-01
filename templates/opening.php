@@ -124,7 +124,7 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
             </ol>
 
             <div class="opening-actions">
-                <?php /* nofollow: the 3,690 play pages are noindex, no crawl needed; so are the
+                <?php /* nofollow: the thousands of play pages are noindex, no crawl needed; so are the
                          trainers, except those of the described lines (templates/train.php). */ ?>
                 <a class="board-cta" rel="nofollow" href="<?= htmlspecialchars($baseUrl . '/play/' . $o['slug'], ENT_QUOTES, 'UTF-8') ?>"
                    data-prefetch="<?= $baseEsc ?>/vendor/stockfish.js?v=<?= substr((string) @hash_file('xxh3', __DIR__ . '/../vendor/stockfish.js'), 0, 8) ?> <?= $baseEsc ?>/vendor/stockfish.wasm"><?= htmlspecialchars(t('opening.board.cta'), ENT_QUOTES, 'UTF-8') ?></a>

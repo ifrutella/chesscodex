@@ -34,7 +34,7 @@ ob_start();
         <h2>Where the data comes from</h2>
         <ul>
             <li>
-                <strong>Opening list (3,690 lines)</strong>: from the
+                <strong>Opening list (<?= number_format(array_sum(Opening::countsByGroup())) ?> lines)</strong>: from the
                 <a href="https://github.com/lichess-org/chess-openings" rel="noopener">Lichess
                 chess-openings</a> dataset, public domain. ECO codes, PGN move sequences,
                 canonical names.
@@ -104,7 +104,7 @@ ob_start();
             (Cloudflare R2), where each copy is deleted after 30 days.
         </p>
         <p>
-            Your repertoire, practice progress, recently viewed openings, engine level and
+            Your repertoire, practice progress, game scores, puzzle rating, recently viewed openings, engine level and
             theme are kept in your browser's local storage and never leave your device.
         <p>
             Apart from the nightly backup and the Turnstile check on each sent suggestion, the only outbound requests the site makes are to <code>lichess.org</code> for
@@ -135,7 +135,7 @@ ob_start();
 <?php
 $body = ob_get_clean();
 $title = 'About Caissa Codex — a Free Chess Openings Encyclopedia';
-$description = 'About Caissa Codex: a free, ad-free encyclopedia of 3,690 named chess opening lines, built as a hobby project by a high school student in Norway.';
+$description = 'About Caissa Codex: a free, ad-free encyclopedia of ' . number_format(array_sum(Opening::countsByGroup())) . ' named chess opening lines, built as a hobby project by a high school student in Norway.';
 $canonical = $siteUrl . $baseUrl . '/about';
 $jsonLd = [
     '@context' => 'https://schema.org',

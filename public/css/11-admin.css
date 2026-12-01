@@ -271,7 +271,7 @@
 .admin-actions input[type="text"] {
     padding: 0.5rem 0.7rem;
     border-radius: var(--radius);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-field);
     background: var(--bg-elevated);
     color: var(--fg);
     font: inherit;
@@ -300,7 +300,7 @@
     width: 100%;
     margin-top: 0.3rem;
     padding: 0.5rem 0.7rem;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-field);
     border-radius: var(--radius);
     background: var(--bg);
     color: var(--fg);
@@ -354,7 +354,7 @@
 .admin-filters input,
 .admin-filters select {
     padding: 0.4rem 0.6rem;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-field);
     border-radius: var(--radius-sm);
     background: var(--bg-elevated);
     color: var(--fg);

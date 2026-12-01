@@ -110,7 +110,8 @@
     margin-top: 0.25rem;
 }
 #suggest-form textarea { resize: vertical; }
-#suggest-form input:focus,
+#suggest-form input[type="text"]:focus,
+#suggest-form input[type="email"]:focus,
 #suggest-form textarea:focus {
     border-color: var(--accent);
     outline: none;

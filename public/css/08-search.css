@@ -44,7 +44,7 @@
     flex: 1;
     min-width: 0; /* allow flex item to shrink below intrinsic min-width */
     padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-field);
     background: var(--bg);
     color: var(--fg);
     border-radius: var(--radius);
@@ -184,7 +184,7 @@
     width: 100%;
     min-width: 0;
     padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-field);
     background: var(--bg-elevated);
     color: var(--fg);
     border-radius: var(--radius);

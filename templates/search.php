@@ -128,7 +128,7 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
         </p>
         <h2>How the identifier works</h2>
         <p>
-            Every one of the 3,690 named lines in the Lichess chess-openings dataset is indexed by
+            Every one of the <?= number_format(array_sum(Opening::countsByGroup())) ?> named lines in the Lichess chess-openings dataset is indexed by
             its moves. The identifier finds the longest named line that your moves begin with, so a
             game that leaves known theory early still gets the name of the opening it started as,
             along with how many moves past documented theory it went.

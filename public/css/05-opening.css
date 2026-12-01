@@ -779,7 +779,7 @@ body:not(.has-board) .opening-board:empty { display: none; }
     max-width: 420px;
     margin: var(--space-3) 0;
     padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-field);
     border-radius: var(--radius);
     background: var(--bg-elevated);
     color: var(--fg);

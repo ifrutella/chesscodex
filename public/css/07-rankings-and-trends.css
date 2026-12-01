@@ -224,7 +224,7 @@
     flex: 1 1 16rem;
     max-width: 28rem;
     padding: .5rem .75rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-field);
     border-radius: 8px;
     background: var(--bg);
     color: var(--fg);

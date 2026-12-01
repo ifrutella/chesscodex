@@ -382,7 +382,7 @@ a.eco-tag:hover { color: var(--accent-hover); text-decoration: underline; }
     flex: 1;
     min-width: 0;
     padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-field);
     background: var(--bg);
     color: var(--fg);
     border-radius: var(--radius);
@@ -403,7 +403,8 @@ a.eco-tag:hover { color: var(--accent-hover); text-decoration: underline; }
    pushed the moves a screen down. Screen readers still get it. */
 @media (pointer: coarse) {
     /* Under 16px, iOS zooms the page in when the field gets the focus. */
-    .move-input input[type="text"] { font-size: 16px; min-height: 2.75rem; }
+    input[type="text"], input[type="search"], input[type="email"], textarea, select { font-size: 16px !important; }
+    .move-input input[type="text"] { min-height: 2.75rem; }
     .move-input-hint {
         position: absolute;
         width: 1px;
@@ -617,7 +618,7 @@ html .cg-wrap coords.squares { text-transform: none; }
     box-sizing: border-box;
     padding: 0.75rem 1rem 0.75rem 2.6rem;
     background: var(--bg-elevated);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-field);
     border-radius: var(--radius);
     color: var(--fg);
     font: inherit;

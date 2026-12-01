@@ -9,7 +9,7 @@
 /** @var array<string, mixed>|null $jsonLd */
 $title = $title ?? t('site.name');
 $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
-$description = $description ?? t('home.description', ['count' => '3,690']);
+$description = $description ?? t('home.description', ['count' => number_format(array_sum(Opening::countsByGroup()))]);
 $canonical   = $canonical ?? null;
 $noindex     = !empty($noindex);
 $jsonLd      = $jsonLd ?? null;

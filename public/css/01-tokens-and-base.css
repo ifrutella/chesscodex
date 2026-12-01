@@ -22,6 +22,7 @@
     --muted: #6b6b6b;
     --border: #dcdcd6;
     --border-strong: #c3c3bb;
+    --border-field: #8a8a83; /* text-field borders: 3:1 on the page */
     --accent: #2a5d8f;
     --accent-soft: #e8eef6;
     --accent-hover: #1d4773;
@@ -63,6 +64,7 @@
     --muted: #9a978e;
     --border: #2c3038;
     --border-strong: #3a3f48;
+    --border-field: #6b7280;
     --accent: #6ea3d4;
     --accent-soft: #1e2a38;
     --accent-hover: #95bce0;
@@ -151,7 +153,7 @@ p a:not([class]),
 }
 /* Inputs draw their own ring via box-shadow; hide the global outline so the
    two don't double up. */
-input:focus-visible,
+input:not([type="radio"]):not([type="checkbox"]):focus-visible,
 textarea:focus-visible,
 select:focus-visible {
     outline-color: transparent;
