@@ -2,7 +2,7 @@ import { Chess } from '../vendor/chess.min.js';
 import { Chessground } from '../vendor/chessground.min.js';
 import { moveInput, boardText, describeBoard } from './lib/move-input.js';
 import { PUZZLE_START, puzzleRating, nearestBand, signed, themeLabel } from './lib/games.js';
-import { store } from './lib/game-ui.js';
+import { store, backToTop } from './lib/game-ui.js';
 
 // Puzzles (/puzzles): tactics from the Lichess puzzle database, without a
 // daily limit. A puzzle opens with the opponent's move and the visitor finds
@@ -25,6 +25,12 @@ if (node) {
 
     const status = (text) => { $('pz-status').textContent = text; };
     const side = () => (color === 'white' ? 'White' : 'Black');
+    // Under the board: Hint and Show the solution while a puzzle is on, Next puzzle in their place once it is over.
+    const ended = (over) => {
+        $('pz-hint').hidden = over;
+        $('pz-solution').hidden = over;
+        $('pz-next').hidden = !over;
+    };
     const play = (uci) => chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
 
     const board = Chessground($('pz-board'), {
@@ -100,7 +106,7 @@ if (node) {
         $('pz-about').textContent = `Puzzle rated ${puzzle.rating}${themes ? ': ' + themes : ''}.`;
         $('pz-lichess').href = `https://lichess.org/training/${puzzle.id}`;
         $('pz-info').hidden = false;
-        $('pz-next').hidden = false;
+        ended(true);
         sync();
         $('pz-next').focus();
     }
@@ -151,7 +157,7 @@ if (node) {
         color = chess.turn() === 'w' ? 'black' : 'white';   // the opponent's move opens the puzzle
         board.setAutoShapes([]);
         $('pz-info').hidden = true;
-        $('pz-next').hidden = true;
+        ended(false);
         renderStats(0);
         sync();
         setTimeout(() => {
@@ -191,11 +197,14 @@ if (node) {
         } catch {
             busy = false;
             status('The puzzle did not load. Check the connection and press Next puzzle.');
-            $('pz-next').hidden = false;
+            ended(true);
         }
     }
 
-    $('pz-next').addEventListener('click', next);
+    $('pz-next').addEventListener('click', () => {
+        backToTop($('pz-board'), $('pz-status'));
+        next();
+    });
     $('pz-hint').addEventListener('click', () => {
         if (done || busy) return;
         record(false);

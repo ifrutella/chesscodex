@@ -43,7 +43,7 @@ ob_start();
     </header>
     <div class="play-grid">
         <div class="play-board-wrap">
-            <p class="game-meta" id="rg-meta"></p>
+            <p class="game-meta" id="rg-meta" tabindex="-1"></p>
             <div id="rg-board" class="opening-board"></div>
             <p class="train-status" id="rg-move"></p>
             <div class="board-controls">
@@ -98,15 +98,14 @@ ob_start();
 
     <section class="about-section">
         <h2>How to play</h2>
-        <p>Each day brings five rated games from Lichess, picked from every level, from beginners to
-            experts. Step through the moves with the buttons or the arrow keys, then set the rating you
-            think the players have: the average of the two, who were never more than 100 points apart.
-            The closer you get, the more points you score, and a guess more than <?= $loseAbove ?> off
-            costs points.</p>
-        <p>The games are blitz, rapid and classical games from the
-            <a href="https://database.lichess.org/" rel="noopener">Lichess open database</a>. Their ratings
-            are Lichess ratings, not FIDE ratings. Your guesses stay in this browser; after each one
-            you can open the game on Lichess.</p>
+        <p>Every day there are five rated Lichess games, drawn at random from all levels, beginners
+            to experts. Step through the moves with the buttons or the arrow keys, then guess the
+            players' average rating (their two ratings differ by 100 points at most). The closer your
+            guess, the more points you score, and a guess more than <?= $loseAbove ?> off costs points.</p>
+        <p>They are blitz, rapid and classical games from the
+            <a href="https://database.lichess.org/" rel="noopener">Lichess open database</a>, so the
+            ratings are Lichess ratings, not FIDE ratings. After each guess you can open the game on
+            Lichess. Your guesses are saved only in this browser.</p>
         <p>Also every day: <a href="<?= $baseEsc ?>/games/guess-the-opening">guess the opening</a>.
             Or train with <a href="<?= $baseEsc ?>/puzzles">puzzles</a>, as many as you like.</p>
     </section>

@@ -35,6 +35,8 @@ final class SmokeTest extends TestCase
             '/games/guess-the-rating?day=1'  => ['/games/guess-the-rating?day=1', 200, 'Day 1,'],
             '/games/guess-the-opening'       => ['/games/guess-the-opening', 200, 'og-data'],
             '/puzzles'                       => ['/puzzles', 200, 'pz-data'],
+            // The nav marks the section a page is in.
+            '/puzzles (nav)'                 => ['/puzzles', 200, 'aria-current="true">Games'],
             '/api/puzzles'                   => ['/api/puzzles?band=1200&page=0', 200, '"puzzles"'],
             '/api/puzzles?band=1201'         => ['/api/puzzles?band=1201&page=0', 404, 'No such page'],
             '/random'                        => ['/random', 302, ''],

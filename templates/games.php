@@ -12,8 +12,9 @@ ob_start();
 <article class="games">
     <header class="play-header">
         <h1>Chess games</h1>
-        <p class="games-lead">Two short games a day, the same for everyone, and puzzles with no daily limit.
-            Free, no account needed. Your scores stay in this browser.</p>
+        <p class="games-lead">Every day there are two short games, the same for everyone, and the puzzles
+            have no daily limit. Everything is free and works without an account; your scores are saved
+            in this browser.</p>
     </header>
     <ul class="games-list">
         <?php if ($hasRating): ?>

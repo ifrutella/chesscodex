@@ -16,5 +16,5 @@ $sumId = htmlspecialchars($summaryId, ENT_QUOTES, 'UTF-8');
         <button type="button" class="game-btn" data-summary="copy">Copy result</button>
         <span class="game-copied" role="status" data-summary="copied"></span>
     </p>
-    <p class="game-summary-next">New ones tomorrow at midnight UTC. Meanwhile: <?= $otherGame ?>.</p>
+    <p class="game-summary-next">The next five come out at midnight UTC. Until then you can <?= $otherGame ?>.</p>
 </section>

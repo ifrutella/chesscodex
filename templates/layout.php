@@ -191,19 +191,26 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
             if ($baseUrl !== '' && strpos($navPath, $baseUrl) === 0) {
                 $navPath = substr($navPath, strlen($baseUrl)) ?: '/';
             }
-            $navAria = static fn (string $route): string =>
-                $navPath === $route ? ' aria-current="page"' : '';
+            // The link of the page itself gets aria-current="page", the link of the
+            // section a page is in (an opening under Openings, /puzzles under Games) "true".
+            $navAria = static function (string $route, string ...$inside) use ($navPath): string {
+                if ($navPath === $route) return ' aria-current="page"';
+                foreach ([$route, ...$inside] as $prefix) {
+                    if ($navPath === $prefix || str_starts_with($navPath, $prefix . '/')) return ' aria-current="true"';
+                }
+                return '';
+            };
             ?>
             <nav class="site-nav" aria-label="Main">
                 <a href="<?= $baseEsc . $esc('/openings') ?>"<?= $navAria('/openings') ?>>Openings</a>
                 <a href="<?= $baseEsc . $esc('/eco') ?>" title="Openings by ECO code"<?= $navAria('/eco') ?>>ECO</a>
-                <a href="<?= $baseEsc . $esc('/rankings') ?>"<?= $navAria('/rankings') ?>>Rankings</a>
+                <a href="<?= $baseEsc . $esc('/rankings') ?>"<?= $navAria('/rankings', '/best-openings-for-white', '/best-openings-for-black', '/popular-openings', '/gambits', '/best-gambits-for-beginners', '/how-to-play-against', '/opening-trends') ?>>Rankings</a>
                 <a href="<?= $baseEsc . $esc('/search') ?>" title="Press / on any page to search"<?= $navAria('/search') ?>>
                     <?= $esc(t('nav.search')) ?>
                     <kbd class="kbd-hint" aria-hidden="true">/</kbd>
                 </a>
                 <a class="nav-train" href="<?= $baseEsc . $esc('/train') ?>" title="Practise an opening's moves from memory"<?= $navAria('/train') ?>>Trainer</a>
-                <a href="<?= $baseEsc . $esc('/games') ?>" title="Daily chess games and puzzles"<?= $navAria('/games') ?>>Games</a>
+                <a href="<?= $baseEsc . $esc('/games') ?>" title="Daily chess games and puzzles"<?= $navAria('/games', '/puzzles') ?>>Games</a>
                 <a href="<?= $baseEsc . $esc('/repertoire') ?>" title="The lines you saved, to drill and download" rel="nofollow"<?= $navAria('/repertoire') ?>>Repertoire</a>
                 <?php if ($adminPending !== null): ?>
                 <a class="admin-link" href="<?= $baseEsc ?>/admin">

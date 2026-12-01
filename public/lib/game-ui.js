@@ -29,6 +29,15 @@ export async function copyText(button, status, text) {
     timers.set(button, setTimeout(() => { status.textContent = ''; }, 2000));
 }
 
+// After "Next": on a phone the answer scrolled the view down to that button, so the next
+// question would start out of sight. Brings `top` (the line above the board, or the board)
+// back into view when it is out of it, and moves the focus to `focus` (tabindex="-1"),
+// which the hidden button would otherwise drop to the page.
+export function backToTop(top, focus = top) {
+    focus.focus({ preventScroll: true });
+    top.scrollIntoView({ block: 'nearest' });
+}
+
 // The day's summary: total, one row per question, the all-time numbers and the copy button.
 // `saved` maps day → [{ points }, …] for every day played.
 export function renderSummary(root, { title, day, url, rows, saved, perDay }) {
@@ -41,9 +50,16 @@ export function renderSummary(root, { title, day, url, rows, saved, perDay }) {
     list.replaceChildren(...rows.map((r) => Object.assign(document.createElement('li'), { textContent: r.text })));
     root.querySelector('[data-summary="alltime"]').textContent = days.length > 1
         ? `${days.length} days played, ${totals.reduce((a, b) => a + b, 0)} points in all, best day ${Math.max(...totals)}.`
-        : 'Your first day: come back tomorrow for five new ones.';
+        : 'That was your first full day.';
     const button = root.querySelector('[data-summary="copy"]');
     const status = root.querySelector('[data-summary="copied"]');
-    button.onclick = () => copyText(button, status, resultText(title, day, points, url));
+    const text = resultText(title, day, points, url);
+    // Phones and tablets open their share sheet; elsewhere the button copies.
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        button.textContent = 'Share result';
+        button.onclick = () => navigator.share({ text }).catch(() => { /* sheet closed */ });
+    } else {
+        button.onclick = () => copyText(button, status, text);
+    }
     root.hidden = false;
 }

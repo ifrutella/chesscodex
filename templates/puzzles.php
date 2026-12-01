@@ -13,15 +13,16 @@ ob_start();
 <article class="puzzles">
     <header class="play-header">
         <h1>Chess puzzles</h1>
-        <p class="parent-link">No daily limit and no account. <a href="<?= $baseEsc ?>/games">All games</a></p>
+        <p class="parent-link">There is no daily limit, and you don't need an account. <a href="<?= $baseEsc ?>/games">All games</a></p>
     </header>
     <div class="play-grid">
         <div class="play-board-wrap">
             <div id="pz-board" class="opening-board"></div>
-            <p class="train-status" id="pz-status" aria-live="polite">Loading a puzzle…</p>
+            <p class="train-status" id="pz-status" aria-live="polite" tabindex="-1">Loading a puzzle…</p>
             <div class="board-controls">
                 <button id="pz-hint" type="button">Hint</button>
                 <button id="pz-solution" type="button">Show the solution</button>
+                <button type="button" class="game-btn is-primary" id="pz-next" hidden>Next puzzle</button>
             </div>
             <?php $moveInputId = 'pz-move'; require __DIR__ . '/partials/move_input.php'; ?>
         </div>
@@ -34,7 +35,6 @@ ob_start();
                     <p id="pz-about"></p>
                     <p><a id="pz-lichess" href="https://lichess.org/training" rel="noopener">This puzzle on Lichess</a></p>
                 </div>
-                <button type="button" class="game-btn is-primary" id="pz-next" hidden>Next puzzle</button>
             </section>
             <section class="score-help">
                 <h2>How it works</h2>

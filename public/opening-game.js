@@ -2,7 +2,7 @@ import { Chess } from '../vendor/chess.min.js';
 import { Chessground } from '../vendor/chessground.min.js';
 import { gamePgn } from './lib/helpers.js';
 import { openingPoints, family, signed } from './lib/games.js';
-import { store, renderSummary } from './lib/game-ui.js';
+import { store, renderSummary, backToTop } from './lib/game-ui.js';
 
 // Guess the opening (/games/guess-the-opening): five lines a day. The moves
 // play out on the board and the visitor picks the line's name from four
@@ -75,15 +75,15 @@ if (node) {
             if (k === q.answer) b.classList.add('is-right');
             else if (q.options[k] === r.choice) b.classList.add('is-wrong');
         });
+        // The points in the words of the Points table, then the right name, which links
+        // to its page. The pick itself is marked in the list above.
         const verdict = $('og-verdict');
-        verdict.textContent = r.choice === answer
-            ? `Right: ${answer} (${q.eco}). ${signed(r.points)} points.`
-            : `It is the ${answer} (${q.eco}). ${family(r.choice) === family(answer)
-                ? 'Your pick is another line of the same opening' : 'Your pick was the ' + r.choice}: ${signed(r.points)} points.`;
+        const kind = r.choice === answer ? 'the right name'
+            : family(r.choice) === family(answer) ? 'another line of the same opening' : 'a different opening';
+        verdict.textContent = `${signed(r.points)} points: ${kind}.`;
         verdict.dataset.sign = String(Math.sign(r.points));
-        const link = $('og-link');
-        link.href = `${cfg.base}/openings/${q.slug}`;
-        link.textContent = `About the ${answer}`;
+        const link = Object.assign(document.createElement('a'), { href: `${cfg.base}/openings/${q.slug}`, textContent: answer });
+        $('og-answer').replaceChildren('It\'s the ', link, ` (${q.eco}).`);
         $('og-next').textContent = i === cfg.questions.length - 1 ? 'See your score' : 'Next opening';
         $('og-reveal').hidden = false;
     }
@@ -101,7 +101,7 @@ if (node) {
     }
 
     $('og-next').addEventListener('click', () => {
-        if (index < cfg.questions.length - 1) load(index + 1); else summary();
+        if (index < cfg.questions.length - 1) { load(index + 1); backToTop($('og-meta')); } else summary();
     });
 
     if (results.length >= cfg.questions.length) {

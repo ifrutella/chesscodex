@@ -31,7 +31,7 @@ ob_start();
     </header>
     <div class="play-grid">
         <div class="play-board-wrap">
-            <p class="game-meta" id="og-meta"></p>
+            <p class="game-meta" id="og-meta" tabindex="-1"></p>
             <div id="og-board" class="opening-board"></div>
             <p class="quiz-moves" id="og-moves"></p>
             <div class="board-controls">
@@ -44,7 +44,7 @@ ob_start();
                 <ul class="quiz-options" id="og-options" aria-labelledby="og-question"></ul>
                 <div id="og-reveal" class="game-reveal" hidden>
                     <p class="game-verdict" id="og-verdict" role="status"></p>
-                    <p><a id="og-link" href="<?= $baseEsc ?>/openings">About the opening</a></p>
+                    <p id="og-answer"></p>
                     <button type="button" class="game-btn is-primary" id="og-next">Next opening</button>
                 </div>
             </section>

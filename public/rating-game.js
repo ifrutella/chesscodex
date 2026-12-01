@@ -1,8 +1,7 @@
 import { Chess } from '../vendor/chess.min.js';
 import { Chessground } from '../vendor/chessground.min.js';
-import { label } from './lib/helpers.js';
 import { ratingPoints, signed, speedLabel } from './lib/games.js';
-import { store, renderSummary } from './lib/game-ui.js';
+import { store, renderSummary, backToTop } from './lib/game-ui.js';
 
 // Guess the rating (/games/guess-the-rating): five Lichess games a day. The
 // visitor steps through a game, guesses the players' average rating and scores
@@ -45,7 +44,10 @@ if (node) {
         ply = Math.max(0, Math.min(p, sans.length));
         board.set({ fen: fens[ply], lastMove: ply ? moves[ply - 1] : undefined });
         const total = Math.ceil(sans.length / 2);
-        $('rg-move').textContent = ply ? `${label(ply - 1, sans[ply - 1])}, move ${Math.ceil(ply / 2)} of ${total}` : `Start: ${total} moves to watch`;
+        // "Move 12 of 40: Nf3", or ": …Nf6" for Black's move.
+        $('rg-move').textContent = ply
+            ? `Move ${Math.ceil(ply / 2)} of ${total}: ${ply % 2 ? '' : '…'}${sans[ply - 1]}`
+            : `Start: ${total} moves to watch`;
     }
 
     function stop() {
@@ -120,7 +122,7 @@ if (node) {
     }
 
     $('rg-next').addEventListener('click', () => {
-        if (index < cfg.games.length - 1) { load(index + 1); slider.focus(); } else summary();
+        if (index < cfg.games.length - 1) { load(index + 1); backToTop($('rg-meta')); } else summary();
     });
 
     if (results.length >= cfg.games.length) {
