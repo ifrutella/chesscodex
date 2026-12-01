@@ -487,7 +487,7 @@ body:not(.has-board) .opening-board:empty { display: none; }
     display: flow-root;
 }
 .opening-overview h2 { margin: 0 0 var(--space-3); font-size: 1.35rem; }
-.opening-overview-body p { margin: 0 0 var(--space-3); line-height: 1.65; }
+.opening-overview-body p { margin: 0 0 var(--space-3); line-height: 1.65; max-width: 75ch; }
 .opening-overview-body p:last-child { margin-bottom: var(--space-4); }
 .opening-overview-body a { color: var(--accent); }
 .opening-overview-body a:hover { color: var(--accent-hover); text-decoration: underline; }

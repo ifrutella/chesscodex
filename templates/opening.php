@@ -206,10 +206,10 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                            style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
                     <div class="suggest-row">
                         <label>Your name (optional)
-                            <input type="text" name="name" maxlength="100">
+                            <input type="text" name="name" maxlength="100" autocomplete="name">
                         </label>
                         <label>Your email (optional, not published)
-                            <input type="email" name="email" maxlength="255">
+                            <input type="email" name="email" maxlength="255" autocomplete="email">
                         </label>
                     </div>
                     <label><span data-kind-hint="description">Description</span><span data-kind-hint="report" hidden>What is wrong</span>

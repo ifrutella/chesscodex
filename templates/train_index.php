@@ -70,7 +70,7 @@ ob_start();
             and 35 days; a mistake brings it back the next day. The schedule is kept in your browser, so
             nothing is sent anywhere and no account is needed.
         </p>
-        <h2>Practise your own repertoire</h2>
+        <h2>Practice your own repertoire</h2>
         <p>
             On any opening page, add the line to your repertoire with <strong>+ White</strong> or
             <strong>+ Black</strong>. <a href="<?= $baseEsc . $esc('/repertoire') ?>">My repertoire</a>

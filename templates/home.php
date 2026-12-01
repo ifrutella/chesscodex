@@ -123,7 +123,7 @@ $renderStrip(
 );
 $renderStrip(
     'Famous gambits',
-    'Sharp, sacrificial openings where one side gives up material for initiative.',
+    'Sharp openings in which one side gives up material for the initiative.',
     'home-popular-gambits',
     $gambits,
     '/gambits',
@@ -204,7 +204,7 @@ $fmBar = static fn (float $width, string $class = 'fm-bar'): string =>
 <section class="home-popular home-rankings">
     <header class="home-popular-head">
         <h2>Rankings from Lichess games</h2>
-        <p class="home-popular-lede">Which openings score best for each side, which are played most and which more than ten years ago, and the most-played gambits.</p>
+        <p class="home-popular-lede">Which openings score best for each side, which are played most, which are played more and which less than ten years ago, and the most-played gambits.</p>
     </header>
     <ul class="index-list index-list-plain">
         <?php foreach (Rankings::LABELS as $path => $label): ?>
@@ -235,13 +235,13 @@ $fmBar = static fn (float $width, string $class = 'fm-bar'): string =>
         the 500 ECO codes. Each
         opening page shows the moves on an interactive board, where the line sits in the opening
         tree, its sub-variations, and how it scores in Lichess games between players rated 1600 to
-        2500, so you can see how an opening actually does, not just how it starts.
+        2500.
     </p>
     <p>
-        Know the moves but not the name?
-        <a href="<?= $baseEsc . htmlspecialchars('/search', ENT_QUOTES, 'UTF-8') ?>">Search by moves or by FEN</a>.
-        Want to practice? Every line can be drilled from memory, or played out against Stockfish at
-        six strengths, right in your browser.
+        If you know the moves but not the name,
+        <a href="<?= $baseEsc . htmlspecialchars('/search', ENT_QUOTES, 'UTF-8') ?>">search by moves or by FEN</a>.
+        You can drill any line from memory or play it out against Stockfish at six strengths; the
+        engine runs in your browser.
     </p>
 </section>
 <?php

@@ -75,7 +75,7 @@ $description = $n === 1
     ? $firstName . ' is the only named chess opening starting with ' . $letter . ': moves, ECO code and Lichess win rates.'
     : 'All ' . number_format($n) . ' named chess openings and variations starting with ' . $letter
       . ($firstName !== $lastName ? ', from ' . $firstName . ' to ' . $lastName : '')
-      . ' — moves, ECO codes and Lichess win rates.';
+      . ': moves, ECO codes and Lichess win rates.';
 $canonical = $siteUrl . $baseUrl . '/openings/letter/' . strtolower($letter);
 $jsonLd = [
     '@context' => 'https://schema.org',

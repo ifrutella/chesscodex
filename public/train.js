@@ -115,7 +115,7 @@ if (node) {
         link.href = `${cfg.base}/openings/${line.slug}`;
         renderDue();
         if (!sans.some((_, i) => (i % 2 === 0) === (color === 'white'))) {
-            status(`This line has no moves for ${color === 'white' ? 'White' : 'Black'} — play the other side.`);
+            status(`This line has no moves for ${color === 'white' ? 'White' : 'Black'}. Play the other side.`);
             sync();
             return;
         }
@@ -151,7 +151,7 @@ if (node) {
         chess.undo();
         mistakes += 1;
         wrongHere += 1;
-        if (wrongHere >= 2) showMove(); else status(`${move.san} is not this line's move — try again.`);
+        if (wrongHere >= 2) showMove(); else status(`${move.san} is not this line's move. Try again.`);
         sync();
     }
 
@@ -167,7 +167,7 @@ if (node) {
         record(line.slug, clean);
         status(clean
             ? 'Line complete, no mistakes. It comes back for review later.'
-            : `Line complete with ${mistakes} mistake${mistakes === 1 ? '' : 's'} — it comes back tomorrow.`);
+            : `Line complete with ${mistakes} mistake${mistakes === 1 ? '' : 's'}. It comes back tomorrow.`);
         renderDue();
     }
 

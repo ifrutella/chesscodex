@@ -62,7 +62,8 @@ ob_start();
         <a class="admin-filter-reset" href="<?= $baseEsc ?>/admin">Reset</a>
     </form>
     <?php if (empty($pending)): ?>
-        <p class="admin-empty">No pending submissions.</p>
+        <?php $filtered = ($filters['status'] ?? 'pending') !== 'pending' || ($filters['opening_q'] ?? '') !== '' || ($filters['author_q'] ?? '') !== '' || ($filters['since'] ?? '') !== ''; ?>
+        <p class="admin-empty"><?= $filtered ? 'No submissions match these filters.' : 'No pending submissions.' ?></p>
     <?php else: ?>
         <form method="post" action="<?= $baseEsc ?>/admin/bulk" class="admin-bulk-form" id="admin-bulk-form">
             <input type="hidden" name="csrf" value="<?= $csrf ?>">

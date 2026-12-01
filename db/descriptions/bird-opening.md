@@ -33,7 +33,7 @@ The Bird suits creative attacking players who like to leave theory early and enj
 
 ### The numbers
 
-On Lichess the Bird is balanced. Below 1400 Black actually wins more often, 49% against 46%. From 1400 to 2200 White wins 49.4–50.2% and Black 46%, and above 2200 it is 47% against 46%. In master games over the board White does poorly: White wins 28%, Black 34% and 38% are drawn.
+On Lichess the Bird is balanced. Below 1400 Black wins more often, 49% against 46%. From 1400 to 2200 White wins 49.4–50.2% and Black 46%, and above 2200 it is 47% against 46%. In master games over the board White does poorly: White wins 28%, Black 34% and 38% are drawn.
 
 ### Sources
 

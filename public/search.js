@@ -163,13 +163,13 @@ if (dataNode) {
             link.querySelector('.search-match-name').textContent = data.match.name + (data.match.tail ? ' – ' + data.match.tail : '');
             const meta = matchEl.querySelector('.search-match-meta');
             if (data.match.exact) {
-                meta.textContent = `Exact match — you're playing this opening.`;
+                meta.textContent = `Exact match: you're playing this opening.`;
             } else {
                 // The first move past the named line: "9…Nd7" or "12. Rfe1".
                 const k = data.match.plies;
                 const san = chess.history()[k];
                 meta.textContent = san
-                    ? `Closest known opening — the game leaves known theory with ${Math.floor(k / 2) + 1}${k % 2 === 0 ? '. ' : '…'}${san}.`
+                    ? `Closest known opening. The game leaves known theory with ${Math.floor(k / 2) + 1}${k % 2 === 0 ? '. ' : '…'}${san}.`
                     : `Closest known opening, ${playedPlies - k} half-moves past documented theory.`;
             }
         } else {
@@ -265,8 +265,8 @@ if (dataNode) {
         fenMode = false;
         const no = Math.floor(n / 2) + 1;
         showPasteStatus(bad
-            ? `${no}${n % 2 === 0 ? '.' : '…'} ${bad} isn’t a legal move there — showing the moves before it.`
-            : tokens.length > MAX_PLIES ? `Showing the first ${MAX_PLIES / 2} moves — no named opening goes deeper.` : '');
+            ? `${no}${n % 2 === 0 ? '.' : '…'} ${bad} isn’t a legal move there. Showing the moves before it.`
+            : tokens.length > MAX_PLIES ? `Showing the first ${MAX_PLIES / 2} moves. No named opening goes deeper.` : '');
         syncBoardAndQuery();
     }
 

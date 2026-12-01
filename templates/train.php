@@ -32,7 +32,7 @@ ob_start();
         <h1><?= $esc($o['name']) ?> trainer</h1>
         <p class="parent-link">
             <a href="<?= $baseEsc . $esc('/openings/' . $o['slug']) ?>">Back to the opening</a>,
-            <a href="<?= $baseEsc . $esc('/train') ?>">all openings to practise</a> or
+            <a href="<?= $baseEsc . $esc('/train') ?>">all openings to practice</a> or
             <a href="<?= $baseEsc . $esc('/repertoire') ?>">my repertoire</a>
         </p>
     </header>
@@ -69,18 +69,18 @@ ob_start();
     </div>
 
     <section class="about-section train-about">
-        <h2>Practise the <?= $esc($o['name']) ?></h2>
+        <h2>Practice the <?= $esc($o['name']) ?></h2>
         <p>
             <?php if ($lead !== null): ?><?= $esc($lead) ?><?php endif; ?>
-            Play <?= $sideName ?>'s moves of the line from memory —
-            <code><?= $esc(Opening::keepNumbers(trim((string) $o['pgn_moves']))) ?></code> — and the trainer plays
+            Play <?= $sideName ?>'s moves of the line
+            (<code><?= $esc(Opening::keepNumbers(trim((string) $o['pgn_moves']))) ?></code>) from memory, and the trainer plays
             <?= $otherName ?>'s replies; "Play the other side" turns it around.
         </p>
         <?php if (count($lines) > 1): ?>
         <p>
             "Drill all" adds the <?= number_format(count($lines) - 1) ?> named
             line<?= count($lines) === 2 ? '' : 's' ?> that continue it<?php if ($others): ?>, such as
-            <?= implode(', ', array_map(static fn (array $l): string => '<a href="' . $baseEsc . $esc('/openings/' . $l['slug']) . '">'
+            <?= implode('; ', array_map(static fn (array $l): string => '<a href="' . $baseEsc . $esc('/openings/' . $l['slug']) . '">'
                 . $esc($l['name']) . '</a>', $others)) ?><?php endif; ?>.
         </p>
         <?php endif; ?>

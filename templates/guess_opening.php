@@ -72,7 +72,7 @@ ob_start();
             you pick the name of the line from four. One of the wrong names is often another line of the
             same opening, and that one still scores a little. The names are the ones Lichess uses.</p>
         <p>After each answer you can read about the opening: its statistics on Lichess, Stockfish's view
-            and the lines that follow. To practise one from memory, try the
+            and the lines that follow. To practice one from memory, try the
             <a href="<?= $baseEsc ?>/train">opening trainer</a>.</p>
         <p>Also every day: <a href="<?= $baseEsc ?>/games/guess-the-rating">guess the rating</a>.
             Your answers stay in this browser.</p>

@@ -85,7 +85,7 @@ ob_start();
     </table>
     <?php endif; ?>
 
-    <nav class="eco-nav" aria-label="Neighbouring ECO codes">
+    <nav class="eco-nav" aria-label="Neighboring ECO codes">
         <?php if ($prevCode): ?>
             <a href="<?= $baseEsc . $esc('/eco/' . $prevCode) ?>">Previous: ECO <?= $prevCode ?></a>
         <?php else: ?><span></span><?php endif; ?>

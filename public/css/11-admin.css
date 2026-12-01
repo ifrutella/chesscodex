@@ -26,7 +26,8 @@
     flex-wrap: wrap;
 }
 .admin-meta strong { color: var(--accent); }
-.admin-logout button {
+.admin-logout button,
+.admin-btn-neutral {
     padding: 0.25rem 0.6rem;
     background: transparent;
     border: 1px solid var(--border);
@@ -35,7 +36,8 @@
     font-size: 0.85rem;
     cursor: pointer;
 }
-.admin-logout button:hover { border-color: var(--accent); color: var(--accent); }
+.admin-logout button:hover,
+.admin-btn-neutral:hover { border-color: var(--accent); color: var(--accent); }
 .admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .admin-table th,
 .admin-table td {
@@ -256,6 +258,7 @@
 .admin-login button,
 .admin-actions button,
 .admin-logout button,
+.admin-btn-neutral,
 .admin-btn-accept,
 .admin-btn-reject {
     min-height: 2.25rem;
@@ -380,6 +383,8 @@
 }
 @media (max-width: 600px) {
     .admin-actions { grid-template-columns: 1fr; }
+    .admin-table th:nth-child(5),
+    .admin-table .admin-preview { display: none; }
 }
 @media (max-width: 768px) {
     .admin-diff { grid-template-columns: 1fr; }

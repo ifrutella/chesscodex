@@ -167,7 +167,7 @@ async function copyToClipboard(text) {
             await copyToClipboard(text.textContent.trim());
             Toast.show('Citation copied');
         } catch {
-            Toast.show('Copy failed — your browser blocked clipboard access', 'error');
+            Toast.show('Copy failed: your browser blocked clipboard access', 'error');
         }
     });
 })();
@@ -184,7 +184,7 @@ async function copyToClipboard(text) {
             await copyToClipboard(url);
             Toast.show('Link copied');
         } catch {
-            Toast.show('Copy failed — your browser blocked clipboard access', 'error');
+            Toast.show('Copy failed: your browser blocked clipboard access', 'error');
         }
     });
 })();
@@ -350,7 +350,7 @@ async function copyToClipboard(text) {
                 status.dataset.state = 'error';
             }
         } catch {
-            status.textContent = 'Network error — please try again.';
+            status.textContent = 'Network error. Please try again.';
             status.dataset.state = 'error';
         } finally {
             button.disabled = false;
@@ -455,7 +455,7 @@ if (!dataNode) {
                 a.href = openingPathFmt.replace('{slug}', encodeURIComponent(data.match.slug));
                 a.textContent = data.match.name + (data.match.tail ? ' – ' + data.match.tail : '') + ' (' + data.match.eco + ')';
                 // A named line exactly here, or the last one these moves passed.
-                exploreEl.append(data.match.exact ? ' — ' : ' — beyond the named lines; the last one was ', a);
+                exploreEl.append(data.match.exact ? '. Named line: ' : '. Past the named lines; the last one was ', a);
             })
             .catch(() => {});
     }

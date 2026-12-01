@@ -209,7 +209,7 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
                     <?= $esc(t('nav.search')) ?>
                     <kbd class="kbd-hint" aria-hidden="true">/</kbd>
                 </a>
-                <a class="nav-train" href="<?= $baseEsc . $esc('/train') ?>" title="Practise an opening's moves from memory"<?= $navAria('/train') ?>>Trainer</a>
+                <a class="nav-train" href="<?= $baseEsc . $esc('/train') ?>" title="Practice an opening's moves from memory"<?= $navAria('/train') ?>>Trainer</a>
                 <a href="<?= $baseEsc . $esc('/games') ?>" title="Daily chess games and puzzles"<?= $navAria('/games', '/puzzles') ?>>Games</a>
                 <a href="<?= $baseEsc . $esc('/repertoire') ?>" title="The lines you saved, to drill and download" rel="nofollow"<?= $navAria('/repertoire') ?>>Repertoire</a>
                 <?php if ($adminPending !== null): ?>

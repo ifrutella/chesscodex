@@ -77,7 +77,7 @@ return [
     'play.diff.beginner.desc'  => 'Often blunders pieces. Great for learning the position.',
     'play.diff.casual.desc'    => 'Decent club player. Will punish obvious mistakes.',
     'play.diff.intermediate.desc' => 'Strong amateur. Solid tactics and positional play.',
-    'play.diff.strong.desc'    => 'Master-level. Sharp tactics, good endgame.',
+    'play.diff.strong.desc'    => 'Near master strength. Sharp tactics, good endgame.',
     'play.diff.master.desc'    => 'Stockfish at full strength. Near-perfect play.',
     'play.game'                => 'Game',
     'play.button.new'          => 'New game',

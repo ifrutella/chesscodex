@@ -2,7 +2,7 @@ Alekhine's Defense (1.e4 Nf6) is a provocative hypermodern reply to 1.e4. Black 
 
 ### Origins
 
-The opening is named after Alexander Alekhine, who introduced it at the 1921 Budapest tournament in games against Endre Steiner and Fritz Sämisch. Bobby Fischer used it twice against Boris Spassky in their 1972 world championship match, and Viktor Korchnoi's use of it enhanced its reputation. Lev Alburt played it almost exclusively at grandmaster level. Magnus Carlsen has used it occasionally, notably beating Veselin Topalov with it at Linares 2008.
+The opening is named after Alexander Alekhine, who introduced it at the 1921 Budapest tournament in games against Endre Steiner and Fritz Sämisch. Bobby Fischer used it twice against Boris Spassky in their 1972 world championship match, and Viktor Korchnoi's games with it added to its reputation. Lev Alburt played it almost exclusively at grandmaster level. Magnus Carlsen has used it occasionally, notably beating Veselin Topalov with it at Linares 2008.
 
 ### The idea
 

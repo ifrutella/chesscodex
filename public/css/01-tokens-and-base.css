@@ -161,6 +161,8 @@ select:focus-visible {
 
 /* Headings */
 h1,
+h2 { text-wrap: balance; }
+h1,
 h2,
 h3 {
     font-family: var(--font-display);

@@ -30,7 +30,7 @@ Trying to keep the pawn with ...b5 is risky. After 3.e3 b5? 4.a4 c6 5.axb5 cxb5?
 
 - Clear, principled play that frees Black's game quickly: the c8-bishop is not shut in.
 - Less theory than the [Queen's Gambit Declined](/openings/queens-gambit-declined) or the [Slav](/openings/slav-defense).
-- Positions with an isolated d-pawn teach valuable middlegame skills.
+- Positions with an isolated d-pawn teach middlegame skills.
 
 **Weaknesses**
 

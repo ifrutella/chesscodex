@@ -25,8 +25,7 @@ ob_start();
         </p>
         <p>
             It's a hobby project. I'm still learning. If something feels rough, it probably
-            is. Feedback is welcome via the <strong>Write a description or report a mistake</strong> form on
-            any opening page.
+            is. Feedback is welcome via the form at the bottom of any opening page.
         </p>
     </section>
 
@@ -116,8 +115,7 @@ ob_start();
     <section class="about-section">
         <h2>Contact</h2>
         <p>
-            The fastest way to flag something is the <strong>Write a description or report a
-            mistake</strong> form on any opening page: pick “A mistake on this page” for wrong
+            The fastest way to flag something is the form at the bottom of any opening page: pick “A mistake on this page” for wrong
             moves, names or numbers. Reports are read, never published.
         </p>
         <p>

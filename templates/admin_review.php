@@ -40,7 +40,7 @@ ob_start();
         <dd><?= htmlspecialchars($s['author_name'] ?? '(anonymous)', ENT_QUOTES, 'UTF-8') ?><?php if (!empty($s['author_email'])): ?> · <?= htmlspecialchars($s['author_email'], ENT_QUOTES, 'UTF-8') ?><?php endif; ?></dd>
     </dl>
 
-    <h2>Side-by-side diff</h2>
+    <h2>Current and submitted</h2>
     <div class="admin-diff">
         <div class="admin-diff-col">
             <h3 class="admin-diff-heading">
@@ -93,7 +93,7 @@ ob_start();
             <form method="post" action="<?= $baseEsc ?>/admin/review/<?= (int) $s['id'] ?>/reject">
                 <input type="hidden" name="csrf" value="<?= $csrf ?>">
                 <label><?= $isReport ? 'Optional note (what you fixed)' : 'Optional reason for rejection' ?><input type="text" name="notes" maxlength="255"></label>
-                <button type="submit" class="admin-btn-reject"><?= $isReport ? 'Close the report' : 'Reject' ?></button>
+                <button type="submit" class="<?= $isReport ? 'admin-btn-neutral' : 'admin-btn-reject' ?>"><?= $isReport ? 'Close the report' : 'Reject' ?></button>
             </form>
         </div>
     <?php else: ?>

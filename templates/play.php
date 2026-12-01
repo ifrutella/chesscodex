@@ -36,7 +36,7 @@ $island = [
 <article class="play">
     <header class="play-header">
         <span class="eco-tag"><?= htmlspecialchars($o['eco'], ENT_QUOTES, 'UTF-8') ?></span>
-        <h1><?= htmlspecialchars(t('play.h1', ['name' => $o['name']]), ENT_QUOTES, 'UTF-8') ?></h1>
+        <h1><?= htmlspecialchars(t('play.h1', ['name' => Opening::article($o['name']) . $o['name']]), ENT_QUOTES, 'UTF-8') ?></h1>
         <p class="parent-link">
             <a href="<?= $baseEsc . htmlspecialchars('/openings/' . $o['slug'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(t('play.back'), ENT_QUOTES, 'UTF-8') ?></a>
         </p>
@@ -76,7 +76,7 @@ $island = [
                 <ol id="play-moves" class="move-list" aria-label="<?= htmlspecialchars(t('play.game'), ENT_QUOTES, 'UTF-8') ?>"></ol>
                 <p class="play-export">
                     <button type="button" id="play-copy-pgn">Copy PGN</button>
-                    <a id="play-lichess" href="https://lichess.org/analysis" target="_blank" rel="noopener">Analyse on Lichess ↗</a>
+                    <a id="play-lichess" href="https://lichess.org/analysis" target="_blank" rel="noopener">Analyze on Lichess ↗</a>
                 </p>
             </section>
 
@@ -128,7 +128,7 @@ $island = [
 <?php
 $body = ob_get_clean();
 $needsBoard = true;
-$title = t('play.title', ['name' => $o['name']]);
+$title = t('play.title', ['name' => Opening::article($o['name']) . $o['name']]);
 $description = t('play.description', ['name' => $o['name']]);
 $noindex = true;
 require __DIR__ . '/layout.php';

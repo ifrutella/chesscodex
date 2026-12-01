@@ -18,7 +18,7 @@ The b2-bishop is the key piece: it helps control the central squares and puts pr
 
 **Strengths**
 
-- Unfamiliar positions for many opponents, which is valuable in fast games.
+- Unfamiliar positions for many opponents, which helps in fast games.
 - Flexible: White adapts the setup to Black's choice.
 - Clear pressure along the long diagonal.
 
