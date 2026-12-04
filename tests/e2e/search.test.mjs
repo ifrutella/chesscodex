@@ -18,7 +18,8 @@ test('by name: typing "najdorf" lists suggestions that link to Najdorf openings'
     await go(page, '/search');
     await page.type('#search-name-input', 'najdorf');
     await page.waitForSelector('#search-name-results a[role="option"]');
-    const hrefs = await page.$$eval('#search-name-results a[role="option"]', (as) => as.map((a) => new URL(a.href).pathname));
+    // Openings only: the last option, "See all N matches", goes to /search?q=.
+    const hrefs = await page.$$eval('#search-name-results a[role="option"]:not(.search-by-name-all)', (as) => as.map((a) => new URL(a.href).pathname));
     assert.ok(hrefs.length > 0);
     assert.ok(hrefs.every((h) => h.startsWith('/openings/') && h.includes('najdorf')), hrefs.join(' '));
     // Enter follows the first suggestion.
