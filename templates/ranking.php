@@ -38,7 +38,7 @@ $texts = [
                  . ($first ? ' ' . $first['name'] . ' leads with ' . Rankings::compact($first['games']) . ' games.' : ''),
     ],
     'gambits' => [
-        'title' => 'List of All Chess Gambits (' . number_format(count($allGambits ?? [])) . ') with Moves & Win Rates',
+        'title' => 'Chess Gambits: List of All ' . number_format(count($allGambits ?? [])) . ' with Moves & Win Rates',
         'h1'    => 'Chess gambits',
         'lede'  => 'All ' . number_format(count($allGambits ?? [])) . ' named lines that offer or accept a gambit, with their moves and how often each side wins on Lichess.',
         'desc'  => 'List of all ' . number_format(count($allGambits ?? [])) . ' chess gambits and countergambits A–Z with their moves and ECO codes, and the 100 most played with how often White and Black win.',

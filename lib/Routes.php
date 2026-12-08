@@ -253,6 +253,7 @@ final class Routes
         $counts   = array_map('count', Opening::allAlphabetical());
         $total    = array_sum($counts);
         $families = Opening::familiesByLetter();
+        $firstMoves = Opening::firstMoves();
         require __DIR__ . '/../templates/openings_index.php';
     }
 

@@ -149,4 +149,38 @@ class OpeningLists
         }
         return $out;
     }
+
+    /**
+     * The 20 first moves, most played first: [
+     *   'san' => "1. e4", 'name', 'slug' of the one-move line,
+     *   'games' => Lichess games that began with it, 'lines' => named lines under it,
+     *   'replies' => the 4 most played two-move lines: ['san' => "c5", 'name', 'slug'],
+     * ]. Shares come from summing 'games'. Cached on disk for 6 h.
+     *
+     * @return list<array{san: string, name: string, slug: string, games: int, lines: int, replies: list<array{san: string, name: string, slug: string}>}>
+     */
+    public static function firstMoves(): array
+    {
+        return Cache::remember('first-moves', 21600, static function (): array {
+            $db    = chess_codex_db();
+            $lines = $db->query("SELECT substr(uci, 1, 4) AS m, COUNT(*) AS n FROM codex_openings GROUP BY m")
+                        ->fetchAll(PDO::FETCH_KEY_PAIR);
+            $out = [];
+            foreach ($db->query("SELECT uci, name, slug, pgn_moves, COALESCE(popularity, 0) AS games
+                                 FROM codex_openings WHERE move_count = 1 ORDER BY games DESC") as $r) {
+                $out[$r['uci']] = ['san' => (string) $r['pgn_moves'], 'name' => (string) $r['name'],
+                                   'slug' => (string) $r['slug'], 'games' => (int) $r['games'],
+                                   'lines' => (int) ($lines[$r['uci']] ?? 0), 'replies' => []];
+            }
+            foreach ($db->query("SELECT uci, name, slug, pgn_moves FROM codex_openings
+                                 WHERE move_count = 2 ORDER BY COALESCE(popularity, 0) DESC, id") as $r) {
+                $first = substr((string) $r['uci'], 0, 4);
+                if (isset($out[$first]) && count($out[$first]['replies']) < 4) {
+                    $out[$first]['replies'][] = ['san' => (string) preg_replace('/^.*\s/', '', (string) $r['pgn_moves']),
+                                                 'name' => (string) $r['name'], 'slug' => (string) $r['slug']];
+                }
+            }
+            return array_values($out);
+        });
+    }
 }

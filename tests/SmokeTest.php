@@ -23,7 +23,7 @@ final class SmokeTest extends TestCase
             // name => [path, status, text the body contains]
             '/'                              => ['/', 200, 'Caissa Codex'],
             '/about'                         => ['/about', 200, 'high school student'],
-            '/openings'                      => ['/openings', 200, 'A–Z'],
+            '/openings'                      => ['/openings', 200, 'by first move'],
             '/best-openings-for-white'       => ['/best-openings-for-white', 200, 'White score'],
             '/gambits'                       => ['/gambits', 200, 'Gambit'],
             '/openings/sicilian-defense'     => ['/openings/sicilian-defense', 200, 'Sicilian'],

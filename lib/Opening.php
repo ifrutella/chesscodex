@@ -290,6 +290,12 @@ class Opening
         return OpeningLists::familiesByLetter();
     }
 
+    /** @return list<array{san: string, name: string, slug: string, games: int, lines: int, replies: list<array{san: string, name: string, slug: string}>}> */
+    public static function firstMoves(): array
+    {
+        return OpeningLists::firstMoves();
+    }
+
     /** @return list<array<string, mixed>> */
     public static function topPopular(int $limit = 12): array
     {
