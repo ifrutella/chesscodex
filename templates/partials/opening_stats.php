@@ -6,6 +6,7 @@
  *
  * @var array<string, mixed> $o
  * @var int        $plies       the line's length in plies
+ * @var string     $lastMoveText the line's last move, "3. Bf4"
  * @var array{white: int, black: int, draws: int, top_moves: list<array<string, mixed>>, cached_at: mixed, fresh: bool}|null $stats       cached Lichess numbers
  * @var int        $statsTotal  games in them
  * @var list<array{0: string, 1: int, 2: string, 3: string, 4: string}> $statsRows   the next moves
@@ -25,6 +26,11 @@
         <section class="opening-stats" id="opening-stats" aria-busy="<?= $stats ? 'false' : 'true' ?>" aria-live="polite"
                  data-stats="<?= $stats ? ($stats['fresh'] ? 'fresh' : 'stale') : 'none' ?>">
             <h2><?= htmlspecialchars(t('opening.stats.title'), ENT_QUOTES, 'UTF-8') ?></h2>
+            <?php if ($lastMoveText !== ''): /* app.js shows it while the board is away from the line's last position */ ?>
+            <p class="stats-elsewhere" id="stats-elsewhere" hidden>These numbers are for the position after
+                <?= htmlspecialchars($lastMoveText, ENT_QUOTES, 'UTF-8') ?>, the line's last move.
+                <button type="button" id="stats-back">Back to <?= htmlspecialchars($lastMoveText, ENT_QUOTES, 'UTF-8') ?></button></p>
+            <?php endif; ?>
             <?php if ($stats && $statsTotal === 0): ?>
                 <p class="stats-status" data-state="empty"><?= htmlspecialchars(t('opening.stats.no_games'), ENT_QUOTES, 'UTF-8') ?></p>
             <?php elseif ($stats): ?>

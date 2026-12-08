@@ -442,7 +442,9 @@ if (!dataNode) {
         const ply = explore.base;
         const played = moves.map((m, k) => ((ply + k) % 2 === 0 || k === 0 ? moveNoOf(ply + k) : '') + m.san).join(' ');
         exploreEl.hidden = false;
-        exploreEl.textContent = 'Off the line: ' + played;
+        exploreEl.textContent = "Off this page's line: " + played + '.';
+        // One move past the line's end is a move of the statistics table itself.
+        showStatsNote(ply !== positions.length - 1 || moves.length > 1);
         announce(label(ply + moves.length - 1, last.san), fen);
         // Which named line these moves reach (one request, the newest wins).
         const all = positions.slice(1, ply + 1).map((p) => p.san).concat(moves.map((m) => m.san));
@@ -454,8 +456,11 @@ if (!dataNode) {
                 const a = document.createElement('a');
                 a.href = openingPathFmt.replace('{slug}', encodeURIComponent(data.match.slug));
                 a.textContent = data.match.name + (data.match.tail ? ' – ' + data.match.tail : '') + ' (' + data.match.eco + ')';
-                // A named line exactly here, or the last one these moves passed.
-                exploreEl.append(data.match.exact ? '. Named line: ' : '. Past the named lines; the last one was ', a);
+                // A named line exactly here, or the last one these moves passed
+                // (left unnamed when that is this page).
+                if (data.match.exact) exploreEl.append(' These moves reach ', a, '.');
+                else if (a.pathname === location.pathname) exploreEl.append(' No named line goes this far.');
+                else exploreEl.append(' No named line goes this far; the last one on the way was ', a, '.');
             })
             .catch(() => {});
     }
@@ -562,7 +567,16 @@ if (!dataNode) {
         if (nextBtn) nextBtn.disabled = i === positions.length - 1;
         announce(i > 0 ? label(i - 1, positions[i].san) : '', positions[i].fen);
         document.querySelectorAll('.stats-move-btn.is-active').forEach((b) => b.classList.remove('is-active'));
+        showStatsNote(i !== positions.length - 1);
     }
+
+    // The statistics and the engine score are for the line's last position:
+    // say so while the board shows another one.
+    const statsNote = document.getElementById('stats-elsewhere');
+    function showStatsNote(away) {
+        if (statsNote) statsNote.hidden = !away;
+    }
+    document.getElementById('stats-back')?.addEventListener('click', () => setPosition(positions.length - 1));
 
     // A move in the statistics table: shown on the board after the line's
     // last move. ← or "‹" goes back into the line.
@@ -574,7 +588,9 @@ if (!dataNode) {
             if (!startExplore(positions.length - 1, btn.dataset.san)) return;
             btn.classList.add('is-active');
             const r = boardEl.getBoundingClientRect();
-            if (r.bottom < 0 || r.top > window.innerHeight) boardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // Less than half of the board in view: bring it in.
+            const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+            if (seen < r.height / 2) boardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
     }
 

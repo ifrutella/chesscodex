@@ -80,3 +80,36 @@ test('play: a move on the board shows in the game list and the Lichess link', as
     assert.deepEqual(page.problems, []);
   } finally { await page.close(); }
 });
+
+test('on a laptop screen the trainer and play buttons stay above the fold', async () => {
+  const page = await newPage(browser, { width: 1440, height: 760 });
+  try {
+    for (const [path, sel] of [['/train/london-system', '#train-restart'], ['/play/london-system', '.play-board-wrap .board-controls button']]) {
+      await go(page, path);
+      const bottom = await page.$eval(sel, (b) => b.getBoundingClientRect().bottom);
+      assert.ok(bottom <= 760, `${path}: ${sel} ends at ${bottom}px`);
+    }
+  } finally { await page.close(); }
+});
+
+test('trainer: the "drill all" box says this line plus the lines that continue it', async () => {
+  const page = await newPage(browser);
+  try {
+    await go(page, '/train/london-system');
+    const n = (await page.$eval('#train-data', (e) => JSON.parse(e.textContent))).lines.length;
+    assert.match(await page.$eval('#train-all-label', (e) => e.textContent),
+      new RegExp(`^Drill this line and the ${n - 1 === 1 ? 'named line that continues' : (n - 1) + ' named lines that continue'} it; `));
+  } finally { await page.close(); }
+});
+
+test('play: Stockfish starts at Casual (~1500); a saved level wins', async () => {
+  const page = await newPage(browser);
+  try {
+    await go(page, '/play/london-system');
+    const checked = () => page.$eval('#play-difficulty [aria-checked="true"]', (b) => b.dataset.level);
+    assert.equal(await checked(), '5');
+    await page.evaluate(() => localStorage.setItem('codex-engine-level', '15:1500:0'));
+    await go(page, '/play/london-system');
+    assert.equal(await checked(), '15');
+  } finally { await page.close(); }
+});

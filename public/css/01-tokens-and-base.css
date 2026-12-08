@@ -158,6 +158,14 @@ textarea:focus-visible,
 select:focus-visible {
     outline-color: transparent;
 }
+/* On a touch screen the whole label of a checkbox or radio is the target:
+   at least 44px tall. */
+@media (pointer: coarse) {
+    label:has(> input[type="checkbox"], > input[type="radio"]) {
+        min-block-size: 44px;
+        align-items: center;
+    }
+}
 
 /* Headings */
 h1,

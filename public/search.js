@@ -191,7 +191,8 @@ if (dataNode) {
                 tag.className = 'eco-tag';
                 tag.textContent = c.eco;
                 a.appendChild(tag);
-                a.appendChild(document.createTextNode(c.name));
+                // Same-name lines carry the moves that tell them apart, as in the match above.
+                a.appendChild(document.createTextNode(c.name + (c.tail ? ' – ' + c.tail : '')));
                 li.appendChild(a);
                 ulEl.appendChild(li);
             });

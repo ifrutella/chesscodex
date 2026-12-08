@@ -2,7 +2,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { Chess } from '../../vendor/chess.min.js';
-import { launch, newPage, go, expectBoard } from './helpers.mjs';
+import { launch, newPage, go, expectBoard, movePiece } from './helpers.mjs';
 
 let browser;
 before(async () => { browser = await launch(); });
@@ -21,6 +21,40 @@ test('the board renders the final position and the move list marks the last move
     assert.deepEqual(await active(page), ['c5']);
     assert.equal(await page.$eval('#board-next', (b) => b.disabled), true);
     assert.equal(await page.$eval('#board-prev', (b) => b.disabled), false);
+    assert.deepEqual(page.problems, []);
+  } finally { await page.close(); }
+});
+
+test('away from the last position the statistics say which position they are for', async () => {
+  const page = await newPage(browser);
+  try {
+    await go(page, '/openings/sicilian-defense');
+    const note = () => page.$eval('#stats-elsewhere', (e) => e.hidden);
+    assert.equal(await note(), true);
+    await page.click('#board-prev');
+    assert.equal(await note(), false);
+    assert.match(await page.$eval('#stats-elsewhere', (e) => e.textContent), /after\s+1…c5, the line's last move/);
+    await page.click('#stats-back');
+    await expectBoard(page, '#board', at('e4', 'c5'));
+    assert.equal(await note(), true);
+
+    // One move past the line's end is a move of the statistics table: no note.
+    // The text under the board does not contradict itself.
+    const explored = async (re) => {
+      await page.waitForFunction((src) => new RegExp(src).test(document.querySelector('#board-explore').textContent), { timeout: 5000 }, re.source)
+        .catch(() => {});
+      assert.match(await page.$eval('#board-explore', (e) => e.textContent), re);
+    };
+    await movePiece(page, '#board', 'g1', 'f3');
+    await explored(/^Off this page's line: 2\. Nf3\. (These moves reach .+\.|No named line goes this far)/);
+    assert.equal(await note(), true);
+
+    // Off the line from an earlier position: the note.
+    await page.click('#board-prev');
+    await page.click('#board-prev');
+    await movePiece(page, '#board', 'e7', 'e5');
+    await explored(/^Off this page's line: 1… e5\. These moves reach .+\.$/);
+    assert.equal(await note(), false);
     assert.deepEqual(page.problems, []);
   } finally { await page.close(); }
 });

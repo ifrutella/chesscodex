@@ -85,8 +85,8 @@ $island = [
                 <p class="play-engine-state" data-state="loading" aria-live="polite"><?= htmlspecialchars(t('play.engine.loading'), ENT_QUOTES, 'UTF-8') ?></p>
                 <p class="play-current-level" id="play-current-level">
                     <?= htmlspecialchars(t('play.difficulty'), ENT_QUOTES, 'UTF-8') ?>
-                    <strong class="play-current-level-name"><?= htmlspecialchars(t('play.diff.intermediate'), ENT_QUOTES, 'UTF-8') ?></strong>
-                    <span class="play-current-level-elo"><?= htmlspecialchars(t('play.difficulty.elo', ['elo' => '~1900']), ENT_QUOTES, 'UTF-8') ?></span>
+                    <strong class="play-current-level-name"><?= htmlspecialchars(t('play.diff.casual'), ENT_QUOTES, 'UTF-8') ?></strong>
+                    <span class="play-current-level-elo"><?= htmlspecialchars(t('play.difficulty.elo', ['elo' => '~1500']), ENT_QUOTES, 'UTF-8') ?></span>
                 </p>
                 <div class="play-difficulty" id="play-difficulty" role="radiogroup" aria-label="Engine difficulty">
                     <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="0"  data-mt="100"  data-novice="1" data-name="<?= htmlspecialchars(t('play.diff.novice'), ENT_QUOTES, 'UTF-8') ?>"       data-elo="~600"  data-desc="<?= htmlspecialchars(t('play.diff.novice.desc'), ENT_QUOTES, 'UTF-8') ?>">
@@ -97,11 +97,11 @@ $island = [
                         <span class="diff-name"><?= htmlspecialchars(t('play.diff.beginner'), ENT_QUOTES, 'UTF-8') ?></span>
                         <span class="diff-elo">~1100</span>
                     </button>
-                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="5"  data-mt="500"  data-name="<?= htmlspecialchars(t('play.diff.casual'), ENT_QUOTES, 'UTF-8') ?>"       data-elo="~1500" data-desc="<?= htmlspecialchars(t('play.diff.casual.desc'), ENT_QUOTES, 'UTF-8') ?>">
+                    <button type="button" role="radio" aria-checked="true" tabindex="0" data-level="5"  data-mt="500"  data-name="<?= htmlspecialchars(t('play.diff.casual'), ENT_QUOTES, 'UTF-8') ?>"       data-elo="~1500" data-desc="<?= htmlspecialchars(t('play.diff.casual.desc'), ENT_QUOTES, 'UTF-8') ?>">
                         <span class="diff-name"><?= htmlspecialchars(t('play.diff.casual'), ENT_QUOTES, 'UTF-8') ?></span>
                         <span class="diff-elo">~1500</span>
                     </button>
-                    <button type="button" role="radio" aria-checked="true" tabindex="0" data-level="10" data-mt="1000" data-name="<?= htmlspecialchars(t('play.diff.intermediate'), ENT_QUOTES, 'UTF-8') ?>" data-elo="~1900" data-desc="<?= htmlspecialchars(t('play.diff.intermediate.desc'), ENT_QUOTES, 'UTF-8') ?>">
+                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="10" data-mt="1000" data-name="<?= htmlspecialchars(t('play.diff.intermediate'), ENT_QUOTES, 'UTF-8') ?>" data-elo="~1900" data-desc="<?= htmlspecialchars(t('play.diff.intermediate.desc'), ENT_QUOTES, 'UTF-8') ?>">
                         <span class="diff-name"><?= htmlspecialchars(t('play.diff.intermediate'), ENT_QUOTES, 'UTF-8') ?></span>
                         <span class="diff-elo">~1900</span>
                     </button>
@@ -114,7 +114,7 @@ $island = [
                         <span class="diff-elo">~2700+</span>
                     </button>
                 </div>
-                <p class="play-difficulty-desc" id="play-difficulty-desc"><?= htmlspecialchars(t('play.diff.intermediate.desc'), ENT_QUOTES, 'UTF-8') ?></p>
+                <p class="play-difficulty-desc" id="play-difficulty-desc"><?= htmlspecialchars(t('play.diff.casual.desc'), ENT_QUOTES, 'UTF-8') ?></p>
             </section>
 
         </aside>

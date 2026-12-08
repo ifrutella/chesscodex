@@ -173,7 +173,7 @@ test('play: the difficulty radios are in the HTML and arrow keys move the choice
   const html = await (await fetch(BASE + '/play/sicilian-defense')).text();
   const group = html.match(/<div class="play-difficulty"[\s\S]*?<\/div>/)[0];
   assert.equal((group.match(/role="radio"/g) || []).length, 6);
-  assert.deepEqual(group.match(/aria-checked="(true|false)"/g).map((a) => a.slice(14, -1)), ['false', 'false', 'false', 'true', 'false', 'false']);
+  assert.deepEqual(group.match(/aria-checked="(true|false)"/g).map((a) => a.slice(14, -1)), ['false', 'false', 'true', 'false', 'false', 'false']);
 
   const page = await newPage(browser);
   try {

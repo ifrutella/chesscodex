@@ -109,3 +109,16 @@ test('year charts: hovering a chart shows its tooltip', async () => {
     assert.deepEqual(page.problems, []);
   } finally { await page.close(); }
 });
+
+test('phone: every main menu link is on screen; touch labels are 44px tall', async () => {
+  const page = await newPage(browser);
+  try {
+    await page.setViewport({ width: 375, height: 812, isMobile: true, hasTouch: true });
+    await go(page, '/train/london-system');
+    const off = await page.$$eval('.site-nav a', (as) => as
+      .filter((a) => { const r = a.getBoundingClientRect(); return r.width === 0 || r.left < 0 || r.right > innerWidth; })
+      .map((a) => a.textContent.trim()));
+    assert.deepEqual(off, []);
+    assert.ok(await page.$eval('label.train-scope', (l) => l.getBoundingClientRect().height) >= 44);
+  } finally { await page.close(); }
+});

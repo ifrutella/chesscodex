@@ -90,6 +90,7 @@ trait RoutesApi
                 'name'  => $c['name'],
                 'slug'  => $c['slug'],
                 'plies' => (int) $c['move_count'],
+                'tail'  => Opening::distinguishingTail($c),
             ], $continuations),
         ]);
     }

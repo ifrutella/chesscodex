@@ -56,7 +56,7 @@ ob_start();
                 <?php if (count($lines) > 1): ?>
                     <label class="train-scope">
                         <input type="checkbox" id="train-all">
-                        <span id="train-all-label">Drill all <?= count($lines) ?> lines of this opening, lines due for review first</span>
+                        <span id="train-all-label">Drill this line and the <?= count($lines) - 1 === 1 ? 'named line that continues it' : (count($lines) - 1) . ' named lines that continue it' ?>; lines due for review come first</span>
                     </label>
                 <?php endif; ?>
                 <p class="train-due" id="train-due"></p>

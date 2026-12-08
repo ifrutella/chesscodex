@@ -10,7 +10,7 @@ ob_start();
         <h1>My repertoire</h1>
         <p class="lede">The lines you saved on opening pages with <strong>My repertoire: + White</strong> or
             <strong>+ Black</strong>, by the side you play them with. They are kept in this browser only.
-            Nothing is sent anywhere until you download them.</p>
+            Downloading saves a PGN file on your device and sends nothing to a server.</p>
     </header>
     <?php foreach (['white' => 'White', 'black' => 'Black'] as $side => $Side): ?>
         <section class="repertoire-side" data-side="<?= $side ?>">

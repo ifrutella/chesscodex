@@ -16,6 +16,27 @@
 .suggest-status[data-state="error"] { color: var(--danger); }
 .stats-status { color: var(--muted); margin: var(--space-1) 0; }
 .stats-status[data-state="error"] { color: var(--danger); }
+.stats-elsewhere {
+    margin: var(--space-2) 0;
+    padding: var(--space-2) var(--space-3);
+    background: var(--accent-soft);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+}
+.stats-elsewhere[hidden] { display: none; }
+.stats-elsewhere button {
+    display: block;
+    margin-top: var(--space-2);
+    min-block-size: 2.75rem;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+}
+.stats-elsewhere button:hover { background: var(--accent); color: var(--bg-elevated); }
 .search-empty { margin: 0; }
 /* Lazy-loaded subtree status row (Loading… or an error message). */
 .opening-subtree-status {
@@ -832,7 +853,8 @@ html .cg-wrap coords.squares { text-transform: none; }
     pointer-events: none;
 }
 .toast {
-    pointer-events: auto;
+    /* Text only: clicks go through to whatever it covers (an open menu). */
+    pointer-events: none;
     padding: 0.55rem 1.1rem;
     background: var(--fg);
     color: var(--bg);

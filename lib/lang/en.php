@@ -35,7 +35,7 @@ return [
     'opening.stats.failed'     => 'Statistics could not be loaded.',
     'opening.stats.attribution'=> 'Rated Lichess games between players rated 1600 to 2500, from the Lichess opening explorer, updated',
     'opening.description.title'=> 'Description',
-    'opening.variations'       => 'Variations ({count})',
+    'opening.variations'       => 'Named lines one move on ({count})',
     'opening.variations.show'  => 'Show all {count} variations',
     'opening.variations.hide'  => 'Show fewer',
 

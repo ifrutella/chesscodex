@@ -76,7 +76,7 @@ ob_start();
                 </tbody>
             </table>
         </div>
-        <p class="ranking-method">Games: share of blitz, rapid and classical Lichess games between players rated 1600 and up.</p>
+        <p class="ranking-method">Games: share of blitz, rapid and classical Lichess games between players rated 1600 to 2500.</p>
     </section>
     <?php endif; ?>
 

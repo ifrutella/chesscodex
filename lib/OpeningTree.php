@@ -255,12 +255,12 @@ class OpeningTree
         $canonQuery = trim($canonQuery);
         $stmt = chess_codex_db()->prepare(
             $canonQuery === ''
-                ? "SELECT id, eco, name, slug, depth, pgn_canon, move_count
+                ? "SELECT id, eco, name, slug, depth, pgn_canon, pgn_moves, move_count
                    FROM codex_openings
                    WHERE parent_id IS NULL
                    ORDER BY popularity DESC, id ASC
                    LIMIT :lim"
-                : "SELECT id, eco, name, slug, depth, pgn_canon, move_count
+                : "SELECT id, eco, name, slug, depth, pgn_canon, pgn_moves, move_count
                    FROM codex_openings
                    WHERE pgn_canon >= :lo AND pgn_canon < :hi
                      AND move_count > :myplies

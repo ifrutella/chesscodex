@@ -215,6 +215,12 @@
         gap: var(--space-6);
         align-items: start;
     }
+    /* On a laptop the status line, the buttons and the move field under the
+       board stay on screen: the board gives up height for them. */
+    .play-grid .opening-board {
+        max-width: max(320px, min(520px, calc(100vh - 23rem)));
+        max-width: max(320px, min(520px, calc(100dvh - 23rem)));
+    }
 }
 
 /* Train */

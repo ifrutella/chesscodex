@@ -72,6 +72,16 @@ test('by moves: "e4 c5 Nf3 d6" pasted and submitted finds the opening it names',
   } finally { await page.close(); }
 });
 
+test('possible continuations that share a name show the moves that tell them apart', async () => {
+  const page = await newPage(browser);
+  try {
+    await go(page, '/search?moves=' + encodeURIComponent('e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6'));
+    await page.waitForFunction(() => !document.getElementById('search-continuations').hidden);
+    const items = await page.$$eval('#search-continuations li', (l) => l.map((li) => li.textContent));
+    assert.ok(items.some((t) => /Najdorf Variation – 5…a6 6\. Bg5$/.test(t)), items.join(' | '));
+  } finally { await page.close(); }
+});
+
 test('by PGN: headers, numbers and comments are ignored', async () => {
   const page = await newPage(browser);
   try {

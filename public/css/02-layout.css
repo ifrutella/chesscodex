@@ -132,22 +132,13 @@ body > .container { flex: 1 0 auto; width: 100%; }
     .site-nav {
         order: 3;
         flex-basis: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
+        /* Every link stays in view: the row wraps instead of scrolling sideways. */
+        flex-wrap: wrap;
         margin: 0;
-        gap: var(--space-3);
+        gap: 0 var(--space-3);
         font-size: 0.9rem;
-        scrollbar-width: none;
-        /* The row scrolls sideways: its right end fades out, and the end padding
-           lets the last link scroll clear of the fade. */
-        padding-inline-end: 1.5rem;
-        mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
     }
-    .site-nav::-webkit-scrollbar { display: none; }
-    .site-nav a { white-space: nowrap; }
-}
-@media (max-width: 440px) {
-    .site-nav .nav-train { display: none; }
+    .site-nav a { white-space: nowrap; display: inline-flex; align-items: center; min-block-size: 2rem; }
 }
 
 /* Footer */

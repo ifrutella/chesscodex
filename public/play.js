@@ -77,11 +77,11 @@ if (dataNode) {
     let engineThinking = false;
     let pendingFen = null; // FEN we last asked the engine to think about
 
-    // Difficulty: skill 0..20, movetime in ms. Default Intermediate.
+    // Difficulty: skill 0..20, movetime in ms. Default Casual (~1500).
     // noviceMode = true at the lowest level — plays random legal moves part
     // of the time so the effective Elo dips below what Stockfish alone gives.
-    let skillLevel = 10;
-    let moveTimeMs = 1000;
+    let skillLevel = 5;
+    let moveTimeMs = 500;
     let noviceMode = false;
     const NOVICE_RANDOM_PROB = 0.6;
     try {
