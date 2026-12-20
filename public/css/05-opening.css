@@ -615,7 +615,9 @@ body:not(.has-board) .opening-board:empty { display: none; }
     margin: 0;
     counter-reset: toc-counter;
 }
-.description-toc li { counter-increment: toc-counter; margin: 0.2rem 0; }
+/* The links' 0.3rem padding (03-components.css) makes each 28 px tall; this
+   gap keeps neighbours from overlapping, so each keeps 24 px (WCAG 2.5.8). */
+.description-toc li { counter-increment: toc-counter; margin: 0.5rem 0; }
 .description-toc li::before {
     content: counter(toc-counter) '.';
     color: var(--muted);
