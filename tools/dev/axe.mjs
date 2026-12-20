@@ -1,4 +1,4 @@
-// axe-core (WCAG 2.1 A + AA) over the local site in headless Edge, DevTools protocol.
+// axe-core (WCAG 2.2 A + AA) over the local site in headless Edge, DevTools protocol.
 //
 //   AXE=/path/to/axe.min.js node tools/dev/axe.mjs [--port 8099] [--pages /,/about]
 //        [--out result.json] [--modes desktop-light,phone-dark]
@@ -49,7 +49,7 @@ ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id &
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; waiting.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const evalJs = async (expr) => (await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true })).result.result.value;
 
-const RUN = `axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })
+const RUN = `axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })
   .then((r) => r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help,
     nodes: v.nodes.map((n) => ({ target: n.target.join(' '), summary: (n.any.concat(n.all, n.none)[0] || {}).message || '' })) })))`;
 
