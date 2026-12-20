@@ -77,6 +77,30 @@ final class SmokeTest extends TestCase
         if ($contains !== '') $this->assertStringContainsString($contains, $body, $path);
     }
 
+    /**
+     * The layout preloads both web fonts by globbing the build's hashed file
+     * names: exactly two, each served and each the file style.min.css uses (a
+     * font package update renames them, and deploys never delete old files).
+     */
+    public function testFontsPreloaded(): void
+    {
+        $get = static function (string $path): string {
+            $ch = curl_init(self::base() . $path);
+            curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_USERAGENT => 'caissa-codex-smoke/1.0']);
+            $body = (string) curl_exec($ch);
+            return curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200 ? $body : '';
+        };
+        $page = $get('/');
+        preg_match_all('#<link rel="preload" href="([^"]+\.woff2)" as="font"#', $page, $fonts);
+        $this->assertCount(2, $fonts[1]);
+        $styles = preg_match('#href="([^"]+/style\.min\.css[^"]*)"#', $page, $css) === 1 ? $get($css[1]) : '';
+        $this->assertNotSame('', $styles);
+        foreach ($fonts[1] as $href) {
+            $this->assertNotSame('', $get($href), $href);
+            $this->assertStringContainsString(basename($href), $styles, $href);
+        }
+    }
+
     private static function base(): string
     {
         return rtrim((string) (getenv('SMOKE_BASE') ?: 'https://chesscodex.org'), '/');

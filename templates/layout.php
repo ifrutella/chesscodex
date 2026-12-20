@@ -143,6 +143,13 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
              half-styled and then reflow (PageSpeed CLS 0.72 on mobile). Being
              blocking, it made an inlined "critical CSS" block pointless: every
              rule of that block was set again here. ~14 KB brotli, cached. */ ?>
+    <?php /* The two web fonts every page uses (latin), fetched alongside the
+             CSS instead of after it: arriving late, they reflowed text painted
+             in the fallback (CLS up to 0.33). The build hashes their names. */ ?>
+    <?php foreach (['source-serif-4', 'source-sans-3'] as $font):
+        foreach (glob($projectRoot . "/public/fonts/$font-latin-wght-normal-*.woff2") ?: [] as $file): ?>
+    <link rel="preload" href="<?= $baseEsc ?>/public/fonts/<?= $esc(basename($file)) ?>" as="font" type="font/woff2" crossorigin>
+    <?php endforeach; endforeach; ?>
     <link rel="stylesheet" href="<?= $asset('/public/style.min.css') ?>">
     <?php
     // Chessground board CSS — only loaded on pages that actually render a
