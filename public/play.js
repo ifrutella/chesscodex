@@ -147,6 +147,7 @@ if (dataNode) {
                 promotion,
             });
             if (move) {
+                typed.say(`Stockfish played ${lastMoveLabel()}.`);
                 syncBoard();
                 renderMoveList();
                 tickGame();
@@ -257,6 +258,13 @@ if (dataNode) {
     const typed = moveInput('play-move', () => chess, onUserMove);
     const setBoardLabel = describeBoard(boardEl, 'play-move');
 
+    // "3. Nc3" for the game's last move, the opening's moves included; '' before any move.
+    function lastMoveLabel() {
+        const plies = openingSans.length + chess.history().length;
+        const lastSan = chess.history().slice(-1)[0] || openingSans[openingSans.length - 1];
+        return lastSan ? label(plies - 1, lastSan) : '';
+    }
+
     function syncBoard() {
         const sideToMove = chess.turn() === 'w' ? 'white' : 'black';
         const last = chess.history({ verbose: true }).slice(-1)[0];
@@ -270,9 +278,7 @@ if (dataNode) {
             },
         });
         typed.setEnabled(sideToMove === userColor);
-        const plies = openingSans.length + chess.history().length;
-        const lastSan = chess.history().slice(-1)[0] || openingSans[openingSans.length - 1];
-        setBoardLabel(boardText(lastSan ? label(plies - 1, lastSan) : '', chess.turn()));
+        setBoardLabel(boardText(lastMoveLabel(), chess.fen()));
         // Persist after every position change so a refresh restores us
         // exactly where we left off. clearGame() runs on New game / Resign.
         if (chess.history().length > 0) saveGame();
@@ -425,6 +431,7 @@ if (dataNode) {
         renderMoveList();
         syncBoard();
         tickGame();
+        typed.say(lastMoveLabel() ? `Taken back to the position after ${lastMoveLabel()}.` : 'Taken back to the starting position.');
     });
 
     document.getElementById('play-flip').addEventListener('click', () => {

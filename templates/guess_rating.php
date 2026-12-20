@@ -45,7 +45,8 @@ ob_start();
         <div class="play-board-wrap">
             <p class="game-meta" id="rg-meta" tabindex="-1"></p>
             <div id="rg-board" class="opening-board"></div>
-            <p class="train-status" id="rg-move"></p>
+            <?php /* Read out when the visitor steps through the game; rating-game.js turns it off while it plays itself. */ ?>
+            <p class="train-status" id="rg-move" aria-live="polite"></p>
             <div class="board-controls">
                 <button id="rg-start" type="button">Start</button>
                 <button id="rg-back" type="button">Back</button>

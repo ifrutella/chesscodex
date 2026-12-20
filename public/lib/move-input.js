@@ -37,12 +37,14 @@ export function resolveMove(chess, text) {
 
 // Wires the form of templates/partials/move_input.php. `getChess()` returns the game as it is
 // now; `onMove(from, to, promotion)` makes the move the way a mouse move does and may return the
-// sentence to announce ('' for none, as the page announces it itself). Returns { setEnabled }.
+// sentence to announce ('' for none, as the page announces it itself). Returns { setEnabled, say }:
+// say(text) reads out a change of the board the visitor did not make, such as the other side's reply.
 export function moveInput(id, getChess, onMove) {
     const form = document.getElementById(id + '-form');
-    if (!form) return { setEnabled() {} };
+    if (!form) return { setEnabled() {}, say() {} };
     const input = document.getElementById(id);
     const msg = document.getElementById(id + '-msg');
+    const said = document.getElementById(id + '-said');
     let wantFocus = false;   // the visitor was typing here when it was switched off for the engine's move
 
     document.addEventListener('focusin', (e) => { if (e.target !== input) wantFocus = false; });
@@ -68,12 +70,33 @@ export function moveInput(id, getChess, onMove) {
             input.disabled = !on;
             if (on && wantFocus && (document.activeElement === document.body || document.activeElement === null)) input.focus();
         },
+        say(text) { said.textContent = text; },
     };
 }
 
-// The text alternative of a board: where the game stands, in words.
-export const boardText = (lastMove, turn) => 'Chess board: '
-    + (lastMove ? `position after ${lastMove}` : 'starting position') + `, ${turn === 'w' ? 'White' : 'Black'} to move`;
+const PIECES = [['k', 'king', 'king'], ['q', 'queen', 'queens'], ['r', 'rook', 'rooks'],
+    ['b', 'bishop', 'bishops'], ['n', 'knight', 'knights'], ['p', 'pawn', 'pawns']];
+
+// "king g1, rooks a1 f1, pawns a2 b2" for one side of a FEN's placement field.
+function sidePieces(placement, white) {
+    const at = {};
+    placement.split('/').forEach((row, r) => {
+        let file = 0;
+        for (const ch of row) {
+            if (/\d/.test(ch)) { file += Number(ch); continue; }
+            if ((ch === ch.toUpperCase()) === white) (at[ch.toLowerCase()] ||= []).push('abcdefgh'[file] + (8 - r));
+            file += 1;
+        }
+    });
+    return PIECES.filter(([p]) => at[p]).map(([p, one, many]) => `${at[p].length > 1 ? many : one} ${at[p].sort().join(' ')}`).join(', ');
+}
+
+// The text alternative of a board: where the game stands and where every piece is, in words.
+export const boardText = (lastMove, fen) => {
+    const [placement, turn] = fen.split(' ');
+    return 'Chess board: ' + (lastMove ? `position after ${lastMove}` : 'starting position')
+        + `, ${turn === 'w' ? 'White' : 'Black'} to move. White: ${sidePieces(placement, true)}. Black: ${sidePieces(placement, false)}.`;
+};
 
 // role="img" with a label kept current by the page, pointing at the move field's hint.
 export function describeBoard(el, id) {

@@ -1,7 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Chess } from '../../vendor/chess.min.js';
-import { resolveMove } from '../../public/lib/move-input.js';
+import { resolveMove, boardText } from '../../public/lib/move-input.js';
+
+test('boardText: the move, who is to move, and every piece by side', () => {
+    const c = new Chess();
+    assert.equal(boardText('', c.fen()), 'Chess board: starting position, White to move. '
+        + 'White: king e1, queen d1, rooks a1 h1, bishops c1 f1, knights b1 g1, pawns a2 b2 c2 d2 e2 f2 g2 h2. '
+        + 'Black: king e8, queen d8, rooks a8 h8, bishops c8 f8, knights b8 g8, pawns a7 b7 c7 d7 e7 f7 g7 h7.');
+    assert.equal(boardText('41. Kf2', '8/8/4k3/8/8/8/5K2/7R b - - 3 41'),
+        'Chess board: position after 41. Kf2, Black to move. White: king f2, rook h1. Black: king e6.');
+});
 
 const run = (fen, text) => { const r = resolveMove(new Chess(fen), text); return r.move ? r.move.san.replace(/[+#]/g, '') : r.error; };
 

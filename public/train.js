@@ -98,7 +98,7 @@ if (node) {
             movable: { color: mine ? color : undefined, dests: mine ? dests() : new Map() },
         });
         typed.setEnabled(mine);
-        setBoardLabel(boardText(last ? label(chess.history().length - 1, last.san) : '', chess.turn()));
+        setBoardLabel(boardText(last ? label(chess.history().length - 1, last.san) : '', chess.fen()));
         // Full moves, like "3 moves" on the opening page (sans counts plies).
         $('train-progress').textContent = sans.length
             ? `Move ${Math.ceil(Math.min(ply, sans.length) / 2)} of ${Math.ceil(sans.length / 2)}` : '';
@@ -130,6 +130,7 @@ if (node) {
         busy = true;
         sync();
         setTimeout(() => {
+            typed.say(`${chess.turn() === 'w' ? 'White' : 'Black'} played ${label(ply, sans[ply])}.`);
             chess.move(sans[ply]);
             ply += 1;
             busy = false;

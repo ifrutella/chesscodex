@@ -490,7 +490,7 @@ if (!dataNode) {
     const liveEl = document.getElementById('board-live');
     let announced = false;   // not for the position the page opens on
     function announce(lastMove, fen) {
-        setBoardLabel(boardText(lastMove, fen.split(' ')[1]));
+        setBoardLabel(boardText(lastMove, fen));
         if (announced && liveEl) liveEl.textContent = lastMove ? lastMove + (fen.split(' ')[1] === 'w' ? ', White to move' : ', Black to move') : 'Starting position';
         announced = true;
     }

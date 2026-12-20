@@ -44,6 +44,8 @@ if (node) {
         ply = Math.max(0, Math.min(p, sans.length));
         board.set({ fen: fens[ply], lastMove: ply ? moves[ply - 1] : undefined });
         const total = Math.ceil(sans.length / 2);
+        // A move every 0.7 s would flood a screen reader: silent while the game plays itself.
+        $('rg-move').setAttribute('aria-live', timer ? 'off' : 'polite');
         // "Move 12 of 40: Nf3", or ": …Nf6" for Black's move.
         $('rg-move').textContent = ply
             ? `Move ${Math.ceil(ply / 2)} of ${total}: ${ply % 2 ? '' : '…'}${sans[ply - 1]}`

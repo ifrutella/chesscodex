@@ -57,6 +57,8 @@ if (node) {
         const n = Number(chess.fen().split(' ')[5]);
         return last.color === 'w' ? `${n}. ${last.san}` : `${n - 1}… ${last.san}`;
     }
+    // Reads out the move the other side has just played.
+    const sayReply = () => typed.say(`${chess.turn() === 'w' ? 'Black' : 'White'} played ${lastLabel()}.`);
 
     function sync() {
         const turn = chess.turn() === 'w' ? 'white' : 'black';
@@ -71,7 +73,7 @@ if (node) {
             movable: { color: mine ? color : undefined, dests: mine ? dests() : new Map() },
         });
         typed.setEnabled(mine);
-        setBoardLabel(boardText(lastLabel(), chess.turn()));
+        setBoardLabel(boardText(lastLabel(), chess.fen()));
         $('pz-hint').disabled = !mine;
         $('pz-solution').disabled = done || busy;
     }
@@ -143,6 +145,7 @@ if (node) {
             step += 1;
             busy = false;
             sync();
+            sayReply();
         }, 450);
     }
 
@@ -164,6 +167,7 @@ if (node) {
             play(solution[0]);
             step = 1;
             busy = false;
+            sayReply();
             status(`Find the best move for ${side()}.`);
             sync();
         }, 600);
@@ -210,15 +214,18 @@ if (node) {
         record(false);
         board.setAutoShapes([{ orig: solution[step].slice(0, 2), brush: 'green' }]);
         status('The piece to move is marked. The puzzle counts as a miss now.');
+        typed.say(`The piece to move is on ${solution[step].slice(0, 2)}.`);
     });
     $('pz-solution').addEventListener('click', () => {
         if (done || busy) return;
         record(false);
         busy = true;
         board.setAutoShapes([]);
+        const shown = [];
         const playRest = () => {
-            if (step >= solution.length) { busy = false; finish(); return; }
+            if (step >= solution.length) { busy = false; typed.say(`The solution: ${shown.join(', ')}.`); finish(); return; }
             play(solution[step]);
+            shown.push(lastLabel());
             step += 1;
             sync();
             setTimeout(playRest, 700);

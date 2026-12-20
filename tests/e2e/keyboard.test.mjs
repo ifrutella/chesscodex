@@ -4,6 +4,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { Chess } from '../../vendor/chess.min.js';
 import { launch, newPage, go, BASE, expectBoard } from './helpers.mjs';
+import { label } from '../../public/lib/helpers.js';
 
 let browser;
 before(async () => { browser = await launch(); });
@@ -19,6 +20,8 @@ const type = async (page, id, text) => {
   await page.keyboard.press('Enter');
 };
 const msg = (page, id) => page.$eval('#' + id + '-msg', (e) => e.textContent);
+// The hidden polite line that reads out what the other side did.
+const said = (page, id) => page.$eval('#' + id + '-said', (e) => e.getAttribute('aria-live') + ': ' + e.textContent);
 
 test('opening: a typed SAN or UCI move is played like a mouse move', async () => {
   const page = await newPage(browser);
@@ -66,12 +69,12 @@ test('opening: the board has a text alternative and arrow keys announce the move
     await go(page, '/openings/sicilian-defense');
     await ready(page, 'board-move');
     assert.equal(await page.$eval('#board', (e) => e.getAttribute('role')), 'img');
-    assert.equal(await page.$eval('#board', (e) => e.getAttribute('aria-label')), 'Chess board: position after 1…c5, White to move');
+    assert.match(await page.$eval('#board', (e) => e.getAttribute('aria-label')), /^Chess board: position after 1…c5, White to move\. White: king e1, .* pawns a2 b2 c2 d2 e4 f2 g2 h2\. Black: king e8, .* pawns a7 b7 c5 d7 e7 f7 g7 h7\.$/);
     assert.equal(await page.$eval('#board', (e) => e.getAttribute('aria-describedby')), 'board-move-hint');
     assert.equal(await page.$eval('#board-live', (e) => e.getAttribute('aria-live')), 'polite');
     await page.keyboard.press('ArrowLeft');
     await page.waitForFunction(() => document.getElementById('board-live').textContent === '1. e4, Black to move');
-    assert.equal(await page.$eval('#board', (e) => e.getAttribute('aria-label')), 'Chess board: position after 1. e4, Black to move');
+    assert.match(await page.$eval('#board', (e) => e.getAttribute('aria-label')), /^Chess board: position after 1\. e4, Black to move\. White: .* pawns a2 b2 c2 d2 e4 f2 g2 h2\. Black: .* pawns a7 b7 c7 d7 e7 f7 g7 h7\.$/);
     await page.keyboard.press('ArrowRight');
     await page.waitForFunction(() => document.getElementById('board-live').textContent === '1…c5, White to move');
     await page.click('#board-reset');
@@ -96,7 +99,8 @@ test('play: typed moves reach the engine; the field is off while it thinks', asy
     await waitPlies(page, 3);   // e4 c5 and the engine's move
     await ready(page, 'play-move');
     assert.equal(await page.$eval('#play-board', (e) => e.getAttribute('role')), 'img');
-    assert.match(await page.$eval('#play-board', (e) => e.getAttribute('aria-label')), /^Chess board: position after 2\. \S+, Black to move$/);
+    assert.match(await page.$eval('#play-board', (e) => e.getAttribute('aria-label')), /^Chess board: position after 2\. \S+, Black to move\. White: king /);
+    assert.match(await said(page, 'play-move'), /^polite: Stockfish played 2\. \S+\.$/);
 
     let { c, n } = await played(page);
     const san = c.moves()[0];
@@ -107,6 +111,7 @@ test('play: typed moves reach the engine; the field is off while it thinks', asy
     ({ c, n } = await played(page));
     assert.equal(c.history()[3], san);
     await expectBoard(page, '#play-board', c);
+    assert.equal(await said(page, 'play-move'), `polite: Stockfish played 3. ${c.history()[4]}.`);
 
     // From and to squares.
     const mv = c.moves({ verbose: true })[0];
@@ -119,6 +124,10 @@ test('play: typed moves reach the engine; the field is off while it thinks', asy
     await type(page, 'play-move', 'Qa1');
     assert.match(await msg(page, 'play-move'), /not a legal move/);
     assert.equal((await played(page)).n, count);
+
+    // Undo says where the game is now.
+    await page.click('#play-undo');
+    assert.match(await said(page, 'play-move'), /^polite: Taken back to the position after \d+\. \S+\.$/);
     assert.deepEqual(page.problems, []);
   } finally { await page.close(); }
 });
@@ -161,6 +170,7 @@ test('train: a typed right move is accepted, a wrong one rejected, UCI works', a
     game.move(sans[first + 1]);
     await expectBoard(page, '#train-board', game);
     await ready(page, 'train-move');
+    assert.equal(await said(page, 'train-move'), `polite: ${cfg.color === 'white' ? 'Black' : 'White'} played ${label(first + 1, sans[first + 1])}.`);
     const m = new Chess(game.fen()).move(sans[first + 2]);
     await page.$eval('#train-status', (e) => { e.textContent = ''; });
     await type(page, 'train-move', m.from + m.to + (m.promotion || ''));
@@ -188,6 +198,37 @@ test('play: the difficulty radios are in the HTML and arrow keys move the choice
     assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-checked')), 'true');
     await page.keyboard.press('ArrowLeft');
     assert.equal(await checked(), start);
+    assert.deepEqual(page.problems, []);
+  } finally { await page.close(); }
+});
+
+test('puzzles: the opening move, a hint and the solution are read out', async () => {
+  const page = await newPage(browser);
+  try {
+    await go(page, '/puzzles');
+    await page.waitForFunction(() => / played /.test(document.getElementById('pz-move-said').textContent), { timeout: 10000 });
+    assert.match(await said(page, 'pz-move'), /^polite: (White|Black) played \d+(\.|…) \S+\.$/);
+    await page.click('#pz-hint');
+    assert.match(await said(page, 'pz-move'), /^polite: The piece to move is on [a-h][1-8]\.$/);
+    await page.click('#pz-solution');
+    await page.waitForFunction(() => /^The solution: /.test(document.getElementById('pz-move-said').textContent), { timeout: 20000 });
+    assert.match(await said(page, 'pz-move'), /^polite: The solution: \d+(\.|…) \S+(, \d+(\.|…) \S+)*\.$/);
+    assert.deepEqual(page.problems, []);
+  } finally { await page.close(); }
+});
+
+test('guess the rating: a move stepped to by hand is read out, the game playing itself is not', async () => {
+  const page = await newPage(browser);
+  try {
+    await go(page, '/games/guess-the-rating');
+    const move = () => page.$eval('#rg-move', (e) => e.getAttribute('aria-live') + ': ' + e.textContent);
+    await page.click('#rg-forward');
+    assert.match(await move(), /^polite: Move 1 of \d+: \S+$/);
+    await page.click('#rg-play');
+    await page.waitForFunction(() => document.getElementById('rg-move').getAttribute('aria-live') === 'off', { timeout: 3000 });
+    await page.click('#rg-play');   // pause
+    await page.click('#rg-back');
+    assert.match(await move(), /^polite: Move \d+ of \d+: /);
     assert.deepEqual(page.problems, []);
   } finally { await page.close(); }
 });
