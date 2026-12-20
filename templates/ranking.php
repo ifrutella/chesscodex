@@ -343,8 +343,8 @@ ob_start();
         <?php foreach ($byFamily as $family => $lines): ?>
         <?php /* Open in the markup; public/gambits.js folds the groups on a phone. */ ?>
         <details class="openings-letter openings-family" id="<?= $esc($familyId($family)) ?>" open>
-            <summary><h3><?= $esc($family) ?> <span class="openings-letter-count"><?= count($lines) === 1 ? '1 line' : count($lines) . ' lines' ?></span>
-                <a class="gambits-up" href="#gambits-contents">↑ Contents</a></h3></summary>
+            <summary><h3><?= $esc($family) ?> <span class="openings-letter-count"><?= count($lines) === 1 ? '1 line' : count($lines) . ' lines' ?></span></h3></summary>
+            <a class="gambits-up" href="#gambits-contents">↑ Contents</a>
             <ul class="openings-letter-list">
                 <?php foreach ($lines as $g):
                     $name  = (string) $g['name'];

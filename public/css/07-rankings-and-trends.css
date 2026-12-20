@@ -233,11 +233,24 @@
 .gambits-filter input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .gambits-filter-count { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .gambits-filter-empty { color: var(--muted); }
+/* Not inside the <summary>: a link there is a control inside a control
+   (WCAG 4.1.2), and the summary's children take no clicks (01-tokens), so a
+   click folded the group. Placed back at the end of the heading's line (on a
+   phone, on its own line under it); it shows while the group is open. */
+.gambits-all details { position: relative; }
+.gambits-all summary h3 { padding-right: 5.5rem; }
 .gambits-up {
-    margin-left: auto;
+    position: absolute;
+    top: var(--space-5); /* the group's padding-top (06-eco-and-index) */
+    right: 0;
+    font-family: var(--font-display);
     font-size: .8rem;
     font-weight: 400;
     color: var(--muted);
+}
+@media (max-width: 640px) {
+    .gambits-all summary h3 { padding-right: 0; }
+    .gambits-up { position: static; display: block; width: fit-content; margin-left: auto; }
 }
 .gambits-more {
     padding: .2rem .7rem;

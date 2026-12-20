@@ -1,7 +1,7 @@
 // Site-wide and list pages: theme toggle, service worker, repertoire, gambits filter, year charts.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { BASE, launch, newPage, go } from './helpers.mjs';
+import { BASE, launch, newPage, go, sleep } from './helpers.mjs';
 
 let browser;
 before(async () => { browser = await launch(); });
@@ -97,6 +97,19 @@ test('gambits: the filter narrows the list and says how many remain', async () =
     assert.equal(await page.$eval('.gambits-filter-empty', (e) => e.hidden), false);
     await page.$eval('#gambits-q', (i) => { i.value = ''; i.dispatchEvent(new Event('input')); });
     assert.equal(await visible(), all);
+  } finally { await page.close(); }
+});
+
+test('gambits: "↑ Contents" jumps to the contents and leaves its group open', async () => {
+  const page = await newPage(browser);
+  try {
+    await go(page, '/gambits');
+    const up = await page.$('#all-gambits details:nth-of-type(5) .gambits-up');
+    assert.equal(await up.evaluate((a) => !!a.closest('summary')), false);
+    await up.click();
+    await sleep(300);
+    assert.equal(await page.evaluate(() => location.hash), '#gambits-contents');
+    assert.equal(await up.evaluate((a) => a.closest('details').open), true);
   } finally { await page.close(); }
 });
 
