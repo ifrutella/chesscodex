@@ -51,6 +51,7 @@ $island = [
             <span class="play-color-piece" aria-hidden="true">&#9823;&#xFE0E;</span> Black
         </button>
     </div>
+    <p class="play-level-link"><a href="#play-status">Stockfish level: <span id="play-level-now"><?= htmlspecialchars(t('play.diff.casual'), ENT_QUOTES, 'UTF-8') ?>, ~1500 Elo</span></a></p>
 
     <div class="play-grid">
         <div class="play-board-wrap">

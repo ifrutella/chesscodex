@@ -131,6 +131,14 @@
     margin-top: var(--space-2);
     gap: 0.2rem 0.8rem;
 }
+/* The line is finished: what to press next. */
+.play-board-wrap button.is-next-step { background: var(--accent); border-color: var(--accent); color: var(--bg-elevated); }
+/* One column: the level is chosen below the board, so it is named above it too. */
+.play-level-link { margin: 0 0 var(--space-3); font-size: 0.9rem; }
+.play-level-link a { display: inline-block; line-height: 2rem; }
+@media (min-width: 720px) {
+    .play-level-link { display: none; }
+}
 .play-color-pick {
     display: flex;
     align-items: center;

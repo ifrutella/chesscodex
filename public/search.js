@@ -356,6 +356,13 @@ if (dataNode) {
                 if (!data || (data.matches || []).length > 0) return;
             }
         });
+        // /search?fen=… opens with that position looked up.
+        const preset = new URLSearchParams(location.search).get('fen');
+        if (preset) {
+            fenForm.closest('details').open = true;
+            document.getElementById('search-fen-input').value = preset;
+            fenForm.requestSubmit();
+        }
     }
 
     function renderFenResults(data) {

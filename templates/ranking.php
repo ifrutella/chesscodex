@@ -165,6 +165,11 @@ ob_start();
     <?php if ($allGambits): ?>
         <h2 class="ranking-heading" id="top-gambits">The 100 most-played gambits</h2>
     <?php endif; ?>
+    <?php if ($rows): ?>
+        <p class="ranking-legend">The three numbers are White's wins, draws and Black's wins, in percent.<?php
+            if ($evals): ?> Stockfish's score is in pawns: plus favors White, minus favors Black.<?php endif;
+            if ($trendShares): ?> <?= $trendFrom ?>–<?= $trendTo ?> is the change in the line's share of games.<?php endif; ?></p>
+    <?php endif; ?>
     <div class="ranking-table-wrap"<?= $rows ? '' : ' hidden' ?>>
         <table class="ranking-table ranking-stack sortable n-last">
             <thead>

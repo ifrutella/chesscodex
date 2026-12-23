@@ -4,10 +4,10 @@
  *
  * A name search is an <input data-name-search="<id of its result list>">
  * (templates/partials/name_search.php). Enter follows the highlighted
- * suggestion; with none highlighted, moves ("1.e4 e5", "e4 c5 Nf3") go to
+ * suggestion; with none highlighted, moves ("1.e4 e5", a PGN) and a FEN go to
  * the identifier on /search and a name goes to its first suggestion.
  */
-import { looksLikeMoves, movesLabel } from './lib/helpers.js';
+import { looksLikeFen, movesIn, movesLabel } from './lib/helpers.js';
 
 (function () {
     // Every page script carries the same data-base; a module has no document.currentScript.
@@ -16,6 +16,13 @@ import { looksLikeMoves, movesLabel } from './lib/helpers.js';
     const apiUrl = base + '/api/search';
     const openingPath = base + '/openings/';
     const searchPath = base + '/search';
+
+    // Where a search made of moves or a FEN is answered; null for a name.
+    function identifyUrl(q) {
+        if (looksLikeFen(q)) return searchPath + '?fen=' + encodeURIComponent(q);
+        const moves = movesIn(q);
+        return moves === '' ? null : searchPath + '?moves=' + encodeURIComponent(moves);
+    }
 
     function setUp(input) {
         const list = document.getElementById(input.dataset.nameSearch);
@@ -64,11 +71,14 @@ import { looksLikeMoves, movesLabel } from './lib/helpers.js';
             list.innerHTML = '';
             cursor = -1;
             input.removeAttribute('aria-activedescendant');
-            if (looksLikeMoves(q)) {
+            const identify = identifyUrl(q);
+            if (identify) {
                 const a = document.createElement('a');
-                a.href = searchPath + '?moves=' + encodeURIComponent(q);
+                a.href = identify;
                 a.className = 'search-by-name-moves';
-                a.textContent = 'Identify the opening after ' + q + '';
+                const moves = movesIn(q).split(' ');
+                a.textContent = looksLikeFen(q) ? 'Find the opening of this position'
+                    : 'Identify the opening after ' + (moves.length > 12 ? moves.slice(0, 12).join(' ') + '…' : q);
                 addOption(a);
             }
             matches.forEach(function (m) {
@@ -146,9 +156,10 @@ import { looksLikeMoves, movesLabel } from './lib/helpers.js';
             const q = input.value.trim();
             if (q === '') return;
             let target = list.querySelector('li.is-active a');
-            if (!target && looksLikeMoves(q)) {
+            const identify = identifyUrl(q);
+            if (!target && identify) {
                 e.preventDefault();
-                location.href = searchPath + '?moves=' + encodeURIComponent(q);
+                location.href = identify;
                 return;
             }
             if (!target && q === lastQuery) target = list.querySelector('[role="option"]');
@@ -162,6 +173,20 @@ import { looksLikeMoves, movesLabel } from './lib/helpers.js';
             }
         });
 
+        // A field of one line drops line breaks, which would join "a6" and "4. Ba4".
+        input.addEventListener('paste', function (e) {
+            const text = e.clipboardData ? e.clipboardData.getData('text') : '';
+            if (!/[\r\n]/.test(text)) return;
+            e.preventDefault();
+            input.setRangeText(text.replace(/\s+/g, ' ').trim(), input.selectionStart, input.selectionEnd, 'end');
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        // Sent without the Enter key: a phone keyboard, a browser's own search.
+        if (input.form) input.form.addEventListener('submit', function (e) {
+            const identify = identifyUrl(input.value.trim());
+            if (identify) { e.preventDefault(); location.href = identify; }
+        });
+
         // A prefilled field suggests at once (the 404 page), except on
         // /search?q=…, where the page itself lists every match.
         const listedByPage = !input.form && new URLSearchParams(location.search).has('q');
@@ -169,6 +194,11 @@ import { looksLikeMoves, movesLabel } from './lib/helpers.js';
             lookup(input.value.trim());
         }
     }
+
+    // /search?q=… with moves or a FEN in it (an old link, a form sent without JavaScript).
+    const asked = location.pathname === searchPath ? new URLSearchParams(location.search).get('q') : null;
+    const answeredAt = asked ? identifyUrl(asked.trim()) : null;
+    if (answeredAt) location.replace(answeredAt);
 
     const inputs = document.querySelectorAll('input[data-name-search]');
     inputs.forEach(setUp);

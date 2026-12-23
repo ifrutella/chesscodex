@@ -1,6 +1,6 @@
 <?php
 /** @var array  $opening */
-/** @var array  $lines    Opening::withContinuations($opening), up to 300. */
+/** @var array  $lines    this line, then up to 299 that continue it, most played first. */
 /** @var string $baseUrl */
 /** @var string $siteUrl */
 $o       = $opening;
@@ -19,7 +19,6 @@ $sideName  = $island['color'] === 'white' ? 'White' : 'Black';
 $otherName = $island['color'] === 'white' ? 'Black' : 'White';
 // The most played lines that go on from this one, for the text below the board.
 $others = array_values(array_filter($lines, static fn (array $l): bool => $l['slug'] !== $o['slug'] && $l['name'] !== $o['name']));
-usort($others, static fn (array $a, array $b): int => (int) $b['popularity'] <=> (int) $a['popularity']);
 $byName = [];   // each name once, its most played line
 foreach ($others as $l) $byName[$l['name']] ??= $l;
 $others = array_slice(array_values($byName), 0, 8);
@@ -56,7 +55,7 @@ ob_start();
                 <?php if (count($lines) > 1): ?>
                     <label class="train-scope">
                         <input type="checkbox" id="train-all">
-                        <span id="train-all-label">Drill this line and the <?= count($lines) - 1 === 1 ? 'named line that continues it' : (count($lines) - 1) . ' named lines that continue it' ?>; lines due for review come first</span>
+                        <span id="train-all-label">Drill all <?= count($lines) ?> lines: this one and the <?= count($lines) - 1 === 1 ? 'named line that continues it' : (count($lines) - 1) . ' named lines that continue it' ?>. Lines due for review come first, then the most played.</span>
                     </label>
                 <?php endif; ?>
                 <p class="train-due" id="train-due"></p>

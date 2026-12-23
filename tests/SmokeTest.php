@@ -61,6 +61,17 @@ final class SmokeTest extends TestCase
         ];
     }
 
+    /** Pages may be served stale while Cloudflare refetches them; the ones that change daily may not. */
+    public function testStaleCopies(): void
+    {
+        if (!str_contains(self::base(), '127.0.0.1')) self::markTestSkipped('Live copies may be older than the deploy.');
+        foreach (['/openings/sicilian-defense' => true, '/' => false, '/games/guess-the-opening' => false, '/nonsense-page' => false] as $path => $stale) {
+            $sent = preg_grep('/^CDN-Cache-Control:/i', get_headers(self::base() . $path) ?: []) ?: [];
+            self::assertCount(1, $sent, $path);
+            self::assertSame($stale, str_contains(implode($sent), 'stale-while-revalidate'), $path);
+        }
+    }
+
     #[DataProvider('routes')]
     public function testRoute(string $path, int $status, string $contains): void
     {

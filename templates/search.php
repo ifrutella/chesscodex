@@ -26,6 +26,15 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                 : number_format($nameTotal) . ($nameTotal === 1 ? ' opening matches ' : ' openings match ') . $nameQuoted ?></h2>
             <?php if ($nameTotal === 0): ?>
                 <p>Try fewer words, or identify the opening from its moves below.</p>
+                <p>Other pages:
+                    <?php foreach ([
+                        '/games' => 'Games and puzzles',
+                        '/train' => 'Opening trainer',
+                        '/gambits' => 'Chess gambits',
+                        '/best-openings-for-white/beginners' => 'Best openings for beginners as White',
+                        '/best-openings-for-black/beginners' => 'Best openings for beginners as Black',
+                    ] as $href => $label): ?><?= $href === '/games' ? '' : ', ' ?><a href="<?= $baseEsc . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?>.
+                </p>
             <?php elseif ($nameTotal > 200): ?>
                 <p>The first 200 are listed. Add a word to shorten the list.</p>
             <?php endif; ?>

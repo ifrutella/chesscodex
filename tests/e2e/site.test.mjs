@@ -128,15 +128,18 @@ test('phone: every main menu link is on screen; touch labels are 44px tall', asy
   try {
     await page.setViewport({ width: 375, height: 812, isMobile: true, hasTouch: true });
     await go(page, '/train/london-system');
-    const off = await page.$$eval('.site-nav a', (as) => as
+    // ECO is left out of the phone menu; the search is in the row above it.
+    const off = await page.$$eval('.header-search, .site-nav a:not(.nav-wide)', (as) => as
       .filter((a) => { const r = a.getBoundingClientRect(); return r.width === 0 || r.left < 0 || r.right > innerWidth; })
       .map((a) => a.textContent.trim()));
     assert.deepEqual(off, []);
+    const rows = await page.$$eval('.site-nav a:not(.nav-wide)', (as) => new Set(as.map((a) => Math.round(a.getBoundingClientRect().top))).size);
+    assert.equal(rows, 1, 'the menu fits in one row');
     assert.ok(await page.$eval('label.train-scope', (l) => l.getBoundingClientRect().height) >= 44);
   } finally { await page.close(); }
 });
 
-test("phone: only the site's name sticks, and a contents link shows its heading below it", async () => {
+test("phone: only the site's name and the search stick, and a contents link shows its heading below it", async () => {
   const page = await newPage(browser);
   try {
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
@@ -146,9 +149,10 @@ test("phone: only the site's name sticks, and a contents link shows its heading 
     await sleep(300);
     const at = await page.evaluate(() => {
       const box = (sel) => document.querySelector(sel).getBoundingClientRect();
-      return { brand: box('.brand').top, bar: box('.brand').bottom, nav: box('.site-nav').bottom, heading: box('#volume-C h2').top };
+      return { brand: box('.brand').top, search: box('.header-search').top, bar: box('.brand').bottom, nav: box('.site-nav').bottom, heading: box('#volume-C h2').top };
     });
     assert.equal(at.brand, 0);
+    assert.equal(at.search, 0);
     assert.ok(at.nav < 0, `the menu is still on screen: ${JSON.stringify(at)}`);
     assert.ok(at.heading >= at.bar && at.heading < 200, JSON.stringify(at));
   } finally { await page.close(); }

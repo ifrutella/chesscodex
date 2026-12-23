@@ -53,11 +53,18 @@ if (node) {
     }
     const isDue = (slug) => { const r = store.get('codex-train')[slug]; return !r || r.due <= Date.now(); };
 
+    // Lines due for review first, then new ones in the page's order (most played
+    // first), then the rest; "Next line" goes on to one not offered on this visit.
+    const offered = new Set();
     function pickLine(previous) {
         if (!drillAll) return lines[0];
-        const due = lines.filter((l) => isDue(l.slug) && l !== previous);
-        const pool = due.length ? due : lines.filter((l) => l !== previous);
-        return (pool.length ? pool : lines)[Math.floor(Math.random() * (pool.length || lines.length))];
+        const seen = store.get('codex-train');
+        const rank = (l) => (!isDue(l.slug) ? 2 : seen[l.slug] ? 0 : 1);
+        const pool = lines.filter((l) => l !== previous).sort((a, b) => rank(a) - rank(b));
+        let next = pool.find((l) => !offered.has(l));
+        if (!next) { offered.clear(); next = pool[0] || lines[0]; }
+        offered.add(next);
+        return next;
     }
 
     const sansOf = (pgn) => { const c = new Chess(); c.load_pgn(pgn, { sloppy: true }); return c.history(); };
@@ -98,6 +105,9 @@ if (node) {
             movable: { color: mine ? color : undefined, dests: mine ? dests() : new Map() },
         });
         typed.setEnabled(mine);
+        const done = sans.length > 0 && ply >= sans.length;
+        $('train-hint').disabled = done;
+        $('train-next').classList.toggle('is-next-step', done);
         setBoardLabel(boardText(last ? label(chess.history().length - 1, last.san) : '', chess.fen()));
         // Full moves, like "3 moves" on the opening page (sans counts plies).
         $('train-progress').textContent = sans.length

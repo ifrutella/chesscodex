@@ -92,13 +92,39 @@ test('on a laptop screen the trainer and play buttons stay above the fold', asyn
   } finally { await page.close(); }
 });
 
+test('trainer: after a finished line, "Next line" stands out and gives the most played new one', async () => {
+  const page = await newPage(browser);
+  try {
+    await go(page, '/train/italian-game');
+    await page.waitForFunction(() => /^You play/.test(document.getElementById('train-status').textContent));
+    const lines = await page.$eval('#train-data', (e) => JSON.parse(e.textContent).lines);
+    assert.equal(lines[0].slug, 'italian-game');
+    for (const san of ['e4', 'Nf3', 'Bc4']) {
+      await page.waitForFunction(() => !document.getElementById('train-move').disabled);
+      await page.type('#train-move', san);
+      await page.keyboard.press('Enter');
+      await sleep(600);
+    }
+    await page.waitForFunction(() => /^Line complete/.test(document.getElementById('train-status').textContent));
+    assert.ok(await page.$eval('#train-hint', (b) => b.disabled));
+    assert.ok(await page.$eval('#train-next', (b) => b.classList.contains('is-next-step')));
+    // Twice in a row: the second and the third line, not back and forth.
+    for (const n of [1, 2]) {
+      await page.click('#train-next');
+      assert.ok((await page.$eval('#train-line', (a) => a.href)).endsWith('/' + lines[n].slug));
+    }
+    assert.equal(await page.$eval('#train-hint', (b) => b.disabled), false);
+    assert.deepEqual(page.problems, []);
+  } finally { await page.close(); }
+});
+
 test('trainer: the "drill all" box says this line plus the lines that continue it', async () => {
   const page = await newPage(browser);
   try {
     await go(page, '/train/london-system');
     const n = (await page.$eval('#train-data', (e) => JSON.parse(e.textContent))).lines.length;
     assert.match(await page.$eval('#train-all-label', (e) => e.textContent),
-      new RegExp(`^Drill this line and the ${n - 1 === 1 ? 'named line that continues' : (n - 1) + ' named lines that continue'} it; `));
+      new RegExp(`^Drill all ${n} lines: this one and the ${n - 1 === 1 ? 'named line that continues' : (n - 1) + ' named lines that continue'} it\\. `));
   } finally { await page.close(); }
 });
 

@@ -51,10 +51,18 @@ export const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').re
 export const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, ' ').trim();
 
-// SAN moves, optionally numbered: the whole query has to be made of them.
-const MOVE = '(?:\\d+\\.+\\s*)?(?:O-O(?:-O)?|0-0(?:-0)?|[KQRBNkqrn]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBNqrbn])?)[+#]?';
-const MOVES_RE = new RegExp('^\\s*' + MOVE + '(?:\\s+' + MOVE + ')*\\s*$');
-export const looksLikeMoves = function (q) { return /\d|^[a-h][1-8]\b/.test(q) && MOVES_RE.test(q); };
+// The moves in a search made of nothing else, as "e4 c5 Nf3": typed moves with or
+// without numbers, also "e4.c5.nf3", or a whole PGN. '' for anything else, and for
+// a game that starts from a position of its own.
+const MOVE_RE = /^(?:O-O(?:-O)?|[KQRBNkqrn]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBNqrbn])?)[+#]?$/;
+export function movesIn(q) {
+    if (!/\d/.test(q) || /\[\s*(FEN|SetUp)\s/i.test(q)) return '';
+    const tokens = sanTokens(q.replace(/[.,]+/g, ' ')).filter((tok) => !/^\d+$/.test(tok));
+    return tokens.every((tok) => MOVE_RE.test(tok)) ? tokens.join(' ') : '';
+}
+
+// A FEN, or only its piece placement.
+export const looksLikeFen = (q) => /^[pnbrqkPNBRQK1-8]+(\/[pnbrqkPNBRQK1-8]+){7}(\s|$)/.test(q);
 
 // Russian move text: Cyrillic letters that look like Latin files and
 // signs ("е4", "с5", "exd5" with "х", "О-О"), and the Russian piece

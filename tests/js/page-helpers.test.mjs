@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { guessCastling, sanTokens, tryMove, looksLikeMoves, shortName, movesLabel, fold, norm, gamePgn, plain, label, moveNoOf } from '../../public/lib/helpers.js';
+import { guessCastling, sanTokens, tryMove, movesIn, looksLikeFen, shortName, movesLabel, fold, norm, gamePgn, plain, label, moveNoOf } from '../../public/lib/helpers.js';
 
 test('guessCastling: rights follow king and rook on their first squares', () => {
   assert.equal(guessCastling('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'), 'KQkq');
@@ -95,15 +95,29 @@ test('moveNoOf: "3. " for White, "3… " for Black', () => {
   assert.equal(moveNoOf(5), '3… ');
 });
 
-test('looksLikeMoves: only whole queries made of SAN moves count', () => {
-  assert.equal(looksLikeMoves('e4 c5 Nf3 d6'), true);
-  assert.equal(looksLikeMoves('1.e4 e5 2.Nf3'), true);
-  assert.equal(looksLikeMoves('e4'), true);
-  assert.equal(looksLikeMoves('1. e4'), true);
-  assert.equal(looksLikeMoves('O-O-O'), false, 'no digit or square to start from');
-  assert.equal(looksLikeMoves('najdorf'), false);
-  assert.equal(looksLikeMoves('sicilian 1.e4'), false);
-  assert.equal(looksLikeMoves('b4'), true);
+test('movesIn: only whole queries made of SAN moves count', () => {
+  assert.equal(movesIn('e4 c5 Nf3 d6'), 'e4 c5 Nf3 d6');
+  assert.equal(movesIn('1.e4 e5 2.Nf3'), 'e4 e5 Nf3');
+  assert.equal(movesIn('e4'), 'e4');
+  assert.equal(movesIn('1. e4'), 'e4');
+  assert.equal(movesIn('O-O-O'), '', 'no digit or square to start from');
+  assert.equal(movesIn('najdorf'), '');
+  assert.equal(movesIn('sicilian 1.e4'), '');
+  assert.equal(movesIn('b4'), 'b4');
+  assert.equal(movesIn('B20'), '', 'an ECO code');
+  assert.equal(movesIn('2026'), '');
+});
+
+test('movesIn: dots between moves, and a PGN with headers, clocks and a result', () => {
+  assert.equal(movesIn('e4.c5.nf3.d6'), 'e4 c5 nf3 d6');
+  assert.equal(movesIn('[Event "Live Chess"] [Date "2026.12.20"] 1. e4 {[%clk 0:09:59.9]} 1... e5 {[%clk 0:09:58.6]} 2. Nf3 0-1'), 'e4 e5 Nf3');
+  assert.equal(movesIn('[FEN "8/8/8/8/8/8/8/K1k5 w - - 0 1"] 1. Ka2'), '', 'not from the first position');
+});
+
+test('looksLikeFen: a FEN or its piece placement', () => {
+  assert.equal(looksLikeFen('rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2'), true);
+  assert.equal(looksLikeFen('rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR'), true);
+  assert.equal(looksLikeFen('e4/e5'), false);
 });
 
 test('tryMove: lower-case piece letters work, "b" first as a pawn move', async () => {

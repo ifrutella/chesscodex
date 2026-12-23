@@ -32,7 +32,8 @@ All HTML comes back through `templates/layout.php`: head meta, OG / Twitter
 tags, JSON-LD, the one render-blocking stylesheet (`public/style.min.css`,
 built from `public/css/NN-*.css` in file-name order), chessground CSS and a
 modulepreload of the board modules only when `$needsBoard` is set, and the
-`Cache-Control: public, s-maxage=600` header for anonymous GETs.
+`Cache-Control: public, s-maxage=600` header for anonymous GETs, and a
+`CDN-Cache-Control` that Cloudflare follows in its place.
 
 Assets carry `?v=<md5 of the file>` (`$asset()` in the layout), so the web server can
 serve `*.js|css|wasm|png|…` as `immutable` for 30 days. esbuild (`tools/build.mjs`,
@@ -138,7 +139,7 @@ slow sequential CLI jobs on the server (the stats prewarm, fetch-levels, fetch-y
 
 | Cache | Where | TTL | Invalidation |
 |---|---|---|---|
-| CDN edge | HTML of anonymous pages | 10 min (`s-maxage=600`), stale up to a day on errors | Expires; purge at the CDN |
+| CDN edge | HTML of anonymous pages | 10 min; then stale up to a day while a new copy is fetched (`CDN-Cache-Control`; not `/`, `/games*` or 404s) or on a 5xx | Expires; purge at the CDN |
 | Static files | browser + CDN | 30 days, `immutable` | New `?v=<hash>` URL when the file changes |
 | Disk JSON cache | `db/cache/*.json` | 1–6 h | Expires; `Cache::forget($key)` |
 | Lichess stats | `codex_stats_cache` | refreshed by the stats prewarm on the server | `prewarm.php` |

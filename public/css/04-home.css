@@ -80,8 +80,8 @@
         padding-top: var(--space-5);
     }
     .masthead h1 { font-size: 2rem; }
-    .masthead-browse { display: grid; gap: 0; padding-top: 0; }
-    .masthead-browse a { padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+    .masthead-browse { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-4); padding-top: 0; }
+    .masthead-browse a { align-content: start; padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
     .masthead-board {
         display: grid;
         grid-template-columns: 112px minmax(0, 1fr);

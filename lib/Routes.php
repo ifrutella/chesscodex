@@ -302,7 +302,11 @@ final class Routes
         global $baseUrl, $siteUrl, $render404;
         $opening = Opening::findBySlug($slug);
         if ($opening === null) { $render404('No opening matches that URL.'); return; }
-        $lines = array_slice(Opening::withContinuations($opening), 0, 300);
+        // The line itself, then the most played of those that continue it: the order they are drilled in.
+        $lines = Opening::withContinuations($opening);
+        usort($lines, static fn (array $a, array $b): int => [$b['slug'] === $slug, (int) $b['popularity']]
+            <=> [$a['slug'] === $slug, (int) $a['popularity']]);
+        $lines = array_slice($lines, 0, 300);
         require __DIR__ . '/../templates/train.php';
     }
 

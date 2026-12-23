@@ -500,6 +500,7 @@ if (dataNode) {
     const currentLevelName = currentLevelEl.querySelector('.play-current-level-name');
     const currentLevelElo = currentLevelEl.querySelector('.play-current-level-elo');
     const descEl = document.getElementById('play-difficulty-desc');
+    const levelNow = document.getElementById('play-level-now');
 
     function syncLevelUi() {
         // Two buttons share data-level=0 (Novice and Beginner) — disambiguate
@@ -519,6 +520,8 @@ if (dataNode) {
             currentLevelName.textContent = activeBtn.dataset.name;
             currentLevelElo.textContent = activeBtn.dataset.elo + ' Elo';
             descEl.textContent = activeBtn.dataset.desc;
+            // A page kept in Cloudflare's cache may be older than this script.
+            if (levelNow) levelNow.textContent = activeBtn.dataset.name + ', ' + activeBtn.dataset.elo + ' Elo';
         }
     }
 

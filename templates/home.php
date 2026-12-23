@@ -33,8 +33,10 @@ $baseEsc  = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                 ['/eco', 'ECO codes', 'A00 to E99'],
                 ['/popular-openings', 'Most popular openings', 'top 100 on Lichess'],
                 ['/train', 'Opening trainer', 'play the moves from memory'],
+                ['/games', 'Games and puzzles', 'daily games, unlimited puzzles'],
+                ['/play/italian-game', 'Play against Stockfish', 'start from the Italian Game'],
             ] as [$href, $label, $note]): ?>
-            <a href="<?= $baseEsc . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>">
+            <a href="<?= $baseEsc . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"<?= str_starts_with($href, '/play/') ? ' rel="nofollow"' : '' ?>>
                 <span class="masthead-browse-label"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></span>
                 <span class="masthead-browse-note"><?= htmlspecialchars($note, ENT_QUOTES, 'UTF-8') ?></span>
             </a>

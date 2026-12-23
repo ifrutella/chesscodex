@@ -96,6 +96,29 @@ test('by PGN: headers, numbers and comments are ignored', async () => {
   } finally { await page.close(); }
 });
 
+test('the name search takes a pasted PGN, moves with dots and a FEN', async () => {
+  const page = await newPage(browser);
+  try {
+    for (const [text, name] of [
+      ['1. e4 {[%clk 0:09:59.9]} 1... e5 {[%clk 0:09:58.6]} 2. Nf3 {[%clk 0:09:59.3]} 2... Nc6 3. Bb5 a6 0-1', /Ruy Lopez/],
+      ['e4.c5.nf3.d6', /Sicilian Defense/],
+      ['rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1', /King's Pawn Game/],
+    ]) {
+      await go(page, '/');
+      await page.$eval('#hero-search-input', (i, t) => { i.value = t; }, text);
+      await page.focus('#hero-search-input');
+      await Promise.all([page.waitForNavigation(), page.keyboard.press('Enter')]);
+      await waitForMatch(page);
+      assert.match(await page.$eval('#search-result .search-match-name', (e) => e.textContent), name);
+    }
+    // An old link with the moves in ?q= ends at the same answer.
+    await go(page, '/search?q=' + encodeURIComponent('1.e4 c5 2.nf3 d6'));
+    await page.waitForFunction(() => new URLSearchParams(location.search).has('moves'));
+    await waitForMatch(page);
+    assert.deepEqual(page.problems, []);
+  } finally { await page.close(); }
+});
+
 test('by FEN: the position finds the openings that reach it', async () => {
   const fen = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
   const page = await newPage(browser);

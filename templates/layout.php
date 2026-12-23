@@ -41,8 +41,12 @@ if (isset($_COOKIE['codex_admin'])) {
     }
 }
 
-// Pages anonymous visitors see may be kept by Cloudflare for 10 minutes, and
-// served from its cache for up to a day if the server can't answer. Browsers
+// Pages anonymous visitors see may be kept by Cloudflare for 10 minutes. After
+// that, for up to a day, it answers with its copy and fetches a new one in the
+// background, or keeps the copy if the server answers with a 5xx. That takes
+// CDN-Cache-Control: s-maxage in Cache-Control forbids stale copies. The home
+// page and the games change every day, and a 404 may become a page, so they are
+// never served stale just to save a wait. Browsers
 // still check back every time (max-age=0). Anyone with the admin cookie (a
 // session was started above, even for a made-up one), the admin area, errors
 // and anything but GET/HEAD send no such header, so they're never cached.
@@ -52,6 +56,9 @@ if (!headers_sent() && !isset($_COOKIE['codex_admin'])
     && in_array(http_response_code(), [200, 404], true)
     && !preg_match('#^' . preg_quote($baseUrl, '#') . '/admin(/|$)#', $pagePath)) {
     header('Cache-Control: public, max-age=0, s-maxage=600, stale-if-error=86400');
+    $daily = preg_match('#^' . preg_quote($baseUrl, '#') . '/(games(/.*)?)?$#', $pagePath) === 1;
+    header('CDN-Cache-Control: public, max-age=600, stale-if-error=86400'
+        . ($daily || http_response_code() === 404 ? '' : ', stale-while-revalidate=86400'));
 }
 
 $projectRoot = realpath(__DIR__ . '/..');
@@ -208,11 +215,13 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
                 return '';
             };
             ?>
+            <?php /* Phones: the search stays in the sticky row, and the menu below leaves it out. */ ?>
+            <a class="header-search" href="<?= $baseEsc . $esc('/search') ?>"<?= $navAria('/search') ?>><?= $esc(t('nav.search')) ?></a>
             <nav class="site-nav" aria-label="Main">
                 <a href="<?= $baseEsc . $esc('/openings') ?>"<?= $navAria('/openings') ?>>Openings</a>
-                <a href="<?= $baseEsc . $esc('/eco') ?>" title="Openings by ECO code"<?= $navAria('/eco') ?>>ECO</a>
+                <a class="nav-wide" href="<?= $baseEsc . $esc('/eco') ?>" title="Openings by ECO code"<?= $navAria('/eco') ?>>ECO</a>
                 <a href="<?= $baseEsc . $esc('/rankings') ?>"<?= $navAria('/rankings', '/best-openings-for-white', '/best-openings-for-black', '/popular-openings', '/gambits', '/best-gambits-for-beginners', '/how-to-play-against', '/opening-trends') ?>>Rankings</a>
-                <a href="<?= $baseEsc . $esc('/search') ?>" title="Press / on any page to search"<?= $navAria('/search') ?>>
+                <a class="nav-wide" href="<?= $baseEsc . $esc('/search') ?>" title="Press / on any page to search"<?= $navAria('/search') ?>>
                     <?= $esc(t('nav.search')) ?>
                     <kbd class="kbd-hint" aria-hidden="true">/</kbd>
                 </a>

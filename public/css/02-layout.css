@@ -76,6 +76,7 @@ body > .container { flex: 1 0 auto; width: 100%; }
     flex-wrap: wrap;
     row-gap: var(--space-1);
 }
+.header-search { display: none; }
 .site-nav a { color: var(--fg-soft); font-size: 0.95rem; }
 .site-nav a:hover { color: var(--accent); text-decoration: none; }
 /* The current page or its section (aria-current, set in layout.php). */
@@ -124,14 +125,15 @@ body > .container { flex: 1 0 auto; width: 100%; }
     .site-nav .kbd-hint { display: none; }
 }
 @media (max-width: 640px) {
-    /* Only the row with the site's name stays on screen; the menu scrolls away
-       with the page. The header and its inner box give up their own boxes, so
+    /* Only the row with the site's name and the search stays on screen; the menu
+       scrolls away with the page. The header and its inner box give up their own boxes, so
        the row sticks for the whole page and not just inside the header. The
        ::before is the row's background, so a tap beside the name does nothing. */
     .site-header,
     .site-header-inner { display: contents; }
     .site-header-inner::before,
-    .brand { position: sticky; top: 0; height: 3rem; }
+    .brand,
+    .header-search { position: sticky; top: 0; height: 3rem; }
     .site-header-inner::before {
         content: "";
         display: block;
@@ -146,6 +148,19 @@ body > .container { flex: 1 0 auto; width: 100%; }
         width: fit-content;
         margin: -3rem 0 0 var(--space-3);
     }
+    /* Left of the theme switch, which stays at the top of the page. */
+    .header-search {
+        z-index: 11;
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        margin: -3rem 3.5rem 0 auto;
+        padding: 0 var(--space-3);
+        color: var(--fg-soft);
+        font-size: 0.95rem;
+    }
+    .header-search[aria-current] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
+    .site-nav .nav-wide { display: none; }
     .theme-toggle { position: absolute; top: 0.5rem; right: var(--space-3); z-index: 11; }
     .site-nav {
         /* Every link stays in view: the row wraps instead of scrolling sideways. */
@@ -163,7 +178,8 @@ body > .container { flex: 1 0 auto; width: 100%; }
 @media (max-height: 500px) and (orientation: landscape) {
     .site-header,
     .site-header-inner::before,
-    .brand { position: static; }
+    .brand,
+    .header-search { position: static; }
 }
 
 /* Footer */

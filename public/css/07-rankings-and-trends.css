@@ -54,7 +54,13 @@
 }
 .ranking-result .stats-bar.inline { width: 110px; }
 .ranking-pcts { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
-.ranking-method { color: var(--muted); font-size: .9rem; }
+.ranking-method,
+.ranking-legend { color: var(--muted); font-size: .9rem; }
+/* On phones the header row is hidden (.ranking-stack), so a line above names the numbers. */
+.ranking-legend { margin: 0 0 var(--space-3); }
+@media (min-width: 641px) {
+    .ranking-legend { display: none; }
+}
 .ranking-answer {
     max-width: 70ch;
     font-size: 1.05rem;
