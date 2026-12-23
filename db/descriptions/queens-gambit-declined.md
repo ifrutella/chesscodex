@@ -33,15 +33,15 @@ With 2...e6 Black supports d5 and prepares ...Nf6, ...Be7 and castling. The prob
 
 ### Who should play it
 
-The QGD suits positional players who want a reliable defence against 1.d4 and are happy to wait for chances. It is good against aggressive players who overpress, because Black's position has very few weaknesses. It is less suited to players who must win with Black, since a well-prepared opponent can choose the Exchange Variation, whose long-term features favour White. For a more active alternative, consider the [Slav](/openings/slav-defense) or the [Nimzo-Indian](/openings/nimzo-indian-defense).
+The QGD is for positional players who want a reliable defence against 1.d4 with very few weaknesses and are happy to wait for chances. It is harder to win with: a well-prepared opponent can choose the Exchange Variation, whose long-term features favour White. For a more active alternative, consider the [Slav](/openings/slav-defense) or the [Nimzo-Indian](/openings/nimzo-indian-defense).
 
 ### The numbers
 
-On Lichess White wins 51–52% below 2200 and Black 44%. Above 2200 it is 49.5% against 42%. In master games over the board, draws dominate at 47%, White wins 33.5% and Black 19%.
+On Lichess White wins 51–52% below 2200 and Black 44%. Above 2200 it is 49% against 42%. In master games over the board, draws dominate at 48%, White wins 33% and Black 19%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Queen's Gambit Declined](https://en.wikipedia.org/w/index.php?title=Queen%27s_Gambit_Declined&oldid=1382050090), version of 26 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Tarrasch Defense: adapted from the Wikipedia article [Tarrasch Defense](https://en.wikipedia.org/w/index.php?title=Tarrasch_Defense&oldid=1382050226), version of 26 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Ragozin Defense: adapted from the Wikipedia article [Viacheslav Ragozin](https://en.wikipedia.org/w/index.php?title=Viacheslav_Ragozin&oldid=1379554960), version of 10 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Queens_Gambit_Declined), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Queens_Gambit_Declined), figures collected in November and December 2026.

@@ -32,7 +32,7 @@ After 2.e5 Nd5 3.d4 d6, White has a big centre and more space. Black's plan is t
 
 ### Who should play it
 
-Alekhine's Defense suits counterattacking players who like provocative, unbalanced positions and understand how to attack a pawn centre. It is effective against aggressive players who push pawns without thinking about their weaknesses. It is least comfortable against calm opponents who choose the Modern Variation and keep a small, safe space advantage.
+Alekhine's Defense suits counterattacking players who like provocative, unbalanced positions and understand how to attack a pawn centre. The hardest opponents to meet are calm ones who choose the Modern Variation and keep a small, safe space advantage.
 
 ### The numbers
 

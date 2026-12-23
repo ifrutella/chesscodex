@@ -36,7 +36,7 @@ White can also avoid the main theory with an "Anti-Sicilian": the [Alapin](/open
 
 The Sicilian suits players who like dynamic, double-edged positions, who are willing to learn concrete theory and who prefer to take risks for winning chances. Players who want a quiet life against 1.e4 are usually happier with the [Caro-Kann](/openings/caro-kann-defense) or 1...e5.
 
-It is especially effective against 1.e4 players who want a standard open game, because it takes them out of their comfort zone. It is least comfortable against well-prepared Anti-Sicilians: the Alapin and the Rossolimo are chosen at top level precisely because they reduce Black's winning chances.
+Prepare for the Anti-Sicilians as well: the Alapin and the Rossolimo are chosen at top level because they reduce Black's winning chances.
 
 ### The numbers
 

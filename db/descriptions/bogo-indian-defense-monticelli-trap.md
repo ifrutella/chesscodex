@@ -18,9 +18,9 @@ Bogo-Indian and Queen's Indian players with Black should know that ...Ne4 and ..
 
 ### The numbers
 
-On Lichess White wins 55.2% of the 268 games and Black 31.0%, with 13.8% drawn.
+On Lichess White wins 57.1% of the 252 games and Black 32.1%, with 10.7% drawn.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Bogo-Indian Defence, Monticelli Trap](https://en.wikipedia.org/w/index.php?title=Bogo-Indian_Defence%2C_Monticelli_Trap&oldid=1320200217), version of 3 November 2025, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Bogo-Indian_Defense_Monticelli_Trap), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Bogo-Indian_Defense_Monticelli_Trap), figures collected in November and December 2026.

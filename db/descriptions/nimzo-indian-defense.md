@@ -32,7 +32,7 @@ The first known game with the opening is Englisch–Blackburne, London 1883, but
 
 ### Who should play it
 
-The Nimzo suits strategic players who like concrete imbalances and structures, and it rewards understanding more than memory. It is excellent against White players who rely on a big pawn centre, because the pin undermines it from move three. It is less effective against flexible move orders that avoid Nc3 altogether.
+The Nimzo suits strategic players who like concrete imbalances and structures, and it rewards understanding more than memory. White can avoid it with move orders that leave out Nc3, so have an answer ready for those as well.
 
 ### The numbers
 

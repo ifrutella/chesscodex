@@ -34,10 +34,10 @@ The Exchange Variation suits White players who like endgames and clear structura
 
 ### The numbers
 
-On Lichess White leads under 1400, 51.5% against 43.7%, and by a smaller margin above: 48.7% against 46.3% at 1400–1799, 48.9% against 44.7% at 1800–2199 and 48.8% against 41.5% from 2200 up. In about 10,100 master games 52.9% were drawn; White won 26.4% and Black 20.7%.
+On Lichess White leads under 1400, 51.5% against 43.7%, and by a smaller margin in the next two bands: 48.7% against 46.3% at 1400–1799 and 48.9% against 44.7% at 1800–2199. From 2200 up it is 48.9% against 41.5%. In about 10,800 master games 54.9% were drawn; White won 25.2% and Black 19.9%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Ruy Lopez](https://en.wikipedia.org/w/index.php?title=Ruy_Lopez&oldid=1382049415), version of 26 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - The 4...bxc6 recapture: adapted from the Wikipedia article [Ruy Lopez, Exchange Variation](https://en.wikipedia.org/w/index.php?title=Ruy_Lopez%2C_Exchange_Variation&oldid=1382049337), version of 26 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Ruy_Lopez_Exchange_Variation), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Ruy_Lopez_Exchange_Variation), figures collected in November and December 2026.

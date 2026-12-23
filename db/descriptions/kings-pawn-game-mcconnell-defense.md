@@ -31,9 +31,9 @@ It is a popular choice among novice players, and International Master Gary Lane 
 
 ### The numbers
 
-On Lichess White wins 53.9% of 4.6 million games and Black 42.1%, with 4.0% drawn. Under 1400 and between 1400 and 1799 White wins 51.4% in both bands, and between 1800 and 2199 51.8%. From 2200 up, in 8,130 games, White wins 55.5% and Black 39.4%. There are no master games with 2...Qf6 in the database.
+On Lichess White wins 51.5% of 4.4 million games and Black 44.3%, with 4.1% drawn. White's share is 51.3% under 1400, 51.4% between 1400 and 1799, and 51.7% between 1800 and 2199. From 2200 up, in 8,623 games, White wins 55.4% and Black 39.4%. There are no master games with 2...Qf6 in the database.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Greco Defence](https://en.wikipedia.org/w/index.php?title=Greco_Defence&oldid=1382024745), version of 26 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Kings_Pawn_Game_McConnell_Defense), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Kings_Pawn_Game_McConnell_Defense), figures collected in November and December 2026.

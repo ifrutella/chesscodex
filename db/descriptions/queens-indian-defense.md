@@ -34,9 +34,9 @@ The Queen's Indian suits positional players who want a solid, low-risk defence t
 
 ### The numbers
 
-On Lichess the Queen's Indian is balanced at club level: White wins 48–49.5% and Black 47% below 1800. From 1800 up, White edges ahead, 47.5–48% against 44.0–45.6%. In master games over the board, 52% of games are drawn, White wins 28% and Black 19.5%.
+On Lichess the Queen's Indian is balanced at club level: White wins 48.7–49.5% and Black 47% below 1800. From 1800 up, White edges ahead, 47.5–48.1% against 44.0–45.6%. In master games over the board, 53% of games are drawn, White wins 28% and Black 19%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Queen's Indian Defense](https://en.wikipedia.org/w/index.php?title=Queen%27s_Indian_Defense&oldid=1382019483), version of 26 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Queens_Indian_Defense), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Queens_Indian_Defense), figures collected in November and December 2026.

@@ -32,13 +32,13 @@ The opening is named after Ruy López de Segura, a 16th-century Spanish priest w
 
 ### Who should play it
 
-The Ruy Lopez suits patient, positional players who want to play for a win without big risks and who enjoy long middlegames. It is strongest against players who defend passively or don't understand the structure after ...a6 and ...b5. It is least effective against opponents armed with the Berlin, the Marshall or the Petrov, who aim for solidity. Beginners often do better with the [Italian Game](/openings/italian-game) first.
+The Ruy Lopez suits patient, positional players who want to play for a win without big risks and who enjoy long middlegames. Prepare first for the Berlin and the Marshall. Beginners often do better with the [Italian Game](/openings/italian-game) first.
 
 ### The numbers
 
-On Lichess White wins 51–52% below 2200 and Black about 44%. In master games over the board, 53% of games are drawn, White wins 29% and Black 18.5%.
+On Lichess White wins 51–52% below 2200 and Black about 44%. In master games over the board, 54.6% of games are drawn, White wins 27.6% and Black 17.8%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Ruy Lopez](https://en.wikipedia.org/w/index.php?title=Ruy_Lopez&oldid=1382049415), version of 26 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Ruy_Lopez), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Ruy_Lopez), figures collected in November and December 2026.

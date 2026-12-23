@@ -30,7 +30,7 @@ White combines the d4 and c4 pawns of the Queen's Gambit with a kingside fianche
 
 ### Who should play it
 
-The Catalan suits positional 1.d4 players who like long-term pressure, endgames and piece play, and who want an opening that also works at the top. It is effective against players who defend passively or don't know how to free the c8-bishop. It is less effective against well-prepared opponents who know the Open Catalan and give the pawn back at the right time.
+The Catalan suits positional 1.d4 players who like long-term pressure, endgames and piece play. It gives Black the problem of freeing the c8-bishop, and it brings least against opponents who know the Open Catalan and give the pawn back at the right time.
 
 ### The numbers
 

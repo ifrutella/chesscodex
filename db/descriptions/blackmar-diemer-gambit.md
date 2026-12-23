@@ -36,7 +36,7 @@ Black can also deviate on move three, for example with the Lemberger Countergamb
 
 ### Who should play it
 
-The BDG suits attacking club players who enjoy gambits and open kingside attacks and are ready to be a pawn down. It is effective against defensive players who don't know the specific lines. It is less suitable for players who want objectively sound openings or who play against strong, well-prepared opposition.
+The BDG suits attacking club players who enjoy open kingside attacks and are ready to be a pawn down. If you want an objectively sound opening, or usually face strong, well-prepared opponents, choose something else.
 
 ### The numbers
 

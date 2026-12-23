@@ -31,7 +31,7 @@ Black builds a compact kingside with ...d6, ...Nf6, ...g6, ...Bg7 and ...O-O. In
 
 ### Who should play it
 
-The Pirc suits counterattacking players who are comfortable defending a cramped position while waiting for the right moment to strike, and who like the King's Indian structures. It is effective against opponents who build a big centre but have no clear plan, and against players who don't know the specific attacking systems. It is least comfortable against aggressive, well-prepared opponents who choose the Austrian Attack or the 150 Attack.
+The Pirc suits counterattacking players who are comfortable defending a cramped position until the right moment to strike, and who like King's Indian structures. Prepare first for the Austrian Attack and the 150 Attack.
 
 ### The numbers
 

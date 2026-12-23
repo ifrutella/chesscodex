@@ -30,7 +30,7 @@ Black plays ...g6 and ...Bg7 and delays developing the knight to f6. That is the
 
 ### Who should play it
 
-The Modern suits creative, counterattacking players who like to keep options open and are comfortable in cramped positions. It is effective against players who overextend or play on autopilot. It is less comfortable against patient opponents who build a solid centre and wait.
+The Modern suits creative, counterattacking players who like to keep options open and are comfortable in cramped positions. A patient opponent who builds a solid centre and waits is the hardest to play against.
 
 ### The numbers
 

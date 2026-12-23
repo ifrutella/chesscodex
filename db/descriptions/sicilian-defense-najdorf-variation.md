@@ -32,14 +32,14 @@ The quiet-looking 5...a6 takes the b5-square away from White's knights and bisho
 
 ### Who should play it
 
-The Najdorf suits ambitious players who enjoy sharp, double-edged positions and are willing to study and update their theory. It is especially strong against players who attack by pattern without knowing the specific lines. It is least comfortable against well-prepared opponents who choose the English Attack or a sharp 6.Bg5 line.
+The Najdorf suits ambitious players who enjoy sharp, double-edged positions and are willing to study and update their theory. Prepare first for the English Attack and the sharp 6.Bg5 lines.
 
 ### The numbers
 
-On Lichess, Black wins slightly more often than White below 1800: 49% against 47%. Between 1800 and 2199 it is almost even, 47.7% for Black against 47.5%. Above 2200, White edges ahead 49% to 45%. In master games over the board, 51% of games are drawn, White wins 27% and Black 22%.
+On Lichess, Black wins slightly more often than White below 1800: 49% against 47%. Between 1800 and 2199 it is almost even, 47.7% for Black against 47.6%. Above 2200, White edges ahead 49% to 45%. In master games over the board, 52.6% of games are drawn, White wins 26.2% and Black 21.2%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Sicilian Defence, Najdorf Variation](https://en.wikipedia.org/w/index.php?title=Sicilian_Defence%2C_Najdorf_Variation&oldid=1383589848), version of 3 November 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Place in the Sicilian: adapted from the Wikipedia article [Sicilian Defence](https://en.wikipedia.org/w/index.php?title=Sicilian_Defence&oldid=1382180783), version of 27 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Sicilian_Defense_Najdorf_Variation), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Sicilian_Defense_Najdorf_Variation), figures collected in November and December 2026.

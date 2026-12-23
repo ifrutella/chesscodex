@@ -32,7 +32,7 @@ The opening is named after the Brazilian master Octávio Trompowsky (1897–1984
 
 ### Who should play it
 
-The Trompowsky suits practical 1.d4 players who want to avoid main-line theory and like unbalanced positions. It is effective against Indian-defence players who rely on their preparation after 2.c4. It is less effective against opponents who know the sharp 2...Ne4 and 2...c5 lines well.
+The Trompowsky is for practical 1.d4 players who like unbalanced positions and want to avoid what Black has prepared against 2.c4. Know the sharp 2...Ne4 and 2...c5 lines well before you play it.
 
 ### The numbers
 

@@ -31,13 +31,13 @@ Black usually answers 3...exd4, as there is no good way to keep the pawn on e5, 
 
 ### Who should play it
 
-The Scotch suits players who want an active, open game against 1...e5 without memorising the Ruy Lopez. It is effective against opponents who play the Berlin or the Petrov and want slow positions, because it forces them into a direct fight. It is less effective against players who know the Schmidt or Classical lines well and are happy with a solid, equal middlegame.
+Play the Scotch if you want an active, open game against 1...e5 without memorising the Ruy Lopez. Learn the Schmidt and Classical lines first: that is where Black gets a solid, equal middlegame.
 
 ### The numbers
 
-On Lichess White wins 52–53% and Black 42–43% below 2200. Above 2200 White's lead is smaller, 49% against 44%. In master games over the board, White wins 30%, Black 25% and 46% are drawn.
+On Lichess White wins 52–53% and Black 42–43% below 2200. Above 2200 White's lead is smaller, 49% against 43.5%. In master games over the board, White wins 29%, Black 24% and 47% are drawn.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Scotch Game](https://en.wikipedia.org/w/index.php?title=Scotch_Game&oldid=1383332845), version of 2 November 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Scotch_Game), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Scotch_Game), figures collected in November and December 2026.

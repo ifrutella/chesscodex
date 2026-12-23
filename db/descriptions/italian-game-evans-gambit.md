@@ -33,7 +33,7 @@ After 4...Bxb4 5.c3, White gains a tempo on the bishop and prepares d4. The aim 
 
 ### Who should play it
 
-The Evans Gambit suits attacking 1.e4 players who like open positions and initiative, and who want more than the quiet Giuoco Pianissimo. It is effective against players who grab the pawn and then try to keep it at all costs. It is less effective against well-prepared opponents who return the pawn at the right time.
+Play the Evans Gambit if you like open positions and the initiative, and want more than the quiet Giuoco Pianissimo. Well-prepared opponents take the pawn and return it at the right time.
 
 ### The numbers
 

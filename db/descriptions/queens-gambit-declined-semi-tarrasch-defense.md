@@ -13,9 +13,9 @@ Ding Liren played the Symmetrical Variation against Hikaru Nakamura in the last 
 
 ### The numbers
 
-On Lichess White wins 49.3% of the 2.2 million games and Black 44.3%. Under 1400 it is exactly even, 48.1% each. From 2200 up White wins 46.0% and Black 43.6%, with 10.5% draws. Over the board masters draw a lot: in 5,405 games 57.9% were drawn, White won 28.5% and Black 13.6%.
+On Lichess White wins 49.3% of the 2.3 million games and Black 44.3%. Under 1400 it is exactly even, 48.1% each. From 2200 up White wins 46.0% and Black 43.5%, with 10.5% draws. Over the board masters draw a lot: in 5,749 games 59.0% were drawn, White won 27.8% and Black 13.2%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Semi-Tarrasch Defense](https://en.wikipedia.org/w/index.php?title=Semi-Tarrasch_Defense&oldid=1370147569), version of 19 August 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Queens_Gambit_Declined_Semi-Tarrasch_Defense), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Queens_Gambit_Declined_Semi-Tarrasch_Defense), figures collected in November and December 2026.

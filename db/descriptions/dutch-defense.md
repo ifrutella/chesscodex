@@ -36,7 +36,7 @@ White can avoid these structures with the [Staunton Gambit](/openings/dutch-defe
 
 ### Who should play it
 
-The Dutch suits ambitious players who want a fighting, unbalanced game against 1.d4 and like kingside attacks. It is effective against positional players who expect a quiet Queen's Gambit and don't know the Dutch structures. It is least comfortable against well-prepared opponents who choose an anti-Dutch system, or who calmly occupy e5 against the Stonewall.
+The Dutch suits ambitious players who want a fighting, unbalanced game against 1.d4 and like kingside attacks. Prepare for the anti-Dutch systems first and, if you play the Stonewall, for opponents who calmly occupy e5.
 
 ### The numbers
 

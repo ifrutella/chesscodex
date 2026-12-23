@@ -32,7 +32,7 @@ After 4.Nc3 exd5 5.cxd5 d6, Black fianchettoes the bishop on g7 and plays on the
 
 ### Who should play it
 
-The Modern Benoni is for combative, well-prepared players who want to play for a win with Black against 1.d4 and don't mind taking risks. It is effective against positional players who are uncomfortable in sharp play. It is least suitable for players who want safety, since White's attacking chances are real.
+The Modern Benoni is for combative, well-prepared players who want to play for a win with Black against 1.d4. The risk is part of the choice: White's attacking chances are real.
 
 ### The numbers
 

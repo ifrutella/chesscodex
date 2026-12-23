@@ -30,7 +30,7 @@ White controls the centre from the wings rather than by direct occupation. Typic
 
 ### Who should play it
 
-The Réti suits positional players who like flexible, manoeuvring games and want to avoid main-line theory. It is effective against opponents with narrow repertoires built around 1.e4 or 1.d4 replies. It is least effective against solid players who set up a sound centre and simply develop.
+The Réti suits positional players who like flexible, manoeuvring games and want to avoid main-line theory. It brings White least against solid players who set up a sound centre and simply develop.
 
 ### The numbers
 

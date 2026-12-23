@@ -35,9 +35,9 @@ The Marshall suits well-prepared 1...e5 players who like the initiative and don'
 
 ### The numbers
 
-On Lichess between 1400 and 2200, Black wins 53.6–55.4% and White 41%. Above 2200, Black still leads, 49% against 43.6%. Among masters over the board 76% of games are drawn, White wins 14% and Black 10%.
+On Lichess between 1400 and 2200, Black wins 53.6–55.4% and White 41%. Above 2200, Black still leads, 49% against 43.6%. Among masters over the board 77% of games are drawn, White wins 13% and Black 10%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Marshall Attack](https://en.wikipedia.org/w/index.php?title=Marshall_Attack&oldid=1382049584), version of 26 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Ruy_Lopez_Marshall_Attack), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Ruy_Lopez_Marshall_Attack), figures collected in November and December 2026.

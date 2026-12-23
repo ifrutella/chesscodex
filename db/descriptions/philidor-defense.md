@@ -31,7 +31,7 @@ With 2...d6 Black keeps e5 firmly defended and prepares a compact setup: ...Nf6,
 
 ### Who should play it
 
-The Philidor suits solid, defensive players who like a fixed setup and slow manoeuvring, and who want to avoid main-line theory against 1.e4 e5. It is effective against opponents who attack without a plan. It is less effective against positional players who simply take space and wait.
+The Philidor is for solid, defensive players who like a fixed setup and slow manoeuvring, and who want to avoid main-line theory after 1.e4 e5. Be ready for positional opponents who simply take space and wait.
 
 ### The numbers
 

@@ -31,7 +31,7 @@ The Queen's Gambit is mentioned in the Göttingen manuscript of 1490. Alessandro
 
 ### Who should play it
 
-The Queen's Gambit is the natural choice for players who start with 1.d4 and want to play for an advantage in the centre. It suits positional players and anyone who wants a sound, lifelong repertoire. It is effective against players who don't understand central tension and release it too early. It is less effective against well-prepared opponents with the Slav or QGD, who aim to neutralise it. Players who want less theory often choose the [London System](/openings/queens-pawn-game-london-system) instead.
+The Queen's Gambit is the natural choice for players who start with 1.d4, like positional chess and want to play for an advantage in the centre. The Slav and the QGD are the defences to study first. Players who want less theory often choose the [London System](/openings/queens-pawn-game-london-system) instead.
 
 ### The numbers
 

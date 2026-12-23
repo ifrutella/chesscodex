@@ -31,13 +31,13 @@ In the main line, 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8, the q
 
 ### Who should play it
 
-The Berlin suits solid, endgame-minded players who want a reliable defence against the Ruy Lopez, and players who need a safe result with Black. It is effective against aggressive 1.e4 players who want a middlegame attack, because the queens disappear early. It is less suitable for players who need to win with Black, or who don't enjoy endgames.
+The Berlin is for solid, endgame-minded players who want a reliable defence against the Ruy Lopez, and for those who need a safe result with Black. In the main line the queens disappear early, so look elsewhere if you need to win with Black or don't enjoy endgames.
 
 ### The numbers
 
-On Lichess below 2200, White wins 51.4–52.5% and Black 43–43.5%. Above 2200 it is 48% against 43%. Among masters over the board 65% of games are drawn, White wins 21% and Black 14%.
+On Lichess below 2200, White wins 51.4–52.5% and Black 43.3–43.5%. Above 2200 it is 48% against 43%. Among masters over the board 67% of games are drawn, White wins 20% and Black 13%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Berlin Defence](https://en.wikipedia.org/w/index.php?title=Berlin_Defence&oldid=1384532989), version of 8 November 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Ruy_Lopez_Berlin_Defense), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Ruy_Lopez_Berlin_Defense), figures collected in November and December 2026.

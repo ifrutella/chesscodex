@@ -40,13 +40,13 @@ Trying to keep the pawn with ...b5 is risky. After 3.e3 b5? 4.a4 c6 5.axb5 cxb5?
 
 ### Who should play it
 
-The QGA suits players who want active piece play and a straightforward plan against 1.d4, and who are comfortable in open positions. It is a good choice against opponents who aim for slow positional squeezes, because the centre opens early. It is less comfortable against players who like the 3.e4 lines and big centres.
+The QGA suits players who want active piece play and a straightforward plan against 1.d4. The centre opens early, so slow positional squeezes are rare. Study the 3.e4 lines first, where White gets a big centre.
 
 ### The numbers
 
-Below 1800 on Lichess, White wins 55–56% and Black only 40–41%. Above 2200 the result is almost even (47% against 45%). In master games over the board, White wins 32.5%, Black 20% and 48% are drawn.
+Below 1800 on Lichess, White wins 55–56% and Black only 40–41%. Above 2200 the result is almost even (47% against 45%). In master games over the board, White wins 32%, Black 19% and 49% are drawn.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Queen's Gambit Accepted](https://en.wikipedia.org/w/index.php?title=Queen%27s_Gambit_Accepted&oldid=1378795157), version of 6 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Queens_Gambit_Accepted), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Queens_Gambit_Accepted), figures collected in November and December 2026.

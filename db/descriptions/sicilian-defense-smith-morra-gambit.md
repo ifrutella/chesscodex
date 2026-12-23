@@ -29,7 +29,7 @@ After 3...dxc3 4.Nxc3, White has a piece developed and a pawn in the centre. The
 
 ### Who should play it
 
-The Smith-Morra suits attacking 1.e4 players who want active piece play against the Sicilian without learning the Najdorf, Dragon and Sveshnikov lines. It works best against opponents who grab the pawn and then develop carelessly. It is least effective against well-prepared defenders or players who decline it.
+The Smith-Morra is for attacking 1.e4 players who want active piece play against the Sicilian without learning the Najdorf, Dragon and Sveshnikov lines. Black does not have to take the pawn, so prepare for the declined lines too.
 
 ### The numbers
 

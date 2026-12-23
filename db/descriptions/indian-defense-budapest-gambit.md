@@ -31,7 +31,7 @@ After 3.dxe5 Ng4, Black attacks e5 with the knight, and follows with ...Nc6, ...
 
 ### Who should play it
 
-The Budapest suits active players who want an aggressive, low-theory answer to 1.d4 Nf6 2.c4, especially in rapid and blitz. It is effective against opponents who try to keep the pawn at all costs and fall behind in development. It is less effective against well-prepared players who play 4.Bf4 or 4.e4 and give the pawn back at the right time.
+The Budapest suits active players who want an aggressive, low-theory answer to 1.d4 Nf6 2.c4, especially in rapid and blitz. Well-prepared opponents will play 4.Bf4 or 4.e4 and give the pawn back at the right time.
 
 ### The numbers
 

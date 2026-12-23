@@ -30,7 +30,7 @@ The b2-bishop is the key piece: it helps control the central squares and puts pr
 
 ### Who should play it
 
-1.b3 suits creative players who like hypermodern ideas, long diagonals and unusual positions, especially in rapid and blitz. It is effective against opponents who rely on memorised theory against 1.e4 and 1.d4. It is less suitable for players who want to keep the full first-move advantage in classical games.
+1.b3 is for creative players who like hypermodern ideas, long diagonals and unusual positions, especially in rapid and blitz. In classical games it gives up part of the first-move advantage.
 
 ### The numbers
 

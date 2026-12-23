@@ -28,9 +28,9 @@ The Orthodox Variation suits White players who want the classical approach again
 
 ### The numbers
 
-On Lichess White is ahead at every level: 50.4% against 45.9% for Black under 1400, 50.0% against 45.7% at 1400–1799, 50.3% against 44.1% at 1800–2199, and 50.0% against 42.6% from 2200 up. In about 54,500 master games White won 36.6%, Black 22.8%, and 40.5% were drawn.
+On Lichess White is ahead at every level: 50.3% against 46.0% for Black under 1400, 50.0% against 45.7% at 1400–1799, 50.3% against 44.1% at 1800–2199, and 50.0% against 42.6% from 2200 up. In about 56,400 master games White won 35.9%, Black 22.5%, and 41.6% were drawn.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [King's Indian Defence](https://en.wikipedia.org/w/index.php?title=King%27s_Indian_Defence&oldid=1376322791), version of 23 September 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Kings_Indian_Defense_Orthodox_Variation), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Kings_Indian_Defense_Orthodox_Variation), figures collected in November and December 2026.

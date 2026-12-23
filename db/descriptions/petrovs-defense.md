@@ -33,7 +33,7 @@ After 3.Nxe5, the key move is 3...d6!, driving the knight back before taking on 
 
 ### Who should play it
 
-The Petrov suits solid players who want a safe answer to 1.e4, and players who need a draw with Black in important games. It is effective against aggressive 1.e4 players who want open attacking games. It is less suited to players who need to win with Black, because many lines are drawish.
+The Petrov suits solid players who want a safe answer to 1.e4, and anyone who needs a draw with Black in an important game. Many lines are drawish, so it is a poor choice when Black has to win.
 
 ### The numbers
 

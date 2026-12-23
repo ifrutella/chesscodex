@@ -13,9 +13,9 @@ The Saduleto Variation, also called the Central Variation, is 1.d4 d5 2.c4 dxc4 
 
 ### The numbers
 
-On Lichess White wins 53.7% of the 4.7 million games and Black 41.8%. White leads 54.7% to 41.3% under 1400, but from 2200 up the margin narrows to 48.4% against 44.2%. In 6,212 master games over the board White won 35.1%, Black 19.8%, and 45.1% were drawn.
+On Lichess White wins 53.6% of the 5 million games and Black 41.9%. White leads 54.7% to 41.3% under 1400, but from 2200 up the margin narrows to 48.3% against 44.2%. In 6,694 master games over the board White won 33.4%, Black 18.6%, and 47.9% were drawn.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Queen's Gambit Accepted](https://en.wikipedia.org/w/index.php?title=Queen%27s_Gambit_Accepted&oldid=1378795157), version of 6 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Queens_Gambit_Accepted_Saduleto_Variation), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Queens_Gambit_Accepted_Saduleto_Variation), figures collected in November and December 2026.

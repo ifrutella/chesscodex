@@ -36,7 +36,7 @@ Black has two main replies. 3...Bc5 mirrors White's development, while 3...Nf6 (
 
 ### Who should play it
 
-The Italian is an excellent first opening for players who meet 1...e5, and it grows with you: the same moves lead to the Giuoco Pianissimo that grandmasters use today. It is strong against players who defend passively or don't know the traps around f7. It is less effective against players who know the Two Knights well or who answer 1.e4 with the [Petrov](/openings/petrovs-defense).
+The Italian is an excellent first opening for players who meet 1...e5, and it grows with you: the same moves lead to the Giuoco Pianissimo that grandmasters use today. The Two Knights is the reply to know well, and the [Petrov](/openings/petrovs-defense) avoids the Italian a move earlier.
 
 ### The numbers
 

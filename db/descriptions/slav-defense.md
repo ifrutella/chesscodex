@@ -32,13 +32,13 @@ With 2...c6 Black keeps the option of ...dxc4 while supporting d5. In many lines
 
 ### Who should play it
 
-The Slav suits solid positional players who want a reliable defence to 1.d4 without a passive bishop, and who are happy with long, balanced games. It is good against aggressive White players who want to attack, because Black's structure has few weaknesses. It is less satisfying against opponents content with the Exchange Variation, where a draw is the most likely result.
+The Slav suits solid positional players who want a reliable defence to 1.d4 without a passive bishop, and who are happy with long, balanced games. White can choose the [Exchange Variation](/openings/slav-defense-exchange-variation), where a draw is the most common result in master games.
 
 ### The numbers
 
-On Lichess White wins 50–51% and Black 44–45% at every band below 2200, and 50% against 42% above it. In master games over the board, 52% of games are drawn, White wins 31% and Black 17%.
+On Lichess White wins 51% and Black 44–45% at every band below 2200, and 50% against 42% above it. In master games over the board, 54% of games are drawn, White wins 29.5% and Black 16.5%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Slav Defense](https://en.wikipedia.org/w/index.php?title=Slav_Defense&oldid=1381946452), version of 25 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Slav_Defense), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Slav_Defense), figures collected in November and December 2026.

@@ -31,7 +31,7 @@ The Grünfeld is a deal: Black gives White the centre and then attacks it. After
 
 ### Who should play it
 
-The Grünfeld suits well-prepared, concrete players who like dynamic, piece-driven positions and are willing to study theory. It is effective against White players who build big centres by reflex, because the centre becomes a target. It is less comfortable against opponents who choose quiet systems (such as 5.e3) or anti-Grünfeld move orders. Players who want a similar setup but closed centres often prefer the [King's Indian](/openings/kings-indian-defense).
+The Grünfeld is for concrete, well-prepared players who like piece-driven positions and are willing to study theory. A big white centre becomes a target; quiet systems (such as 5.e3) and anti-Grünfeld move orders give Black less to attack. Players who want a similar setup but closed centres often prefer the [King's Indian](/openings/kings-indian-defense).
 
 ### The numbers
 

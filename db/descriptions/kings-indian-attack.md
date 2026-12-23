@@ -30,7 +30,7 @@ White aims for the same set-up against various defences: Nf3, g3, Bg2, O-O, d3, 
 
 ### Who should play it
 
-The KIA suits players who want a universal system with White, prefer understanding to memorising, and like kingside attacks in closed positions. It is effective against French- and Sicilian-type setups with ...e6. It is less effective against opponents who build a solid ...d5 and ...c6 centre and aim for quiet equality.
+The KIA is for players who want one system with White, prefer understanding to memorising, and like kingside attacks in closed positions. It fits best against French- and Sicilian-type setups with ...e6. A solid ...d5 and ...c6 centre gives White less to attack.
 
 ### The numbers
 

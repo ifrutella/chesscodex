@@ -12,9 +12,9 @@ The main continuation is 11.g3 Bb7 12.Bg2 Qb6 13.exf6 O-O-O 14.O-O c5 15.d5 b4, 
 
 ### The numbers
 
-On Lichess the line is balanced: White and Black each win 47.6% of the 249,742 games. White does much better under 1400, 57.3% against 39.3%. Masters draw almost half the time: in 3,937 games over the board 48.4% were drawn, White won 33.2% and Black 18.4%.
+On Lichess the line is balanced: White and Black each win 47.6% of the 261,923 games. White does much better under 1400, 57.2% against 39.4%. Masters draw about half the time: in 4,366 games over the board 52.4% were drawn, White won 30.5% and Black 17.1%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Semi-Slav Defense](https://en.wikipedia.org/w/index.php?title=Semi-Slav_Defense&oldid=1382050321), version of 26 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Semi-Slav_Defense_Botvinnik_Variation), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Semi-Slav_Defense_Botvinnik_Variation), figures collected in November and December 2026.

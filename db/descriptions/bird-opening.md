@@ -29,7 +29,7 @@ The move 1.f4 was first mentioned by Luis Ramírez de Lucena in 1497. It is name
 
 ### Who should play it
 
-The Bird suits creative attacking players who like to leave theory early and enjoy Dutch-type structures. It is effective against opponents who only know how to respond to 1.e4 and 1.d4. It is less suitable for players who want to keep the full first-move advantage, and it needs a good answer to From's Gambit.
+Play the Bird if you like to leave theory early and enjoy Dutch-type structures and attacking chess. It gives up part of the first-move advantage, and it needs a good answer to From's Gambit.
 
 ### The numbers
 

@@ -30,9 +30,9 @@ The Exchange Slav suits White players who want a solid, low-risk game against th
 
 ### The numbers
 
-On Lichess White is ahead at every level, and the gap widens with rating: 50.1% against 45.9% for Black under 1400, 50.3% against 45.0% at 1400–1799, 50.8% against 42.8% at 1800–2199, and 51.5% against 39.6% from 2200 up. In about 8,600 master games 60.6% were drawn; White won 22.4% and Black 17.1%.
+On Lichess White is ahead at every level, and the gap widens with rating: 50.1% against 45.9% for Black under 1400, 50.3% against 45.0% at 1400–1799, 50.8% against 42.8% at 1800–2199, and 51.5% against 39.7% from 2200 up. In about 10,400 master games 65.9% were drawn; White won 19.5% and Black 14.6%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Slav Defense](https://en.wikipedia.org/w/index.php?title=Slav_Defense&oldid=1381946452), version of 25 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Slav_Defense_Exchange_Variation), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Slav_Defense_Exchange_Variation), figures collected in November and December 2026.

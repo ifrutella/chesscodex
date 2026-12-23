@@ -31,7 +31,7 @@ After 3...dxc3 4.Bc4 cxb2 5.Bxb2, White has given up two pawns. In return White 
 
 ### Who should play it
 
-The Danish suits attacking players who love open positions and bishops, and it is a great club and blitz weapon. It is effective against opponents who grab both pawns and then develop slowly. It is less effective against well-prepared defenders who know 5...d5 or who decline with 3...d5.
+The Danish is for attacking players who love open positions and bishops, above all in club and blitz games. Prepare for 5...d5 once both pawns are taken, and for 3...d5, which declines the gambit.
 
 ### The numbers
 

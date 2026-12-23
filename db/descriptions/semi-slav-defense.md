@@ -33,13 +33,13 @@ About 80% of games continue with 5.Bg5 or 5.e3.
 
 ### Who should play it
 
-The Semi-Slav suits well-prepared, ambitious players who want both solidity and winning chances against 1.d4. It is effective against players who want a quiet Queen's Gambit and aren't ready for sharp theory. It is less suitable for players who don't have time to study, since the main lines are very concrete.
+The Semi-Slav is for ambitious, well-prepared players who want both solidity and winning chances against 1.d4. The main lines are sharp and very concrete, so it takes time to study.
 
 ### The numbers
 
-On Lichess White wins 51–52% and Black 43–45% at every band below 2200, and 51% against 42% above it. In master games over the board 60% of games are drawn, White wins 24% and Black 16%.
+On Lichess White wins 51–52% and Black 43–45% at every band below 2200, and 51% against 42% above it. In master games over the board 61% of games are drawn, White wins 23% and Black 16%.
 
 ### Sources
 
 - History and theory: adapted from the Wikipedia article [Semi-Slav Defense](https://en.wikipedia.org/w/index.php?title=Semi-Slav_Defense&oldid=1382050321), version of 26 October 2026, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- Results: [Lichess opening explorer](https://lichess.org/opening/Semi-Slav_Defense), figures collected from September to November 2026.
+- Results: [Lichess opening explorer](https://lichess.org/opening/Semi-Slav_Defense), figures collected in November and December 2026.

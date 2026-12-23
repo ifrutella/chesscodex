@@ -37,7 +37,7 @@ Black's main answers are 2...Nf6, counterattacking e4, and 2...Nc6, keeping a so
 
 ### Who should play it
 
-The Vienna suits players who want an active open game with less theory, and those who enjoy a surprise. It is effective against opponents who have prepared mainly for 2.Nf3, and against players who don't know the correct 3...d5 response to the Vienna Gambit. It is least effective against well-prepared opponents who play 2...Nf6 and 3...d5 and are happy with an equal, open position.
+The Vienna suits players who want an active open game with less theory. The line to know is 2...Nf6 with 3...d5 against the Vienna Gambit, which leads to an equal, open position.
 
 ### The numbers
 

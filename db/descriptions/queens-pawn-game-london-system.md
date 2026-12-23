@@ -32,7 +32,7 @@ A popular plan for Black at higher levels is an early ...c5 with ...Qb6, aiming 
 
 ### Who should play it
 
-The London is ideal for players with little time for theory who want a reliable, low-risk position every game, and for beginners learning how to build a plan. It is effective against opponents who play automatically and let White get Ne5 and a kingside attack. It is least effective against well-prepared opponents who hit the centre early with ...c5 and ...Qb6. More ambitious players often move on to the [Queen's Gambit](/openings/queens-gambit) or mix both.
+The London is ideal for players with little time for theory who want a reliable, low-risk position every game, and for beginners learning how to build a plan, such as Ne5 and a kingside attack. Prepare for opponents who hit the centre early with ...c5 and ...Qb6. More ambitious players often move on to the [Queen's Gambit](/openings/queens-gambit) or mix both.
 
 ### The numbers
 
