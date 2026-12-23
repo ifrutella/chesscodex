@@ -113,9 +113,8 @@ ob_start();
 $body        = ob_get_clean();
 $title       = 'Chess Opening Trends' . ($ready ? " {$from}–{$to}" : '') . ': Rising and Falling Openings';
 $description = $ready && $trends['gained']
-    ? 'How often the ' . number_format($trends['lines']) . " most played chess openings were played on Lichess each year since $from: the "
-      . $trends['gained']['name'] . ' went from ' . YearStats::percent($trends['gained']['first']) . ' to ' . YearStats::percent($trends['gained']['last'])
-      . ' of the games. The openings that rose, the ones that fell, and the first moves.'
+    ? "Which chess openings have risen and fallen on Lichess since $from, by their share of games each year. The "
+      . $trends['gained']['name'] . ' went from ' . YearStats::percent($trends['gained']['first']) . ' to ' . YearStats::percent($trends['gained']['last']) . '.'
     : 'Which chess openings are played more and which less than ten years ago, by their share of Lichess games each year.';
 $canonical   = $siteUrl . $baseUrl . '/' . $page;
 $noindex     = !$ready;

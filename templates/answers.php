@@ -55,6 +55,14 @@ ob_start();
         </p>
     <?php endif; ?>
 
+    <?php if ($count > 0): ?>
+    <nav class="openings-jump" id="answers-contents" aria-label="Jump to side">
+        <?php foreach ($sections as $side => [$heading]): if (!$answers[$side]) continue; ?>
+            <a href="#answers-<?= $side ?>"><?= $esc($heading) ?> <span class="openings-jump-count"><?= count($answers[$side]) ?></span></a>
+        <?php endforeach; ?>
+    </nav>
+    <?php endif; ?>
+
     <?php foreach ($sections as $side => [$heading, $sideName]): if (!$answers[$side]) continue; ?>
     <section id="answers-<?= $side ?>">
         <h2 class="ranking-heading"><?= $esc($heading) ?></h2>
@@ -85,6 +93,7 @@ ob_start();
                 </tbody>
             </table>
         </div>
+        <a class="list-up" href="#answers-contents">↑ Contents</a>
     </section>
     <?php endforeach; ?>
 

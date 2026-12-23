@@ -29,7 +29,7 @@ ob_start();
             or browse the <a href="<?= $baseEsc . $esc('/openings') ?>">openings A–Z</a>.
             <a href="#what-are-eco-codes">What ECO codes are</a> is explained below the list.
         </p>
-        <nav class="openings-jump" aria-label="Jump to volume">
+        <nav class="openings-jump" id="eco-contents" aria-label="Jump to volume">
             <?php foreach (['A', 'B', 'C', 'D', 'E'] as $vol): ?>
                 <a href="#volume-<?= $vol ?>"><?= $vol ?>
                     <span class="openings-jump-count"><?= $esc(t('group.' . $vol)) ?></span>
@@ -65,6 +65,7 @@ ob_start();
                     </li>
                 <?php endfor; ?>
             </ul>
+            <a class="list-up" href="#eco-contents">↑ Contents</a>
         </section>
     <?php endforeach; ?>
 

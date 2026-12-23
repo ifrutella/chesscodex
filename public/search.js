@@ -169,8 +169,8 @@ if (dataNode) {
                 const k = data.match.plies;
                 const san = chess.history()[k];
                 meta.textContent = san
-                    ? `Closest known opening. The game leaves known theory with ${Math.floor(k / 2) + 1}${k % 2 === 0 ? '. ' : '…'}${san}.`
-                    : `Closest known opening, ${playedPlies - k} half-moves past documented theory.`;
+                    ? `Closest named opening. The game leaves it with ${Math.floor(k / 2) + 1}${k % 2 === 0 ? '. ' : '…'}${san}.`
+                    : `Closest named opening; the game goes on for ${playedPlies - k} half-move${playedPlies - k === 1 ? '' : 's'} after it.`;
             }
         } else {
             resultEl.dataset.state = 'unknown';

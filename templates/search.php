@@ -130,8 +130,8 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
         <p>
             Every one of the <?= number_format(array_sum(Opening::countsByGroup())) ?> named lines in the Lichess chess-openings dataset is indexed by
             its moves. The identifier finds the longest named line that your moves begin with, so a
-            game that leaves known theory early still gets the name of the opening it started as,
-            along with how many moves past documented theory it went.
+            game that leaves the named lines early still gets the name of the opening it started as,
+            along with the move where it left them.
         </p>
         <p>
             Different move orders can reach the same position. Search by FEN to list every named

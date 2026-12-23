@@ -90,7 +90,7 @@ ob_start();
 
     <p class="ranking-method">
         Numbers: rated blitz, rapid and classical games on Lichess, fetched for the
-        <?= number_format(LevelStats::lineCount()) ?> most-played lines and refreshed monthly. A line counts as a
+        <?= number_format(LevelStats::lineCount()) ?> most-played lines and last updated on <?= $esc(LevelStats::updated()) ?>. A line counts as a
         gambit when its name has "Gambit" or "Countergambit" in it, "… Gambit Declined" lines left out; it is
         scored for the side that offers the gambit. 2200+ is shown from 10,000 games. Stockfish 19 at depth 30,
         after the line's last move, in pawns from White's side.

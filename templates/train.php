@@ -97,7 +97,9 @@ ob_start();
 $body       = ob_get_clean();
 $needsBoard = true;
 // "Italian Game Trainer: Practice the Moves Online", as far as 60 characters allow.
-$title = $o['name'] . ' Trainer';
+// A second line with the same name adds its last moves, as on its opening page.
+$lineTail = Opening::distinguishingTail($o);
+$title    = $o['name'] . ' Trainer' . ($lineTail !== '' ? ' – ' . $lineTail : '');
 foreach ([': Practice the Moves Online', ': Practice the Moves', ' – Practice'] as $suffix) {
     if (mb_strlen($title . $suffix) <= 60) { $title .= $suffix; break; }
 }

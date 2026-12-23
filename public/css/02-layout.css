@@ -60,16 +60,11 @@ body > .container { flex: 1 0 auto; width: 100%; }
 }
 .brand-name { font-size: 1.05rem; }
 @media (max-width: 540px) {
-    .site-header-inner { gap: var(--space-2); padding: var(--space-2) var(--space-3); }
     .brand-name { font-size: 0.95rem; }
     .brand-mark { font-size: 1.4rem; }
 }
 @supports not (backdrop-filter: blur(1px)) {
     .site-header { background: var(--bg-elevated); }
-}
-@media (max-width: 640px) {
-    .site-header-inner { flex-wrap: wrap; row-gap: var(--space-1); }
-    .site-header-inner .theme-toggle { order: 2; margin-left: auto; }
 }
 
 /* Navigation */
@@ -129,16 +124,46 @@ body > .container { flex: 1 0 auto; width: 100%; }
     .site-nav .kbd-hint { display: none; }
 }
 @media (max-width: 640px) {
+    /* Only the row with the site's name stays on screen; the menu scrolls away
+       with the page. The header and its inner box give up their own boxes, so
+       the row sticks for the whole page and not just inside the header. The
+       ::before is the row's background, so a tap beside the name does nothing. */
+    .site-header,
+    .site-header-inner { display: contents; }
+    .site-header-inner::before,
+    .brand { position: sticky; top: 0; height: 3rem; }
+    .site-header-inner::before {
+        content: "";
+        display: block;
+        z-index: 10;
+        background: var(--bg-elevated);
+        box-shadow: 0 1px 0 var(--border);
+    }
+    .brand {
+        z-index: 11;
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        margin: -3rem 0 0 var(--space-3);
+    }
+    .theme-toggle { position: absolute; top: 0.5rem; right: var(--space-3); z-index: 11; }
     .site-nav {
-        order: 3;
-        flex-basis: 100%;
         /* Every link stays in view: the row wraps instead of scrolling sideways. */
         flex-wrap: wrap;
         margin: 0;
+        padding: var(--space-1) var(--space-3);
+        background: var(--bg-elevated);
+        box-shadow: 0 1px 0 var(--border);
         gap: 0 var(--space-3);
         font-size: 0.9rem;
     }
     .site-nav a { white-space: nowrap; display: inline-flex; align-items: center; min-block-size: 2rem; }
+}
+/* A phone on its side has no height to spare: the header scrolls away whole. */
+@media (max-height: 500px) and (orientation: landscape) {
+    .site-header,
+    .site-header-inner::before,
+    .brand { position: static; }
 }
 
 /* Footer */

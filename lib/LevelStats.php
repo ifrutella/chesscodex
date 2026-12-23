@@ -114,6 +114,17 @@ final class LevelStats
         }
     }
 
+    /** The day the numbers by level were last fetched, "Nov 30, 2026"; '' without any. */
+    public static function updated(): string
+    {
+        try {
+            $at = (string) chess_codex_db()->query('SELECT MAX(fetched_at) FROM codex_level_stats')->fetchColumn();
+        } catch (PDOException) {
+            return '';
+        }
+        return $at !== '' ? date('M j, Y', (int) strtotime($at)) : '';
+    }
+
     /**
      * opening_id => ['white', 'draws', 'black', 'games'] at one level, for the rankings.
      *

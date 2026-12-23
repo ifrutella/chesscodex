@@ -13,6 +13,15 @@
     gap: var(--space-3);
     font-size: 1.75rem;
 }
+/* The way back to the page's contents after a long group. */
+.list-up {
+    display: block;
+    width: fit-content;
+    margin: var(--space-3) 0 0 auto;
+    font-family: var(--font-display);
+    font-size: .8rem;
+    color: var(--muted);
+}
 .openings-letter-count {
     font-family: var(--font-body);
     font-weight: 400;

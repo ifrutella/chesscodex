@@ -222,6 +222,14 @@
         max-width: max(320px, min(520px, calc(100dvh - 23rem)));
     }
 }
+/* A phone on its side: the whole board fits the screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+    .opening-board,
+    .play-grid .opening-board {
+        max-width: calc(100vh - var(--space-4));
+        max-width: calc(100dvh - var(--space-4));
+    }
+}
 
 /* Train */
 .train-status { font-weight: 600; min-height: 1.5em; margin: 0; }

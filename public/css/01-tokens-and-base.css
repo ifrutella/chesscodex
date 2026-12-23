@@ -91,7 +91,7 @@ body {
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-body);
-    font-size: 16px;
+    /* No font-size here: rem follows the text size set in the browser. */
     line-height: 1.55;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
@@ -100,8 +100,11 @@ body {
 /* Smooth scrolling for in-page anchors; off with reduced motion. */
 /* Small print stays at 12px or more, however the sizes nest. */
 small { font-size: max(0.75rem, 0.85em); }
-/* Anchored targets stop below the sticky header (about 80px tall on a phone). */
+/* Anchored targets and focused links stop below the sticky header. */
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+@media (max-width: 640px) { html { scroll-padding-top: 4rem; } }
+/* The header does not stick there (02-layout). */
+@media (max-height: 500px) and (orientation: landscape) { html { scroll-padding-top: 1rem; } }
 /* Set the initial background on <html> from the theme attribute the inline
    script in <head> sets; otherwise slow networks flash white before the dark
    styles load. */

@@ -11,10 +11,10 @@ after(async () => { await browser.close(); });
 
 const PHONE = { width: 375, height: 667 };
 
-// Whole board between the sticky header and the bottom of the view.
+// Whole board between the row that sticks on a phone (the site's name) and the bottom of the view.
 const boardInView = (sel) => {
   const r = document.querySelector(sel).getBoundingClientRect();
-  return r.top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1 && r.bottom <= innerHeight + 1;
+  return r.top >= document.querySelector('.brand').getBoundingClientRect().bottom - 1 && r.bottom <= innerHeight + 1;
 };
 const focused = (page) => page.evaluate(() => document.activeElement.id || document.activeElement.tagName);
 

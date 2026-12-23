@@ -135,3 +135,36 @@ test('phone: every main menu link is on screen; touch labels are 44px tall', asy
     assert.ok(await page.$eval('label.train-scope', (l) => l.getBoundingClientRect().height) >= 44);
   } finally { await page.close(); }
 });
+
+test("phone: only the site's name sticks, and a contents link shows its heading below it", async () => {
+  const page = await newPage(browser);
+  try {
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    await page.setViewport({ width: 375, height: 667, isMobile: true, hasTouch: true });
+    await go(page, '/eco');
+    await page.click('a[href="#volume-C"]');
+    await sleep(300);
+    const at = await page.evaluate(() => {
+      const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+      return { brand: box('.brand').top, bar: box('.brand').bottom, nav: box('.site-nav').bottom, heading: box('#volume-C h2').top };
+    });
+    assert.equal(at.brand, 0);
+    assert.ok(at.nav < 0, `the menu is still on screen: ${JSON.stringify(at)}`);
+    assert.ok(at.heading >= at.bar && at.heading < 200, JSON.stringify(at));
+  } finally { await page.close(); }
+});
+
+test('phone on its side: the header scrolls away and the whole board fits', async () => {
+  const page = await newPage(browser);
+  try {
+    await page.setViewport({ width: 812, height: 375, isMobile: true, hasTouch: true });
+    await go(page, '/openings/italian-game');
+    const at = await page.evaluate(() => {
+      const board = document.querySelector('.opening-board');
+      board.scrollIntoView({ block: 'center', behavior: 'instant' });
+      return { board: board.getBoundingClientRect().height, header: document.querySelector('.site-header').getBoundingClientRect().bottom, screen: innerHeight };
+    });
+    assert.ok(at.board > 300 && at.board <= at.screen, JSON.stringify(at));
+    assert.ok(at.header <= 0, JSON.stringify(at));
+  } finally { await page.close(); }
+});

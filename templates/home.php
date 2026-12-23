@@ -204,7 +204,7 @@ $fmBar = static fn (float $width, string $class = 'fm-bar'): string =>
 <section class="home-popular home-rankings">
     <header class="home-popular-head">
         <h2>Rankings from Lichess games</h2>
-        <p class="home-popular-lede">Which openings score best for each side, which are played most, which are played more and which less than ten years ago, and the most-played gambits.</p>
+        <p class="home-popular-lede">Which openings score best for White and for Black, which are played most, and how their popularity has changed in ten years. The gambits have their own list.</p>
     </header>
     <ul class="index-list index-list-plain">
         <?php foreach (Rankings::LABELS as $path => $label): ?>

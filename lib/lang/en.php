@@ -28,7 +28,7 @@ return [
     'opening.board.hint'       => 'Play any move on the board to explore from there, or step through the line with ‹ › and the arrow keys.',
     'board.move.label'         => 'Your move',
     'board.move.placeholder'   => 'e4, Nf3, O-O or g1f3',
-    'board.move.hint'          => 'Type a move and press Enter: e4, Nf3, O-O, or from and to squares like g1f3 (e7e8q to promote). The board is also played with the mouse.',
+    'board.move.hint'          => 'Type a move and press Enter: e4, Nf3, O-O, or from and to squares like g1f3 (e7e8q to promote). You can also move the pieces on the board.',
     'opening.stats.title'      => 'Statistics from Lichess',
     'opening.stats.loading'    => 'Loading…',
     'opening.stats.no_games'   => 'No games found in Lichess for this exact position.',

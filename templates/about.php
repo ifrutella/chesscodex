@@ -73,7 +73,7 @@ ob_start();
             under the AGPL-3.0.
         </p>
         <p>
-            Open-source libraries that do the heavy lifting:
+            Open-source libraries the site uses:
             <a href="https://github.com/jhlywa/chess.js" rel="noopener">chess.js</a> (move validation),
             <a href="https://github.com/lichess-org/chessground" rel="noopener">chessground</a>
             (the board UI),

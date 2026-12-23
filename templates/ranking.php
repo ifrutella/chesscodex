@@ -33,7 +33,7 @@ $texts = [
         'title' => 'Most Popular Chess Openings: the Top 100 on Lichess',
         'h1'    => 'Most popular chess openings',
         'lede'  => 'Named lines ranked by the number of rated Lichess games that reached them.',
-        'desc'  => 'The 100 most-played chess openings and variations in rated Lichess games'
+        'desc'  => 'The 100 most-played chess openings on Lichess'
                  . ', with White, draw and Black percentages for each.'
                  . ($first ? ' ' . $first['name'] . ' leads with ' . Rankings::compact($first['games']) . ' games.' : ''),
     ],
@@ -218,10 +218,10 @@ ob_start();
         they are a week old.
         <?php elseif ($level === 'masters'): ?>
         Numbers: the Lichess masters database of over-the-board games between players rated 2200 and up,
-        fetched for the <?= number_format(LevelStats::lineCount()) ?> most-played lines and refreshed monthly.
+        fetched for the <?= number_format(LevelStats::lineCount()) ?> most-played lines and last updated on <?= $esc(LevelStats::updated()) ?>.
         <?php else: ?>
         Numbers: rated blitz, rapid and classical games on Lichess between players <?= $esc($levelWord[$level][1]) ?>,
-        fetched for the <?= number_format(LevelStats::lineCount()) ?> most-played lines and refreshed monthly.
+        fetched for the <?= number_format(LevelStats::lineCount()) ?> most-played lines and last updated on <?= $esc(LevelStats::updated()) ?>.
         <?php endif; ?>
         Each name appears once, as its most-played line.<?php if ($trendShares): ?>
         <?= $trendFrom ?>–<?= $trendTo ?>: the line's share of the games each year and how it changed. See also

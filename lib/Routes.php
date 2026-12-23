@@ -66,7 +66,7 @@ final class Routes
      * trainer with the description file.
      */
     private const TEMPLATE_CHANGED = [
-        'pages'    => '2026-11-29',   // Games in the nav and footer; /games, the daily games, /puzzles
+        'pages'    => '2026-12-23',   // /openings and /gambits rewritten, contents links on the long lists
         'eco'      => '2026-10-08',   // specific ECO labels, the /eco explainer
         'openings' => '2026-10-21',   // the description's lead under the title, the description above the answers
     ];

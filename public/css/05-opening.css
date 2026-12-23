@@ -369,6 +369,10 @@ body:not(.has-board) .opening-board:empty { display: none; }
 }
 .stats-moves td:first-child { font-family: inherit; color: inherit; }
 .stats-moves td:last-child { white-space: nowrap; }
+/* em, so it follows the browser's text size: with large text the percentages go under the bar. */
+@media (max-width: 18em), (min-width: 720px) and (max-width: 40em) {
+    .stats-moves td:last-child { white-space: normal; }
+}
 .stats-move-btn {
     padding: 0.15rem 0.4rem;
     background: none;

@@ -206,7 +206,7 @@
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: var(--space-2);
 }
 .openings-letter-list a {
@@ -424,7 +424,7 @@ a.eco-tag:hover { color: var(--accent-hover); text-decoration: underline; }
    pushed the moves a screen down. Screen readers still get it. */
 @media (pointer: coarse) {
     /* Under 16px, iOS zooms the page in when the field gets the focus. */
-    input[type="text"], input[type="search"], input[type="email"], textarea, select { font-size: 16px !important; }
+    input[type="text"], input[type="search"], input[type="email"], textarea, select { font-size: max(16px, 1rem) !important; }
     .move-input input[type="text"] { min-height: 2.75rem; }
     .move-input-hint {
         position: absolute;
@@ -942,6 +942,7 @@ a.repertoire-toggle-label,
 .eco-back a,
 .openings-families a,
 .gambits-up,
+.list-up,
 .rankings-card-levels a,
 .parent-link a,
 .play-export a,

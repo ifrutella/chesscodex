@@ -40,7 +40,7 @@ ob_start();
     $familyId = static fn (string $f): string => 'opening-' . str_replace(' ', '-', Opening::nameKey($f));
     ?>
     <?php if (count($byFamily) > 1): ?>
-    <nav class="openings-families" aria-label="Openings starting with <?= $esc($letter) ?>">
+    <nav class="openings-families" id="letter-contents" aria-label="Openings starting with <?= $esc($letter) ?>">
         <?php foreach ($byFamily as $family => $lines): ?>
             <a href="#<?= $esc($familyId($family)) ?>"><?= $esc($family) ?> <span class="openings-jump-count"><?= count($lines) ?></span></a>
         <?php endforeach; ?>
@@ -65,6 +65,9 @@ ob_start();
                 </li>
             <?php endforeach; ?>
         </ul>
+        <?php if (count($byFamily) > 1 && count($lines) >= 5): ?>
+        <a class="list-up" href="#letter-contents">↑ Contents</a>
+        <?php endif; ?>
     </section>
     <?php endforeach; ?>
 </article>

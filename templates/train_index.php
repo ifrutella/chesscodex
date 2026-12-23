@@ -29,7 +29,7 @@ ob_start();
             side's moves, shows the right move after two wrong tries and brings every line back for
             review on a schedule. It's free and needs no account; your progress is saved in this browser.
         </p>
-        <nav class="openings-jump" aria-label="Jump to side">
+        <nav class="openings-jump" id="train-contents" aria-label="Jump to side">
             <?php foreach ($sideTitle as $side => $label): ?>
                 <a href="#train-<?= $side ?>"><?= $esc($label) ?>
                     <span class="openings-jump-count"><?= count($bySide[$side]) ?></span></a>
@@ -54,6 +54,7 @@ ob_start();
                     </li>
                 <?php endforeach; ?>
             </ul>
+            <a class="list-up" href="#train-contents">↑ Contents</a>
         </section>
     <?php endforeach; ?>
 
