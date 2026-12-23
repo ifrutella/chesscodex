@@ -59,8 +59,12 @@ class OpeningPage
         foreach ($children as $c) {
             if ((int) $c['move_count'] !== $plies + 1) continue;
             $short = self::shortName((string) $c['name'], (string) $o['name']);
-            // A line under this very name but another ECO code is told apart by the code.
-            if ($short === (string) $o['name']) $short = (string) $c['eco'] !== (string) $o['eco'] ? (string) $c['eco'] : 'same name';
+            // A line under this very name but another ECO code is told apart by the
+            // code, after the last part of the name: "Sicilian Defense (B27)".
+            if ($short === (string) $o['name']) {
+                $parts = preg_split('/[:,] /', $short) ?: [$short];
+                $short = (string) $c['eco'] !== (string) $o['eco'] ? end($parts) . ' (' . $c['eco'] . ')' : 'same name';
+            }
             $nextLines[self::lastSan((string) $c['pgn_moves'])] ??= [
                 'name' => $short,
                 'url'  => $baseUrl . '/openings/' . $c['slug'],
@@ -111,7 +115,7 @@ class OpeningPage
             $answersTitle = $lineTail === '' && Opening::nameSide((string) $o['name'], $plies) !== ($whiteToMove ? 'white' : 'black')
                 ? 'How to play against ' . Opening::article((string) $o['name']) . $o['name']
                 : 'How to answer ' . $lastMoveText;
-            $lineOf = static fn (string $san): ?array => isset($nextLines[$san]) && !preg_match('/^[A-E]\d\d$/', $nextLines[$san]['name'])
+            $lineOf = static fn (string $san): ?array => isset($nextLines[$san]) && !preg_match('/ \([A-E]\d\d\)$/', $nextLines[$san]['name'])
                 ? [$nextLines[$san]['name'], $nextLines[$san]['url']]
                 : null;
             $answersHtml = Replies::html($mainReplies, $whiteToMove, (intdiv($plies, 2) + 1) . ($whiteToMove ? '. ' : '…'), $lineOf,

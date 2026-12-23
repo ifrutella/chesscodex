@@ -41,6 +41,25 @@ final class SearchTest extends TestCase
         'Ruy Lopez',
     ];
 
+    #[TestDox('names in Spanish, French, German, Italian and Portuguese find the English one')]
+    public function testForeignNames(): void
+    {
+        foreach ([
+            'partie espagnole'                  => 'Ruy Lopez',
+            'Spanische Partie'                  => 'Ruy Lopez',
+            'Defensa siciliana, variante Najdorf' => 'Sicilian Defense: Najdorf Variation',
+            'Variante du dragon'                => 'Sicilian Defense: Dragon Variation',
+            'Gambito de dama'                   => "Queen's Gambit",
+            'Abgelehntes Damengambit'           => "Queen's Gambit Declined",
+            'Gambit dame accepté'               => "Queen's Gambit Accepted",
+            'Defensa india de rey'              => "King's Indian Defense",
+            'Königsindische Verteidigung'       => "King's Indian Defense",
+        ] as $q => $name) {
+            $this->assertSame($name, self::names($q)[0] ?? null, $q);
+        }
+        $this->assertSame([], self::names('partie'), 'a word for "game" alone finds nothing');
+    }
+
     #[TestDox('nameKey drops apostrophes, accents and hyphens')]
     public function testNameKeyDropsApostrophesAccentsAndHyphens(): void
     {

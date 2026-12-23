@@ -33,8 +33,8 @@ ob_start();
         <div class="play-board-wrap">
             <p class="game-meta" id="og-meta" tabindex="-1"></p>
             <div id="og-board" class="opening-board"></div>
-            <p class="quiz-moves" id="og-moves"></p>
-            <div class="board-controls">
+            <div class="quiz-line">
+                <p class="quiz-moves" id="og-moves"></p>
                 <button id="og-replay" type="button">Play the moves again</button>
             </div>
         </div>

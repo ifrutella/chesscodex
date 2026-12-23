@@ -108,6 +108,68 @@ class OpeningSearch
     ];
 
     /**
+     * Words of opening names in Spanish, French, German, Italian and Portuguese
+     * ("partie espagnole", "Damengambit"), in OpeningNames::nameKey() form, and
+     * the English words they are searched as; '' for one that is left out. The
+     * names are the titles of the openings' Wikipedia articles in those languages.
+     */
+    private const FOREIGN_WORDS = [
+        // Kinds of names
+        'partie' => '', 'partita' => '', 'apertura' => '', 'abertura' => '', 'ouverture' => '', 'eroffnung' => '',
+        'defensa' => 'defense', 'defesa' => 'defense', 'difesa' => 'defense', 'verteidigung' => 'defense',
+        'variante' => 'variation', 'gambito' => 'gambit', 'gambetto' => 'gambit',
+        'aceptado' => 'accepted', 'accepte' => 'accepted', 'accettato' => 'accepted', 'aceito' => 'accepted', 'angenommenes' => 'accepted', 'angenommen' => 'accepted',
+        'declinado' => 'declined', 'rehusado' => 'declined', 'refuse' => 'declined', 'rifiutato' => 'declined', 'recusado' => 'declined', 'abgelehntes' => 'declined', 'abgelehnt' => 'declined',
+        // The royals
+        'dama' => 'queens', 'dame' => 'queens', 'donna' => 'queens', 'roi' => 'kings',
+        'damengambit' => 'queens gambit', 'konigsgambit' => 'kings gambit',
+        'damenindisch' => 'queens indian', 'damenindische' => 'queens indian', 'konigsindisch' => 'kings indian', 'konigsindische' => 'kings indian',
+        // The openings
+        'espanola' => 'ruy lopez', 'espagnole' => 'ruy lopez', 'spanische' => 'ruy lopez', 'spanisch' => 'ruy lopez', 'spagnola' => 'ruy lopez', 'espanhola' => 'ruy lopez',
+        'italiana' => 'italian', 'italienne' => 'italian', 'italienische' => 'italian', 'italienisch' => 'italian',
+        'siciliana' => 'sicilian', 'sicilienne' => 'sicilian', 'sizilianische' => 'sicilian', 'sizilianisch' => 'sicilian',
+        'francesa' => 'french', 'francaise' => 'french', 'francese' => 'french', 'franzosische' => 'french', 'franzosisch' => 'french',
+        'inglesa' => 'english', 'anglaise' => 'english', 'inglese' => 'english', 'englische' => 'english', 'englisch' => 'english',
+        'holandesa' => 'dutch', 'hollandaise' => 'dutch', 'olandese' => 'dutch', 'hollandische' => 'dutch', 'hollandisch' => 'dutch',
+        'escandinava' => 'scandinavian', 'scandinave' => 'scandinavian', 'scandinava' => 'scandinavian', 'skandinavische' => 'scandinavian', 'skandinavisch' => 'scandinavian',
+        'escocesa' => 'scotch', 'ecossaise' => 'scotch', 'scozzese' => 'scotch', 'schottische' => 'scotch', 'schottisch' => 'scotch',
+        'vienesa' => 'vienna', 'viennoise' => 'vienna', 'wiener' => 'vienna', 'viena' => 'vienna',
+        'eslava' => 'slav', 'slave' => 'slav', 'slava' => 'slav', 'slawische' => 'slav', 'slawisch' => 'slav',
+        'india' => 'indian', 'indienne' => 'indian', 'indiana' => 'indian', 'indische' => 'indian', 'indisch' => 'indian', 'nimzoindia' => 'nimzo indian', 'nimzoindische' => 'nimzo indian', 'nimzoindisch' => 'nimzo indian',
+        'russe' => 'petrovs', 'russa' => 'petrovs', 'rusa' => 'petrovs', 'russische' => 'petrovs', 'russisch' => 'petrovs',
+        'dragone' => 'dragon', 'dragao' => 'dragon', 'drachenvariante' => 'dragon variation',
+    ];
+
+    /**
+     * Read this way only beside one of the words above ("gambito de rey",
+     * "partita viennese"): alone they begin or are words of English names.
+     */
+    private const FOREIGN_BESIDE = [
+        'de' => '', 'del' => '', 'der' => '', 'di' => '', 'do' => '', 'da' => '', 'du' => '', 'la' => '', 'le' => '', 'il' => '', 'el' => '', 'l' => '',
+        'rey' => 'kings', 'rei' => 'kings', 're' => 'kings', 'est' => 'kings', 'ouest' => 'queens', 'ovest' => 'queens', 'viennese' => 'vienna',
+    ];
+
+    /**
+     * The words of a name query as searchByName() looks for them: short names
+     * and foreign ones in the dataset's English.
+     *
+     * @return list<string>
+     */
+    private static function queryWords(string $q): array
+    {
+        $typed   = array_filter(explode(' ', OpeningNames::nameKey($q)), static fn (string $w): bool => $w !== '');
+        $foreign = array_intersect($typed, array_keys(self::FOREIGN_WORDS)) !== [];
+        $known   = self::NAME_ALIASES + self::FOREIGN_WORDS + ($foreign ? self::FOREIGN_BESIDE : []);
+        $words   = [];
+        foreach ($typed as $w) {
+            if (($as = $known[$w] ?? $w) !== '') array_push($words, ...explode(' ', $as));
+        }
+        // "Defensa india de rey" is the King's Indian: the royals come first in English.
+        if ($foreign) usort($words, static fn (string $a, string $b): int => in_array($b, ['kings', 'queens'], true) <=> in_array($a, ['kings', 'queens'], true));
+        return $words;
+    }
+
+    /**
      * Name autocomplete. Every word of the query has to match a word of the
      * name — as the whole word, its beginning, a part of it, or with one typo
      * (two in long words); typo matches rank below the rest. A whole-name
@@ -192,11 +254,7 @@ class OpeningSearch
      */
     public static function rankByName(array $rows, string $q, int $limit = 10): array
     {
-        $words = [];
-        foreach (explode(' ', OpeningNames::nameKey($q)) as $w) {
-            if ($w === '') continue;
-            array_push($words, ...explode(' ', self::NAME_ALIASES[$w] ?? $w));
-        }
+        $words = self::queryWords($q);
         if (count($words) === 0 || count($words) > 8) return [];
         $query = implode(' ', $words);
 
