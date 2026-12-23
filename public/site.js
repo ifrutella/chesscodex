@@ -78,7 +78,7 @@ import { looksLikeFen, movesIn, movesLabel } from './lib/helpers.js';
                 a.className = 'search-by-name-moves';
                 const moves = movesIn(q).split(' ');
                 a.textContent = looksLikeFen(q) ? 'Find the opening of this position'
-                    : 'Identify the opening after ' + (moves.length > 12 ? moves.slice(0, 12).join(' ') + '…' : q);
+                    : 'Identify the opening after ' + moves.slice(0, 12).join(' ') + (moves.length > 12 ? '…' : '');
                 addOption(a);
             }
             matches.forEach(function (m) {
