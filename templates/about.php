@@ -46,7 +46,7 @@ ob_start();
             </li>
             <li>
                 <strong>Play vs the engine</strong>: uses
-                <a href="https://github.com/lichess-org/stockfish.wasm" rel="noopener">Stockfish.wasm</a>
+                <a href="https://github.com/nmrugg/stockfish.js/tree/v16.0.0" rel="noopener">Stockfish.js 16</a>
                 running entirely in your browser, including the evaluation shown while you
                 play. Nothing is sent to a server for this; the engine is loaded once and runs
                 locally.
@@ -77,8 +77,8 @@ ob_start();
             <a href="https://github.com/jhlywa/chess.js" rel="noopener">chess.js</a> (move validation),
             <a href="https://github.com/lichess-org/chessground" rel="noopener">chessground</a>
             (the board UI),
-            <a href="https://github.com/lichess-org/stockfish.wasm" rel="noopener">Stockfish.wasm</a>
-            (the engine for /play),
+            <a href="https://github.com/nmrugg/stockfish.js/tree/v16.0.0" rel="noopener">Stockfish.js 16</a>
+            (the engine for /play; the link opens its source code),
             <a href="https://github.com/erusev/parsedown" rel="noopener">Parsedown</a> (Markdown rendering),
             <a href="https://github.com/p-chess/chess" rel="noopener">p-chess/chess</a> (moves on the server).
         </p>

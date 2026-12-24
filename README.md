@@ -1,6 +1,6 @@
 # Caissa Codex
 
-A free, ad-free reference of the 3,690 named chess opening lines in the
+A free, ad-free reference of the 3,865 named chess opening lines in the
 [Lichess `chess-openings` dataset](https://github.com/lichess-org/chess-openings),
 one page per line, with results from Lichess games.
 
@@ -12,7 +12,7 @@ Live: <https://chesscodex.org>
   where the line sits in the opening tree, its variations and the lines one move
   away by another move order, the moves played next with their Lichess results,
   results by rating band and in master games, and a PGN download.
-- **Descriptions** of the most popular openings and lines, 141 so far (history, ideas, main lines,
+- **Descriptions** of the most popular openings and lines, over 300 so far (history, ideas, main lines,
   strengths and weaknesses); other pages get an overview built from the data.
 - **Browse** by name (A–Z), by ECO code, or by rankings built from Lichess games:
   the best openings for White and for Black (overall and by rating band), the
@@ -110,6 +110,8 @@ the source code of your version.
 
 Third-party code keeps its own license: chessground and Stockfish (GPL-3.0) and
 chess.js (BSD-2-Clause) in `vendor/`, and the Composer packages Parsedown and
-p-chess/chess (MIT). The opening names and moves
+p-chess/chess (MIT). `vendor/stockfish.js` and `stockfish.wasm` are the
+single-threaded build of [Stockfish.js 16.0.0](https://github.com/nmrugg/stockfish.js/tree/v16.0.0),
+unchanged; their source code is there. The opening names and moves
 come from the [Lichess chess-openings](https://github.com/lichess-org/chess-openings)
 dataset (CC0).
