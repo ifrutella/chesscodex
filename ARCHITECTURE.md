@@ -101,8 +101,9 @@ Every page also loads **public/site.js** (deferred): the name search with
 suggestions (`templates/partials/name_search.php`, on the home page, /search
 and the 404 page) and the "/" and Ctrl/Cmd+K shortcuts. The ranking behind
 the suggestions is `Opening::rankByName()` — apostrophes and accents ignored,
-one typo forgiven, short names like QGD and KID known — over all names,
-cached on disk.
+one typo forgiven, short names like QGD and KID known, a query matched against
+the start of the whole name and of its last part, equal matches by games played
+— over all names, cached on disk.
 
 ## Database schema
 
@@ -115,7 +116,7 @@ host — so name searches match "grunfeld" to "Grünfeld". Hot prefix lookups
 (`pgn_canon`, `fen`) use indexed ranges instead of LIKE.
 
 ```
-codex_openings              ← 3,690 rows, the canonical opening list
+codex_openings              ← 3,865 rows, the canonical opening list
 ├── id (PK), eco, name, slug (UNIQUE)
 ├── parent_id                tree structure (NULL for roots)
 ├── depth, move_count, popularity (Lichess game count)
@@ -175,7 +176,7 @@ table is at the top of it.
 
 ```
 /                                   home
-/openings, /openings/letter/<a-z>   index of the 140 openings, all lines by letter
+/openings, /openings/letter/<a-z>   index of the 141 openings, all lines by letter
 /openings/<slug>                    opening page        /openings/<slug>.pgn  the line + continuations
 /eco, /eco/<code>                   ECO codes
 /rankings, /best-openings-for-white|black[/<level>], /popular-openings, /gambits, /best-gambits-for-beginners

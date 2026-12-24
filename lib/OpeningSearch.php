@@ -99,9 +99,9 @@ class OpeningSearch
         'kgd'      => 'kings gambit declined',
         'nid'      => 'nimzo indian defense',
         'bdg'      => 'blackmar diemer gambit',
-        'spanish'  => 'ruy lopez',
         'petroff'  => 'petrovs',
         'petrov'   => 'petrovs',
+        'roy'      => 'ruy',
         'gruenfeld' => 'grunfeld',
         'defence'  => 'defense',
         'defences' => 'defense',
@@ -173,11 +173,12 @@ class OpeningSearch
      * Name autocomplete. Every word of the query has to match a word of the
      * name — as the whole word, its beginning, a part of it, or with one typo
      * (two in long words); typo matches rank below the rest. A whole-name
-     * match comes first, then names that start with the query, then names
+     * match comes first, then names that start with the query or whose last
+     * part does ("colle" → "Queen's Pawn Game: Colle System"), then names
      * where a query word opens a part of the name ("sicilian dragon" → the
-     * Dragon Variation before the Hyperaccelerated Dragon), then popularity.
-     * Each name appears once. ALSO matches the ECO code when the query looks
-     * like one ("B20", "C45").
+     * Dragon Variation before the Hyperaccelerated Dragon); equal matches go
+     * by popularity. Each name appears once. ALSO matches the ECO code when
+     * the query looks like one ("B20", "C45").
      *
      * @return list<array<string, mixed>>
      */
@@ -203,7 +204,7 @@ class OpeningSearch
             return $stmt->fetchAll();
         }
 
-        $rows = Cache::remember('name-index-v2', 21600, static function (): array {
+        $rows = Cache::remember('name-index-v3', 21600, static function (): array {
             $stmt = chess_codex_db()->query(
                 "SELECT id, eco, name, slug, depth, move_count, popularity FROM codex_openings"
             );
@@ -213,35 +214,51 @@ class OpeningSearch
     }
 
     /**
-     * Queries whose best answer is not the line that bears the name. The
-     * dataset's bare "London System" is the King's Indian setup (A48); the
-     * London most players mean, and play most, is 1.d4 d5 2.Nf3 Nf6 3.Bf4.
-     * Query key → nameKey of the name to put first.
+     * A name whose best answer is not the line that bears it. The dataset's
+     * bare "London System" is the King's Indian setup (A48); the London most
+     * players mean, and play most, is 1.d4 d5 2.Nf3 Nf6 3.Bf4. nameKey of the
+     * name, also while it is being typed → nameKey of the name to put first.
      */
-    private const NAME_PREFERRED = [
-        'london'        => 'queens pawn game london system',
-        'london system' => 'queens pawn game london system',
+    private const NAME_PREFERRED = ['london system' => 'queens pawn game london system'];
+
+    /**
+     * Names people type that no line bears, and the line whose text tells of
+     * them. Not other names of that line: those are in db/aliases.tsv, and its
+     * page prints them.
+     */
+    private const TOLD_NAMES = [
+        "Queen's Pawn Game: Colle System"                   => ['Colle-Zukertort System'],
+        'Italian Game: Paris Defense'                       => ['Légal Trap', 'Légal Mate', "Légal's Mate"],
+        "King's Pawn Game: Wayward Queen Attack"            => ["Scholar's Mate"],
+        'Blackmar-Diemer Gambit Accepted: Ryder Gambit'     => ['Halosar Trap'],
+        "Queen's Gambit Declined: Modern Variation"         => ['Elephant Trap'],
+        'Ruy Lopez: Berlin Defense, Fishing Pole Variation' => ['Fishing Pole Trap'],
     ];
 
     /**
-     * Adds what rankByName() matches on: 'key' (nameKey of the name),
-     * 'starts', the first word of each part of the name ("Sicilian Defense",
-     * "Dragon Variation", "Yugoslav Attack"), which gets a bonus, and
-     * 'aliases', the nameKeys of its other names (OpeningNames::aliases()).
+     * Adds what rankByName() matches on: 'key' (nameKey of the name); 'own',
+     * that of its last part when it has several; 'starts', the first word of
+     * each part of the name ("Sicilian Defense", "Dragon Variation", "Yugoslav
+     * Attack"), which gets a bonus; 'aliases', the nameKeys of its other names
+     * (OpeningNames::aliases(), TOLD_NAMES); 'words', the words of the name and
+     * of the other names of the line and of its opening ("russian stafford" →
+     * "Petrov's Defense: Stafford Gambit").
      *
      * @param array<string, mixed> $r
      * @return array<string, mixed>
      */
     public static function indexRow(array $r): array
     {
-        $starts = [];
-        foreach (preg_split('/[:,]/', (string) $r['name']) ?: [] as $part) {
-            $w = explode(' ', OpeningNames::nameKey($part))[0];
-            if ($w !== '') $starts[] = $w;
-        }
-        $r['key']     = OpeningNames::nameKey((string) $r['name']);
-        $r['starts']  = $starts;
-        $r['aliases'] = array_map([OpeningNames::class, 'nameKey'], OpeningNames::aliases((string) $r['name']));
+        $name  = (string) $r['name'];
+        $keys  = static fn (array $names): array => array_map([OpeningNames::class, 'nameKey'], $names);
+        // "Gambit Line" and "Main Line" say what kind of line it is, not which one.
+        $parts = array_values(preg_grep('/^((gambit|main) line.*)?$/', $keys(preg_split('/[:,]/', $name) ?: []), PREG_GREP_INVERT) ?: []);
+        $other = OpeningNames::aliases($name);
+        $r['key']     = OpeningNames::nameKey($name);
+        $r['own']     = count($parts) > 1 ? (string) end($parts) : '';
+        $r['starts']  = array_map(static fn (string $part): string => explode(' ', $part)[0], $parts);
+        $r['aliases'] = $keys([...$other, ...self::TOLD_NAMES[$name] ?? []]);
+        $r['words']   = implode(' ', $keys([$name, ...$other, ...OpeningNames::aliases(explode(':', $name)[0])]));
         return $r;
     }
 
@@ -255,38 +272,24 @@ class OpeningSearch
     public static function rankByName(array $rows, string $q, int $limit = 10): array
     {
         $words = self::queryWords($q);
-        if (count($words) === 0 || count($words) > 8) return [];
-        $query = implode(' ', $words);
+        if (count($words) === 0 || count($words) > 16) return [];   // the longest name has 13 words
+        $query  = implode(' ', $words);
+        $begins = static fn (string $name): bool => str_starts_with($name, $query);
+        $first  = array_filter(self::NAME_PREFERRED, $begins, ARRAY_FILTER_USE_KEY);
 
         $scored = [];
         foreach ($rows as $row) {
-            $aliases   = $row['aliases'] ?? [];
-            // An alias's words count as the name's ("russian game" finds Petrov's Defense).
-            $nameWords = array_merge(explode(' ', $row['key']), ...array_map(static fn (string $a): array => explode(' ', $a), $aliases));
-            $score = 0;
-            $fuzzy = false;
-            foreach ($words as $i => $qw) {
-                $best = 0;
-                foreach ($nameWords as $nw) {
-                    if ($nw === $qw) { $best = 3; break; }
-                    if (str_starts_with($nw, $qw)) { $best = max($best, 2); continue; }
-                    if ($best < 1 && strlen($qw) >= 3 && str_contains($nw, $qw)) { $best = 1; continue; }
-                    if ($best === 0 && self::isTypo($qw, $nw)) $best = -1;
-                }
-                if ($best === 0) continue 2;
-                if ($best < 0) { $fuzzy = true; $best = 1; }
-                $score += $best * 10;
-                foreach ($row['starts'] as $start) {
-                    if (str_starts_with($start, $qw)) { $score += 30; break; }
-                }
-            }
-            if ($row['key'] === $query || in_array($query, $aliases, true)) $score += 1000;
-            elseif (str_starts_with($row['key'], $query)
-                || array_filter($aliases, static fn (string $a): bool => str_starts_with($a, $query))) $score += 500;
-            if (str_starts_with($nameWords[0], $words[0])) $score += 200;
-            if ((self::NAME_PREFERRED[$query] ?? null) === $row['key']) $score += 1500;
-            if ($fuzzy) $score -= 600;
-            $scored[] = [$score, (int) ($row['popularity'] ?? 0), count($row['starts']), (int) $row['move_count'], $row];
+            // Equal matches go by how much the line is played, an opening itself
+            // ("Catalan Opening") counting five times a line of another one
+            // ("Hungarian Opening: Catalan Formation"), and a name that the list
+            // does not show (Hungarian = "Benko Opening") a quarter of it.
+            $weight = str_contains((string) $row['name'], ':') ? 4 : 20;
+            if (in_array($row['key'], $first, true)) $score = 2000;
+            elseif ($row['key'] === $query || in_array($query, $row['aliases'], true)) $score = 1000;
+            elseif ($begins($row['key']) || $begins($row['own'])) $score = 500;
+            elseif (array_filter($row['aliases'], $begins)) [$score, $weight] = [500, 1];
+            elseif (($score = self::wordScore($row, $words)) === null) continue;
+            $scored[] = [$score, (int) ($row['popularity'] ?? 0) * $weight, count($row['starts']), (int) $row['move_count'], $row];
         }
         usort($scored, static fn ($a, $b) =>
             [$b[0], $b[1], $a[2], $a[3], $a[4]['name']] <=> [$a[0], $a[1], $b[2], $b[3], $b[4]['name']]);
@@ -297,11 +300,42 @@ class OpeningSearch
         $limit = max(1, $limit);
         $byName = [];
         foreach ($scored as [, , , , $row]) {
-            unset($row['key'], $row['starts'], $row['aliases']);
+            unset($row['key'], $row['own'], $row['starts'], $row['aliases'], $row['words']);
             $byName[$row['name']] ??= $row;
             if (count($byName) === $limit) break;
         }
         return array_values($byName);
+    }
+
+    /**
+     * How well a name holds the words of a query in any order; null when one is missing.
+     *
+     * @param array<string, mixed> $row
+     * @param list<string> $words
+     */
+    private static function wordScore(array $row, array $words): ?int
+    {
+        $nameWords = explode(' ', $row['words']);
+        $score = str_starts_with($row['key'], $words[0]) ? 200 : 0;
+        $fuzzy = false;
+        foreach ($words as $qw) {
+            $best = 0;
+            foreach ($nameWords as $nw) {
+                if ($nw === $qw) { $best = 3; break; }
+                if (str_starts_with($nw, $qw)) { $best = max($best, 2); continue; }
+                if ($best < 1 && strlen($qw) >= 3 && str_contains($nw, $qw)) { $best = 1; continue; }
+                if ($best === 0 && self::isTypo($qw, $nw)) $best = -1;
+            }
+            // Two words of the name typed as one: "carokann"
+            if ($best < 1 && strlen($qw) >= 6 && str_contains(str_replace(' ', '', $row['key']), $qw)) $best = 2;
+            if ($best === 0) return null;
+            if ($best < 0) { $fuzzy = true; $best = 1; }
+            $score += $best * 10;
+            foreach ($row['starts'] as $start) {
+                if (str_starts_with($start, $qw)) { $score += 30; break; }
+            }
+        }
+        return $fuzzy ? $score - 600 : $score;
     }
 
     /**

@@ -100,6 +100,89 @@ final class SearchTest extends TestCase
         $this->assertSame([], self::names('zzzz qqqq'));
     }
 
+    /** Names with the games played from them (Lichess, December 2026): the order of the answers rests on both. */
+    private const PLAYED = [
+        'Sicilian Defense' => 385052525, 'Scandinavian Defense' => 139722582, 'Caro-Kann Defense' => 137683749,
+        "Queen's Gambit" => 126760222, 'Ruy Lopez' => 62465620, "Petrov's Defense" => 39037634, 'Center Game' => 33238844,
+        'Hungarian Opening' => 29591950, "Queen's Pawn Game: London System" => 12656033,
+        "Queen's Gambit Declined: Modern Variation" => 9873641, 'Sicilian Defense: Accelerated Dragon' => 9439106,
+        "Queen's Pawn Game: Colle System" => 9137842, 'Italian Game: Paris Defense' => 8768096,
+        'Italian Game: Two Knights Defense, Knight Attack, Normal Variation' => 8516994, 'Elephant Gambit' => 8234468,
+        'Four Knights Game: Spanish Variation' => 5431425, "Petrov's Defense: Stafford Gambit" => 4792736,
+        'Benko Gambit' => 4435893, 'London System' => 4146392, "King's Pawn Game: Wayward Queen Attack" => 3776417,
+        'Hungarian Opening: Catalan Formation' => 2124788, 'Catalan Opening' => 1555457,
+        'Italian Game: Two Knights Defense, Fried Liver Attack' => 1354528,
+        'Blackmar-Diemer Gambit Accepted: Ryder Gambit' => 976818,
+        'Sicilian Defense: Dragon Variation, Accelerated Dragon' => 938211,
+        'English Opening: Mikenas-Carls, Sicilian' => 282408, 'Grünfeld Defense: Russian Variation' => 206548,
+        'Fried Fox Defense' => 156717, 'Ruy Lopez: Berlin Defense, Fishing Pole Variation' => 55863,
+        'Colle System: Rhamphorhynchus Variation' => 14817,
+        "Sicilian Defense: O'Kelly Variation, Venice System, Gambit Line" => 14414,
+    ];
+
+    private static function firstPlayed(string $q): string
+    {
+        static $rows = null;
+        $rows ??= array_map(static fn (string $name, int $games): array => Opening::indexRow([
+            'id' => 1, 'eco' => 'A00', 'name' => $name, 'slug' => 's', 'depth' => 0, 'move_count' => 3, 'popularity' => $games,
+        ]), array_keys(self::PLAYED), self::PLAYED);
+        return Opening::rankByName($rows, $q, 1)[0]['name'] ?? 'nothing';
+    }
+
+    #[TestDox('name search puts the line people mean before a rare one that merely begins with the word')]
+    public function testNameSearchPutsTheLinePeopleMeanFirst(): void
+    {
+        foreach ([
+            'colle'             => "Queen's Pawn Game: Colle System",
+            'colle system'      => "Queen's Pawn Game: Colle System",
+            'gambit'            => "Queen's Gambit",
+            'fried'             => 'Italian Game: Two Knights Defense, Fried Liver Attack',
+            'accelerated dragon' => 'Sicilian Defense: Accelerated Dragon',
+            'lond'              => "Queen's Pawn Game: London System",
+            // The opening itself before a line of another one
+            'sicilian'          => 'Sicilian Defense',
+            'catalan'           => 'Catalan Opening',
+            // The name on the page before another name of a more popular opening
+            'benko'             => 'Benko Gambit',
+            'center'            => 'Center Game',
+            'elephant'          => 'Elephant Gambit',
+            // …unless the line that bears it is rare
+            'russian'           => "Petrov's Defense",
+            'spanis'            => 'Ruy Lopez',
+        ] as $q => $name) {
+            $this->assertSame($name, self::firstPlayed($q), $q);
+        }
+    }
+
+    #[TestDox('name search finds a line by its full name, however long, and by another name of its opening')]
+    public function testNameSearchFindsFullNames(): void
+    {
+        foreach (['Four Knights Game: Spanish Variation', 'Italian Game: Two Knights Defense, Knight Attack, Normal Variation'] as $name) {
+            $this->assertSame($name, self::firstPlayed($name));
+        }
+        $this->assertSame("Petrov's Defense: Stafford Gambit", self::firstPlayed('russian game stafford'));
+    }
+
+    #[TestDox('name search knows words written together and names told only in the texts')]
+    public function testNameSearchKnowsNamesToldInTheTexts(): void
+    {
+        $this->assertSame('Caro-Kann Defense', self::firstPlayed('carokann'));
+        $this->assertSame('Ruy Lopez', self::firstPlayed('ruylopez'));
+        $this->assertSame('Ruy Lopez', self::firstPlayed('roy lopez'));
+        foreach ([
+            'colle zukertort'   => ["Queen's Pawn Game: Colle System", 'queens-pawn-game-colle-system', 'Zukertort'],
+            'Legal'             => ['Italian Game: Paris Defense', 'italian-game-paris-defense', 'Légal Trap'],
+            "legal's mate"      => ['Italian Game: Paris Defense', 'italian-game-paris-defense', 'Légal Trap'],
+            'scholars mate'     => ["King's Pawn Game: Wayward Queen Attack", 'kings-pawn-game-wayward-queen-attack', "Scholar's Mate"],
+            'halosar trap'      => ['Blackmar-Diemer Gambit Accepted: Ryder Gambit', 'blackmar-diemer-gambit-accepted-ryder-gambit', 'Halosar Trap'],
+            'elephant trap'     => ["Queen's Gambit Declined: Modern Variation", 'queens-gambit-declined-modern-variation', 'Elephant Trap'],
+            'fishing pole trap' => ['Ruy Lopez: Berlin Defense, Fishing Pole Variation', 'ruy-lopez-berlin-defense-fishing-pole-variation', 'Fishing Pole Trap'],
+        ] as $q => [$name, $slug, $told]) {
+            $this->assertSame($name, self::firstPlayed($q), $q);
+            $this->assertStringContainsString($told, (string) file_get_contents(__DIR__ . "/../db/descriptions/$slug.md"), "$q: the page tells of it");
+        }
+    }
+
     #[TestDox('name search with no limit returns every name that matches, each once')]
     public function testNameSearchWithNoLimitReturnsEveryMatch(): void
     {
