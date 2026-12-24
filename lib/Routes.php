@@ -226,6 +226,8 @@ final class Routes
     public static function about(): void
     {
         global $baseUrl, $siteUrl;
+        // The page makes the promise and is opened every day, so it also keeps it.
+        Submissions::eraseAuthors(chess_codex_db());
         require __DIR__ . '/../templates/about.php';
     }
 

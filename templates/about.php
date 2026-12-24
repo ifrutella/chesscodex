@@ -84,7 +84,7 @@ ob_start();
         </p>
     </section>
 
-    <section class="about-section">
+    <section class="about-section" id="privacy">
         <h2>Privacy</h2>
         <p>
             No ad trackers and no cookies for analytics. Every page loads one third-party
@@ -95,20 +95,40 @@ ob_start();
             a single cookie only if you log in as admin (that's not you).
         </p>
         <p>
-            If you suggest a description, the site stores what you send (the text, and your
-            name and email address if you give them; the email is never published)
-            together with your IP address, which is used only to fight spam. Like any web
-            server, it also keeps access logs (IP address, page, time and browser) for about
-            two weeks. The database is backed up every night to private cloud storage
-            (Cloudflare R2), where each copy is deleted after 30 days.
+            If you send a suggestion or report a mistake, the site stores the text with your IP
+            address and, if you fill them in, your name and email address. I use the name and
+            email only to answer you, and the IP address only to fight spam. None of them is
+            published, and the site erases them after <?= Submissions::AUTHOR_KEEP_DAYS ?> days. The text stays.
+        </p>
+        <p>
+            Like any web server, this one keeps access logs (IP address, page, time and browser)
+            for about two weeks. The database is backed up every night to private cloud storage
+            (Cloudflare R2), where each copy is deleted after 30 days. That backup leaves out
+            names, email and IP addresses. Copies of the server's disk can keep them, and the
+            logs, for about two weeks more.
         </p>
         <p>
             Your repertoire, practice progress, game scores, puzzle rating, recently viewed openings, engine level and
             theme are kept in your browser's local storage and never leave your device.
+        </p>
         <p>
             Apart from the nightly backup and the Turnstile check on each sent suggestion, the only outbound requests the site makes are to <code>lichess.org</code> for
             opening statistics, and only from the server: your browser never talks to Lichess
             directly, unless you open a line in Lichess yourself.
+        </p>
+        <p>
+            I'm Ivan Petrov, the person responsible for this data. The legal basis for keeping it
+            is legitimate interest (GDPR article 6(1)(f)): the site has to stay up and free of
+            spam, and I want to answer people who write. All traffic to the site goes through
+            Cloudflare, a US company that takes part in the EU-U.S. Data Privacy Framework.
+        </p>
+        <p>
+            You can ask me what the site holds about you, get a copy, have it corrected or deleted,
+            limit how it is used or object to it. Write to
+            <!--email_off--><a href="mailto:info@chesscodex.org">info@chesscodex.org</a><!--/email_off-->.
+            You can also complain to
+            <a href="https://www.datatilsynet.no/en/about-us/contact-us/how-to-complain-to-the-norwegian-dpa/" rel="noopener">Datatilsynet</a>,
+            the Norwegian data protection authority, or to the one in your country.
         </p>
     </section>
 

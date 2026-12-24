@@ -212,6 +212,10 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                             <input type="email" name="email" maxlength="255" autocomplete="email">
                         </label>
                     </div>
+                    <p class="suggest-hint">
+                        The site erases your name, email and IP address after <?= Submissions::AUTHOR_KEEP_DAYS ?> days.
+                        <a href="<?= $baseEsc ?>/about#privacy">How your data is used</a>
+                    </p>
                     <label><span data-kind-hint="description">Description</span><span data-kind-hint="report" hidden>What is wrong</span>
                         <textarea name="markdown" rows="8" required minlength="30" maxlength="5000"
                                   data-placeholder-description="### Origin&#10;…&#10;&#10;### Strategic ideas&#10;…"

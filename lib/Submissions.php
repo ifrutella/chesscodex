@@ -13,8 +13,15 @@ final class Submissions
     /** At most this many suggestions still pending from the last 24 hours, from everyone together (/api/suggest answers 429). */
     public const DAILY_CAP = 50;
 
-    /** Authors' IP addresses are kept this long, for spotting abuse, then erased. */
-    public const IP_KEEP_DAYS = 30;
+    /** Authors' names, email and IP addresses are kept this long, then erased: the About page promises it. */
+    public const AUTHOR_KEEP_DAYS = 30;
+
+    /** Erases who sent the suggestions older than AUTHOR_KEEP_DAYS; their text stays. */
+    public static function eraseAuthors(PDO $db): void
+    {
+        $db->prepare('UPDATE codex_submissions SET author_name = NULL, author_email = NULL, ip_address = NULL WHERE created_at < :cut')
+            ->execute(['cut' => date('Y-m-d H:i:s', time() - self::AUTHOR_KEEP_DAYS * 86400)]);
+    }
 
     /** How many suggestions made since $since ('Y-m-d H:i:s') still wait for review. */
     public static function pendingSince(string $since): int
@@ -31,9 +38,7 @@ final class Submissions
         string $markdown,
         ?string $ip = null
     ): int {
-        chess_codex_db()->prepare(
-            'UPDATE codex_submissions SET ip_address = NULL WHERE ip_address IS NOT NULL AND created_at < :cut'
-        )->execute(['cut' => date('Y-m-d H:i:s', time() - self::IP_KEEP_DAYS * 86400)]);
+        self::eraseAuthors(chess_codex_db());
         $stmt = chess_codex_db()->prepare(
             "INSERT INTO codex_submissions
                 (opening_id, author_name, author_email, markdown, status, created_at, ip_address)
