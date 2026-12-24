@@ -148,6 +148,9 @@ final class StatsCache
             'tm'  => $json,
             'now' => $now,
         ]);
+        // The search order and the ECO pages go by popularity: keep it the number the line's own page shows.
+        chess_codex_db()->prepare('UPDATE codex_openings SET popularity = :games WHERE uci = :uci')
+            ->execute(['games' => $white + $black + $draws, 'uci' => implode(' ', $uciMoves)]);
 
         return [
             'fen_hash'       => $key,

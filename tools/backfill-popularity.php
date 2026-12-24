@@ -10,8 +10,8 @@ declare(strict_types=1);
  *
  *   php tools/backfill-popularity.php
  *
- * Run on the server after warming the stats cache (the prewarm job calls it
- * when it finishes).
+ * StatsCache::refresh() keeps the number current line by line; this sets it for
+ * all of them at once (the prewarm job calls it when it finishes).
  */
 
 if (PHP_SAPI !== 'cli') {
