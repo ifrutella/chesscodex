@@ -6,9 +6,9 @@ The ...b5 advance builds pressure on the queenside. Against 5.Nc3 Black usually 
 
 ### Main lines
 
-- 5.Bd3, the [Modern Variation](/openings/sicilian-defense-kan-variation-modern-variation), White's most popular move. After 5...Bc5 ([Polugaevsky Variation](/openings/sicilian-defense-kan-variation-polugaevsky-variation)) 6.Nb3 Black can retreat with 6...Be7, when 7.Qg4 makes Black's kingside awkward, or 6...Ba7.
+- 5.Bd3, the [Modern Variation](/openings/sicilian-defense-kan-variation-modern-variation), White's most popular move in master games. After 5...Bc5 ([Polugaevsky Variation](/openings/sicilian-defense-kan-variation-polugaevsky-variation)) 6.Nb3 Black can retreat with 6...Be7, when 7.Qg4 makes Black's kingside awkward, or 6...Ba7.
 - 5.c4, setting up a [Maróczy Bind](/openings/sicilian-defense-kan-variation-maroczy-bind-reti-variation).
-- 5.Nc3, the [Knight Variation](/openings/sicilian-defense-kan-variation-knight-variation), the second most popular reply. Black usually avoids ...Nf6 for the moment, because e5 would leave a weakness on d6 and drive the knight away, and controls e5 first. The main Kan move is 5...Qc7; 5...Nc6 transposes to the [Taimanov](/openings/sicilian-defense-taimanov-variation) and 5...d6 to the [Scheveningen](/openings/sicilian-defense-scheveningen-variation). 5...b5, the [Wing Attack](/openings/sicilian-defense-kan-variation-wing-attack), aims for ...b4 against the c3-knight or ...Bb7; White usually answers 6.Bd3.
+- 5.Nc3, the [Knight Variation](/openings/sicilian-defense-kan-variation-knight-variation), the most popular reply on Lichess and the second most popular in master games. Black usually avoids ...Nf6 for the moment, because e5 would leave a weakness on d6 and drive the knight away, and controls e5 first. The main Kan move is 5...Qc7; 5...Nc6 transposes to the [Taimanov](/openings/sicilian-defense-taimanov-variation) and 5...d6 to the [Scheveningen](/openings/sicilian-defense-scheveningen-variation). 5...b5, the [Wing Attack](/openings/sicilian-defense-kan-variation-wing-attack), aims for ...b4 against the c3-knight or ...Bb7; White usually answers 6.Bd3.
 
 ### Strengths and weaknesses
 

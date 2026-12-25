@@ -10,7 +10,7 @@ The opening is named after the Brazilian master Octávio Trompowsky (1897–1984
 
 ### Main lines
 
-- 2...Ne4: the most common reply, attacking the bishop. White can retreat with [3.Bh4](/openings/trompowsky-attack-edge-variation) or 3.Bf4, or defend the bishop with [3.h4](/openings/trompowsky-attack-raptor-variation), the Raptor Variation.
+- 2...Ne4: the most common reply in master games, attacking the bishop. White can retreat with [3.Bh4](/openings/trompowsky-attack-edge-variation) or 3.Bf4, or defend the bishop with [3.h4](/openings/trompowsky-attack-raptor-variation), the Raptor Variation.
 - [2...e6](/openings/trompowsky-attack-classical-defense): Black avoids the doubled pawns, since after Bxf6 the queen recaptures. White can continue with [3.e4](/openings/trompowsky-attack-classical-defense-big-center-variation).
 - 2...d5: Black allows the doubled pawns in return for the bishop pair.
 - 2...c5: Black grabs central space and plans to trade the c-pawn for White's d-pawn; one line is the [Poisoned Pawn line](/openings/trompowsky-attack-poisoned-pawn-variation) 3.d5 Qb6.

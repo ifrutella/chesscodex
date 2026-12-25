@@ -1,4 +1,4 @@
-The King's Knight Opening is 1.e4 e5 2.Nf3, White's most popular second move after 1.e4 e5. The knight attacks Black's undefended e5-pawn, prepares kingside castling and supports a later d2-d4. Two of the most analysed openings in chess, the [Ruy Lopez](/openings/ruy-lopez) and the [Italian Game](/openings/italian-game), start from this position.
+The King's Knight Opening is 1.e4 e5 2.Nf3, White's most popular second move after 1.e4 e5. The knight attacks Black's undefended e5-pawn, prepares kingside castling and supports a later d2-d4. Two of the most analysed Open Games, the [Ruy Lopez](/openings/ruy-lopez) and the [Italian Game](/openings/italian-game), start from this position.
 
 ### Black's replies
 

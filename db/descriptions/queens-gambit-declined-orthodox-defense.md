@@ -2,7 +2,7 @@ The Orthodox Defense, also called the Classical Variation, is the line of the [Q
 
 ### Main lines
 
-The most common continuation is 7.Rc1 c6, and then White most often plays 8.Bd3. After 8...dxc4 9.Bxc4 Black has given up the centre and stands somewhat cramped, but has made White lose a tempo by playing Bd3 before Bxc4. White will try to use the extra space to attack, while Black tries to hold White off and strike back at the centre.
+The most common continuation in master games is 7.Rc1 c6, and then White most often plays 8.Bd3. After 8...dxc4 9.Bxc4 Black has given up the centre and stands somewhat cramped, but has made White lose a tempo by playing Bd3 before Bxc4. White will try to use the extra space to attack, while Black tries to hold White off and strike back at the centre.
 
 Black's alternatives include 9...b5, driving the bishop away and preparing ...Bb7, and 7...a6. For White, 7.Qc2 and 8.Qc2 are the most common deviations, both often played by Akiba Rubinstein. 7.Bd3 is possible, but then Black can play ...c5 without having spent a move on ...c6.
 

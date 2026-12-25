@@ -7,7 +7,7 @@ The Euwe Variation is 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Bd7, a main line of
 ### White's sixth move
 
 - 6.a3 is answered by 6...f6, after which modern theory says Black at least equalises. The lines are complex, but the main point is that a3 is a wasted move when Black's queen is not on b6, so Black uses the extra tempo to attack White's centre at once.
-- 6.Be2 and 6.dxc5 are the common continuations.
+- 6.Be2 is the main move in master games, followed by 6.a3. Lichess players choose 6.Bd3 most often.
 - 6.Bb5 is immediately refuted by 6...Nxe5.
 
 ### The numbers

@@ -2,7 +2,7 @@ In the Advance Variation of the [French Defense](/openings/french-defense) (1.e4
 
 ### Origins
 
-The Advance was played often in the early days of the French. Aron Nimzowitsch believed it was White's best choice and added many ideas to its theory. It then fell out of fashion for most of the 20th century, until grandmaster Evgeny Sveshnikov revived it in the 1980s and remained a leading expert in it. In recent years it has become nearly as popular as the [Tarrasch Variation](/openings/french-defense-tarrasch-variation) (3.Nd2), and Alexander Grischuk has played it successfully at the highest level. It is also popular at club level because White's plan is simple and offers extra space and attacking chances.
+The Advance was played often in the early days of the French. Aron Nimzowitsch believed it was White's best choice and added many ideas to its theory. It then fell out of fashion for most of the 20th century, until grandmaster Evgeny Sveshnikov revived it in the 1980s and remained a leading expert in it. On Lichess it is played more often than the [Tarrasch Variation](/openings/french-defense-tarrasch-variation) (3.Nd2), while masters have preferred the Tarrasch. In recent years Alexander Grischuk has played the Advance successfully at the highest level. It is also popular at club level because White's plan is simple and offers extra space and attacking chances.
 
 ### The idea
 

@@ -6,7 +6,7 @@ Because of the wasted tempo, most commentators consider declining weaker than ac
 
 ### Main lines after 4...Bb6
 
-- 5.a4 a6 is the most common continuation and often leads to the Showalter Variation, 6.Nc3. Black usually replies 6...Nf6 or 6...d6, and White seems to have a small advantage thanks to extra space on the queenside. 5...a5 is an alternative, but it allows 6.b5, kicking the knight.
+- 5.a4 a6 is the most common continuation in master games and often leads to the Showalter Variation, 6.Nc3. Black usually replies 6...Nf6 or 6...d6, and White seems to have a small advantage thanks to extra space on the queenside. 5...a5 is an alternative, but it allows 6.b5, kicking the knight.
 - 5.b5 Na5 leads to various known lines, such as the Lange Variation, 6.Nxe5 Nh6. Black is considered to have the advantage, as White's attack is premature.
 - White can also play 5.O-O, 5.c3 or 5.Bb2, the Cordel Variation.
 

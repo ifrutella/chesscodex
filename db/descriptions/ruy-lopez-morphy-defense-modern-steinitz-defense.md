@@ -1,4 +1,4 @@
-The Modern Steinitz Defense is 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 d6, the most common fourth-move sideline of the [Morphy Defense](/openings/ruy-lopez-morphy-defense) in the [Ruy Lopez](/openings/ruy-lopez). It is also called the Deferred Steinitz or Neo-Steinitz Defense, and Alexander Alekhine, José Raúl Capablanca and Paul Keres played it often.
+The Modern Steinitz Defense is 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 d6, in master games the most common fourth-move sideline of the [Morphy Defense](/openings/ruy-lopez-morphy-defense) in the [Ruy Lopez](/openings/ruy-lopez). It is also called the Deferred Steinitz or Neo-Steinitz Defense, and Alexander Alekhine, José Raúl Capablanca and Paul Keres played it often.
 
 ### The idea
 

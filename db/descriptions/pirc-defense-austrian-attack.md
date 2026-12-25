@@ -12,7 +12,7 @@ The Austrian Attack aims to take advantage of Black's hypermodern approach. Blac
 
 After the usual 4...Bg7 5.Nf3 the main moves are [5...O-O](/openings/pirc-defense-austrian-attack-2) and 5...c5.
 
-- After 5...O-O, the most frequently played move is 6.Bd3, the [Weiss Variation](/openings/pirc-defense-austrian-attack-weiss-variation). 6...Nc6 is the most common reply; 6...Na6, with the idea of ...Nc7, ...Rb8 and ...b5, became popular in the 1980s after 6...Nc6 was found to offer Black few winning chances.
+- After 5...O-O, the most frequently played move is 6.Bd3, the [Weiss Variation](/openings/pirc-defense-austrian-attack-weiss-variation). 6...Nc6 is one of the most common replies; 6...Na6, with the idea of ...Nc7, ...Rb8 and ...b5, became popular in the 1980s after 6...Nc6 was found to offer Black few winning chances.
 - 6.e5 ([Unzicker Attack](/openings/pirc-defense-austrian-attack-unzicker-attack) in this database) is a sharp try with unclear consequences. It was much played in the 1960s but has never become popular at the highest levels.
 - 6.Be3 ([Kurajica Variation](/openings/pirc-defense-austrian-attack-kurajica-variation)) was first explored extensively in the 1970s and was played by Bojan Kurajica, Yuri Balashov and Alexander Beliavsky; it leads to sharp play.
 - 5...c5 ([Dragon Formation](/openings/pirc-defense-austrian-attack-dragon-formation) in this database) strikes at White's centre at once. The usual replies are 6.dxc5, which allows 6...Qa5, and 6.Bb5+, which leads to tactics: a common line is 6...Bd7 7.e5 Ng4 8.e6 fxe6, a move thought bad until Yasser Seirawan played it against Gyula Sax in 1988. The sharp 6.e5 Nfd7 7.exd6 O-O is considered to give Black good play.

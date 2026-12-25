@@ -1,4 +1,4 @@
-The Anglo-Indian Defense (1.c4 Nf6) is the most common reply to the [English Opening](/openings/english-opening). Black develops a knight and keeps every option open, usually hoping to transpose to an Indian defence once White plays d4.
+The Anglo-Indian Defense (1.c4 Nf6) is the most common reply to the [English Opening](/openings/english-opening) in master games. Black develops a knight and keeps every option open, usually hoping to transpose to an Indian defence once White plays d4.
 
 ### The idea
 
@@ -18,7 +18,7 @@ The Anglo-Indian Defense (1.c4 Nf6) is the most common reply to the [English Ope
 **Strengths**
 
 - Maximum flexibility: Black can head for an Indian defence, a Symmetrical English or a Reversed Sicilian.
-- The most common reply to 1.c4, with natural development.
+- A popular reply to 1.c4, with natural development.
 
 **Weaknesses**
 

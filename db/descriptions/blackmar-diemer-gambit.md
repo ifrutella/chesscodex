@@ -16,7 +16,7 @@ Black's five main defences after 5.Nxf3:
 - [Teichmann Defence](/openings/blackmar-diemer-gambit-accepted-teichmann-defense) 5...Bg4: pins the knight.
 - [Euwe Defence](/openings/blackmar-diemer-gambit-accepted-euwe-defense) 5...e6: a French-style setup.
 - **Bogoljubov Defence** 5...g6: fianchettoes the bishop.
-- **Gunderam Defence** 5...Bf5: White's main reply is 6.Ne5.
+- **Gunderam Defence** 5...Bf5: White's main reply in theory is 6.Ne5.
 
 Black can also deviate on move three, for example with the Lemberger Countergambit 3...e5 or the [Zeller Defence](/openings/blackmar-diemer-gambit-zeller-defense) 3...Bf5.
 

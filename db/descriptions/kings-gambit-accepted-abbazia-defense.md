@@ -10,7 +10,7 @@ Several publications have recommended this line as an easy way for Black to equa
 
 With 4...Nf6 Black attacks the pawn on d5.
 
-- 5.Bb5+ is White's usual counterattack. The continuation 5...c6 6.dxc6 bxc6 7.Bc4 Nd5 is known as the Botvinnik Variation.
+- 5.Bb5+ is a common counterattack in master games, second to 5.Bc4. The continuation 5...c6 6.dxc6 bxc6 7.Bc4 Nd5 is known as the Botvinnik Variation.
 - Otherwise White defends the pawn with 5.c4, 5.Bc4 or 5.Nc3.
 
 Instead of 4...Nf6 Black sometimes plays 4...Qxd5, which resembles the [Scandinavian Defense](/openings/scandinavian-defense), or 4...Bd6 or 4...c6.

@@ -1,4 +1,4 @@
-The Morphy Defense (1.e4 e5 2.Nf3 Nc6 3.Bb5 a6) is Black's most popular reply to the [Ruy Lopez](/openings/ruy-lopez), played in about two thirds of all Ruy Lopez games. With 3...a6 Black asks the bishop at once whether it wants to take on c6 or retreat.
+The Morphy Defense (1.e4 e5 2.Nf3 Nc6 3.Bb5 a6) is Black's most popular reply to the [Ruy Lopez](/openings/ruy-lopez), played in about 70% of Ruy Lopez games between masters and about a third of those on Lichess. With 3...a6 Black asks the bishop at once whether it wants to take on c6 or retreat.
 
 ### Origins
 

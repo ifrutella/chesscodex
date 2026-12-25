@@ -7,7 +7,7 @@ One of Black's ideas is to develop the king's bishop actively to b4 or c5. Taima
 ### Main lines
 
 - 5.Nc3, more common nowadays:
-  - 5...Qc7, the [Bastrikov Variation](/openings/sicilian-defense-taimanov-variation-bastrikov-variation), the usual move order in recent years; 6.Be3 is the [English Attack](/openings/sicilian-defense-taimanov-variation-bastrikov-variation-english-attack);
+  - 5...Qc7, the [Bastrikov Variation](/openings/sicilian-defense-taimanov-variation-bastrikov-variation), the usual move order in recent master games; 6.Be3 is the [English Attack](/openings/sicilian-defense-taimanov-variation-bastrikov-variation-english-attack);
   - 5...a6, Taimanov's move. 6.Nxc6 bxc6 7.Bd3, despite its apparent simplicity, has given Black difficulties in reaching equality;
   - 5...d6, usually transposing to the [Scheveningen Variation](/openings/sicilian-defense-scheveningen-variation);
   - 5...Nf6, the [Four Knights Variation](/openings/sicilian-defense-four-knights-variation).

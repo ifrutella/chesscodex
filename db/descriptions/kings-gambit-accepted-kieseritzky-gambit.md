@@ -10,7 +10,7 @@ The alternative 5.Ng5, the Allgaier Gambit, sacrifices the knight after 5...h6 6
 
 ### Main lines
 
-- [5...Nf6](/openings/kings-gambit-accepted-kieseritzky-gambit-berlin-defense), the Berlin Defense, is the most common reply: it attacks the weak e4-pawn and controls central squares. White answers 6.Bc4, 6.Nxg4 or 6.d4. After 6.Bc4 d5 7.exd5 Bd6 8.d4 Nh5, the Anderssen Defense and the main line of the whole gambit, 9.O-O Qxh4 10.Qe1 Qxe1 11.Rxe1 is roughly equal. 6.Nxg4 is relatively drawish.
+- [5...Nf6](/openings/kings-gambit-accepted-kieseritzky-gambit-berlin-defense), the Berlin Defense, is the most common reply in master games: it attacks the weak e4-pawn and controls central squares. White answers 6.Bc4, 6.Nxg4 or 6.d4. After 6.Bc4 d5 7.exd5 Bd6 8.d4 Nh5, the Anderssen Defense and the main line of the whole gambit, 9.O-O Qxh4 10.Qe1 Qxe1 11.Rxe1 is roughly equal. 6.Nxg4 is relatively drawish.
 - [5...d6](/openings/kings-gambit-accepted-kieseritzky-gambit-kolisch-defense), the Kolisch Defense, is the main sound alternative. After 6.Nxg4 Nf6 7.Nxf6+ Qxf6 Black returns the pawn for quick development.
 - [5...h5](/openings/kings-gambit-accepted-kieseritzky-gambit-long-whip), the Long Whip, was once considered a critical test but is now regarded as dubious: Black holds the pawn at the cost of a large lead in development and attacking chances for White, who usually replies 6.Bc4.
 - Other fifth moves for Black include 5...d5, the Brentano Defense, 5...Qe7, the Salvio Defense, 5...Bg7, the Paulsen Defense, and 5...Nc6, the Neumann Defense. Against most of them White's best reply is 6.d4.

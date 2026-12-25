@@ -6,7 +6,7 @@ The variation was originated by Carl Jaenisch, who analysed it in the December 1
 
 ### Main lines
 
-White's most common answers are 4.d3 and 4.Nc3.
+White's most common answers in master games are 4.Nc3 and 4.d3.
 
 - [4.Nc3](/openings/ruy-lopez-schliemann-defense-dyckhoff-variation) fxe4 5.Nxe4. Now 5...d5 leads to the most heavily analysed variations of the gambit, with great complications, while 5...Nf6 generally leads to quieter play.
 - 4.d3 is the other main reply.

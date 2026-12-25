@@ -16,7 +16,7 @@ Black's main answers are 2...Nf6, counterattacking e4, and 2...Nc6, keeping a so
 ### Main lines
 
 - [Falkbeer Variation](/openings/vienna-game-falkbeer-variation) 2...Nf6, followed by:
-  - the [Vienna Gambit](/openings/vienna-game-vienna-gambit) 3.f4, where the [main line 3...d5](/openings/vienna-game-vienna-gambit-main-line) is Black's usual answer;
+  - the [Vienna Gambit](/openings/vienna-game-vienna-gambit) 3.f4, where the [main line 3...d5](/openings/vienna-game-vienna-gambit-main-line) is the usual answer in master games;
   - the [Stanley Variation](/openings/vienna-game-stanley-variation) 3.Bc4, which after 3...Nxe4 4.Qh5 can lead to the wild [Frankenstein-Dracula Variation](/openings/vienna-game-frankenstein-dracula-variation), a name coined by the Irish correspondence player Tim Harding.
 - [Max Lange Defense](/openings/vienna-game-max-lange-defense) 2...Nc6: a solid reply. White can continue with Bc4, g3 or f4.
 - [Anderssen Defense](/openings/vienna-game-anderssen-defense) 2...Bc5: an active development of the bishop.

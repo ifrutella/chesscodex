@@ -2,7 +2,7 @@ The Petrosian System of the [Grünfeld Defense](/openings/grunfeld-defense), als
 
 ### 5...Ne4
 
-Black's reply is nearly always 5...Ne4. White then plays 6.Bh4 or 6.cxd5.
+In master games Black usually replies 5...Ne4. White then plays 6.Bh4 or 6.cxd5.
 
 - After 6.Bh4 Black can play 6...Nxc3 7.bxc3 dxc4.
 - After 6.cxd5 Black usually plays 6...Nxg5 7.Nxg5 e6; 7...c6 is sometimes tried instead.

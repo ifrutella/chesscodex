@@ -10,7 +10,7 @@ With 8.Qe2 White prepares e4–e5. The move is playable if White is careful on t
 
 ### The trap
 
-9.h3?? is the decisive mistake, answered by 9...Nd4!. Black threatens 10...Nxf3+ followed by 11...Qh2#, and this wins material; if 10.Nxd4, then 10...Qh2#. 9.Bb3?? fails the same way, and 9.Rd1 Bc5 does not work either.
+9.h3?? is the decisive mistake, answered by 9...Nd4!. Black threatens 10...Nxf3+ followed by 11...Qh2#, and this wins material; if 10.Nxd4, then 10...Qh2#. 9.Bb3?? fails the same way. After 9.Rd1 Bc5 the engine gives about equal chances.
 
 The recommended defence is 9.Nb5! Qb8, when Black threatens 10...a6 11.Nc3 Nd4!. After 10.h3 h5 11.g3 Nge5 12.Nxe5 Nxe5 13.Bf4 a6 the position is sharp with roughly equal chances.
 

@@ -2,7 +2,7 @@ The Portuguese Gambit, or Portuguese Variation, is 1.e4 d5 2.exd5 Nf6 3.d4 Bg4, 
 
 ### The main line
 
-The normal continuation is 4.f3 Bf5 5.Bb5+ Nbd7 6.c4. The resulting sharp play is often similar to that of the [Icelandic Gambit](/openings/scandinavian-defense-icelandic-palme-gambit), 3.c4 e6.
+The main continuation in master games is 4.f3 Bf5 5.Bb5+ Nbd7 6.c4. The resulting sharp play is often similar to that of the [Icelandic Gambit](/openings/scandinavian-defense-icelandic-palme-gambit), 3.c4 e6.
 
 ### Black's other third moves
 

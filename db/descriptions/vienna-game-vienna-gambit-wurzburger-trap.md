@@ -6,7 +6,7 @@ The trap was named around 1930 after the German banker Max Würzburger.
 
 ### The idea
 
-3...d5 is thought to be the best reply to the gambit. After 4.fxe5 Nxe4 White's alternatives to 5.d3, 5.Qf3 (Steinitz) and 5.Nf3, do not achieve an advantage. 5...Qh4+ starts the trap; Black also has 5...Bb4 and 5...Nxc3. After 6.g3 Nxg3 7.Nf3 Qh5 8.Nxd5, taking the rook with 8...Nxh1? is a mistake: 9.Nxc7+ Kd8 10.Nxa8 gives White the advantage.
+3...d5 is thought to be the best reply to the gambit. After 4.fxe5 Nxe4 White's alternatives to 5.d3, 5.Qf3 (Steinitz) and 5.Nf3, do not achieve an advantage. 5...Qh4+ starts the trap; Black also has 5...Bb4 and 5...Nxc3. After 6.g3 Nxg3 7.Nf3 Qh5 8.Nxd5, taking the rook with 8...Nxh1 leads to 9.Nxc7+ Kd8 10.Nxa8. Older theory preferred White, but the engine calls it about equal.
 
 ### The trap
 

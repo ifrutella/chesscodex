@@ -6,7 +6,7 @@ The trap is named after Magnus Smith (1869–1934), three times champion of Cana
 
 ### The idea
 
-After 6.Bc4 a common answer is 6...e6, so that White's bishop "bites on granite". 6...g6 falls into the trap: 7.Nxc6 bxc6 8.e5 attacks the knight on f6 and the pawn on d6 at once, and Black is in a bad way.
+After 6.Bc4 a common answer is 6...e6, so that White's bishop "bites on granite". 6...g6 falls into the trap: 7.Nxc6 bxc6 8.e5 attacks the knight on f6 and the pawn on d6 at once, and Black has the harder game.
 
 ### Main lines
 

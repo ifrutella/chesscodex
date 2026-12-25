@@ -1,4 +1,4 @@
-The Berlin Defense (1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6) is Black's second most popular answer to the [Ruy Lopez](/openings/ruy-lopez), after 3...a6. Black counterattacks the e4-pawn, and in the main line heads for a queenless endgame nicknamed the "Berlin Wall". It is often used as a drawing weapon.
+The Berlin Defense (1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6) is Black's second most popular answer to the [Ruy Lopez](/openings/ruy-lopez) in master games, after 3...a6. Black counterattacks the e4-pawn, and in the main line heads for a queenless endgame nicknamed the "Berlin Wall". It is often used as a drawing weapon.
 
 ### Origins
 

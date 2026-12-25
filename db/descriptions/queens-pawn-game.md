@@ -10,7 +10,7 @@ In the 19th and early 20th centuries 1.e4 was by far the most common start, and 
 
 ### Black's main answers
 
-- 1...Nf6, the [Indian Defense](/openings/indian-defense), the most common reply. It leads to the [King's Indian](/openings/kings-indian-defense), [Nimzo-Indian](/openings/nimzo-indian-defense), [Grünfeld](/openings/grunfeld-defense) and more.
+- 1...Nf6, the [Indian Defense](/openings/indian-defense), the most common reply in master games; on Lichess 1...d5 is played more often. 1...Nf6 leads to the [King's Indian](/openings/kings-indian-defense), [Nimzo-Indian](/openings/nimzo-indian-defense), [Grünfeld](/openings/grunfeld-defense) and more.
 - 1...d5, the Closed Games, usually met by the [Queen's Gambit](/openings/queens-gambit).
 - 1...e6, the [Horwitz Defense](/openings/horwitz-defense), and [1...d6](/openings/queens-pawn-game-2).
 - 1...f5, the [Dutch Defense](/openings/dutch-defense).

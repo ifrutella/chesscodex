@@ -8,7 +8,7 @@ White can try to hold on to the extra pawn with c4, but more often simply develo
 
 - 3.d4, the main line:
   - 3...Nxd5, the [Marshall Variation](/openings/scandinavian-defense-marshall-variation). White can kick the knight with 4.c4, when Black chooses between 4...Nb6, 4...Nf6 and the tricky 4...Nb4, the [Kiel Variation](/openings/scandinavian-defense-kiel-variation), which is rarely seen because White gets a large advantage with accurate play. 4.Nf3 Bg4 is the [Gipslis Variation](/openings/scandinavian-defense-modern-variation-gipslis-variation);
-  - 3...Bg4!?, the sharp [Portuguese Gambit](/openings/scandinavian-defense-portuguese-gambit), an important and recently popular alternative, usually 4.f3 Bf5 5.Bb5+ Nbd7 6.c4;
+  - 3...Bg4!?, the sharp [Portuguese Gambit](/openings/scandinavian-defense-portuguese-gambit), an important and recently popular alternative, with the main line 4.f3 Bf5 5.Bb5+ Nbd7 6.c4;
   - 3...g6, the rare [Richter Variation](/openings/scandinavian-defense-richter-variation), played occasionally by Kurt Richter in the 1930s.
 - 3.c4, trying to keep the pawn at the cost of the light-squared bishop's activity:
   - 3...c6, the most common reply ([Panov Transfer](/openings/scandinavian-defense-panov-transfer)); 4.d4 cxd5 transposes to the [Panov Attack](/openings/caro-kann-defense-panov-attack) of the Caro-Kann, while 4.dxc6 Nxc6 gives Black too much central control and development;

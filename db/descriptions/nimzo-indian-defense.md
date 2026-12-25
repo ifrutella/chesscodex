@@ -2,7 +2,7 @@ The Nimzo-Indian Defense (1.d4 Nf6 2.c4 e6 3.Nc3 Bb4) is a highly respected defe
 
 ### Origins
 
-The first known game with the opening is Englisch–Blackburne, London 1883, but it is named after Aron Nimzowitsch, a leader of the hypermodern school, who introduced it to master chess in the early 20th century. In hypermodern style, Black fights for the centre without occupying it with pawns: by pinning the c3-knight, Black prevents White's e4. It has been played by every world champion since Capablanca, and Svetozar Gligorić and Lajos Portisch made great contributions to the theory and practice of its most common line, 4.e3.
+The first known game with the opening is Englisch–Blackburne, London 1883, but it is named after Aron Nimzowitsch, a leader of the hypermodern school, who introduced it to master chess in the early 20th century. In hypermodern style, Black fights for the centre without occupying it with pawns: by pinning the c3-knight, Black prevents White's e4. It has been played by every world champion since Capablanca, and Svetozar Gligorić and Lajos Portisch made great contributions to the theory and practice of its main line in master play, 4.e3.
 
 ### The idea
 

@@ -15,7 +15,7 @@ Black keeps the solid d5-pawn and waits for the right moment to take on c4. Afte
 - 5.Bg5 lines: the ultra-sharp [Botvinnik Variation](/openings/semi-slav-defense-botvinnik-variation) with 5...dxc4, the Moscow Variation 5...h6 6.Bxf6 and the [Anti-Moscow Gambit](/openings/semi-slav-defense-anti-moscow-gambit) 6.Bh4.
 - [Marshall Gambit](/openings/semi-slav-defense-marshall-gambit) 4.e4 and the [Noteboom Variation](/openings/semi-slav-defense-noteboom-variation) with ...dxc4, both from the move order 2...e6 3.Nc3 c6.
 
-About 80% of games continue with 5.Bg5 or 5.e3.
+Most games continue with 5.Bg5 or 5.e3.
 
 ### Strengths and weaknesses
 

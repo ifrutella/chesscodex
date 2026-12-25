@@ -10,7 +10,7 @@ The opening is named after the Dutch player Maarten van 't Kruijs (1813–1885),
 
 ### Main lines
 
-- 1...Nf6, the most common reply, usually met by 2.Nf3, transposing to a [Réti Opening](/openings/reti-opening). White can follow with d4, possibly reaching a Queen's Gambit Declined, or set up a Hedgehog-like system with b3, c4, Nbd2 and Be2.
+- 1...Nf6, the most common reply in master games, usually met by 2.Nf3, transposing to a [Réti Opening](/openings/reti-opening). White can follow with d4, possibly reaching a Queen's Gambit Declined, or set up a Hedgehog-like system with b3, c4, Nbd2 and Be2.
 - 1...d5 and 1...c5 can be met in the same way.
 - 1...e5, another common reply. 2.c4 gives a reversed Sicilian, while 2.d4 exd4 3.exd4 d5 transposes to the [French Defense Exchange Variation](/openings/french-defense-exchange-variation).
 - 1...g6 is recommended by Benjamin and Schiller, who consider e3 set-ups weak against a fianchetto. 1...b6, 1...c6 and 1...e6 are also fully playable.

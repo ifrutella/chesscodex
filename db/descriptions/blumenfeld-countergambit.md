@@ -10,9 +10,9 @@ Black develops the bishops to b7 and d6 and uses the half-open f-file for a rook
 
 ### Main lines
 
-- 5.Bg5 is the most frequent move ([Duz-Khotimirsky Variation](/openings/blumenfeld-countergambit-duz-khotimirsky-variation)); it was seen in Vaganian–K. Grigorian, 1971. The usual reply is 5...exd5 6.cxd5, and then 6...h6 7.Bxf6 Qxf6 8.Qc2 or 6...d6 7.e4 a6 8.a4 Be7. Black can also play 5...b4, usually followed by 6.e4 d6.
+- 5.Bg5 is the most frequent move in master games ([Duz-Khotimirsky Variation](/openings/blumenfeld-countergambit-duz-khotimirsky-variation)); it was seen in Vaganian–K. Grigorian, 1971. The usual reply is 5...exd5 6.cxd5, and then 6...h6 7.Bxf6 Qxf6 8.Qc2 or 6...d6 7.e4 a6 8.a4 Be7. Black can also play 5...b4, usually followed by 6.e4 d6.
 - 5.dxe6 fxe6 6.cxb5 accepts the gambit ([Blumenfeld Countergambit Accepted](/openings/blumenfeld-countergambit-accepted) after 6...d5), as in Kan–Goldenov, 1946. After 6...d5 White has an extra pawn but Black dominates the centre; White's most common seventh moves are 7.Nc3, 7.g3 and 7.e3. 6...a6 is an alternative, inviting 7.bxa6 Bxa6, but White may decline the exchange, most often with 7.e3.
-- 5.e4 is the third most common move, played by Akiba Rubinstein, and 5.a4 was seen in Rubinstein–Spielmann, 1922.
+- 5.e4 is the third most common move in master games, played by Akiba Rubinstein, and 5.a4 was seen in Rubinstein–Spielmann, 1922.
 
 ### Strengths and weaknesses
 
@@ -22,7 +22,7 @@ Black develops the bishops to b7 and d6 and uses the half-open f-file for a rook
 
 ### Who should play it
 
-It suits Black players of the Benoni and the Benko who meet 1.d4 Nf6 2.c4 e6 3.Nf3 and want an active answer. White can choose between taking the pawn with 5.dxe6 and the more popular 5.Bg5.
+It suits Black players of the Benoni and the Benko who meet 1.d4 Nf6 2.c4 e6 3.Nf3 and want an active answer. White can choose between taking the pawn with 5.dxe6 and 5.Bg5, the masters' choice.
 
 ### The numbers
 

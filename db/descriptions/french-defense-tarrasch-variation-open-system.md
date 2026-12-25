@@ -1,4 +1,4 @@
-The Open System of the [Tarrasch Variation](/openings/french-defense-tarrasch-variation) is 1.e4 e6 2.d4 d5 3.Nd2 c5, Black's way of breaking open the centre at once against 3.Nd2 in the [French Defense](/openings/french-defense). White's most common reply is 4.exd5, followed by 4.Ngf3.
+The Open System of the [Tarrasch Variation](/openings/french-defense-tarrasch-variation) is 1.e4 e6 2.d4 d5 3.Nd2 c5, Black's way of breaking open the centre at once against 3.Nd2 in the [French Defense](/openings/french-defense). White's most common reply is 4.exd5, followed in master games by 4.Ngf3.
 
 ### After 4.exd5 exd5
 

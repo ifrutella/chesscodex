@@ -2,7 +2,7 @@ The Closed Sicilian (1.e4 c5 2.Nc3) is White's second most common answer to the 
 
 ### Move order
 
-2.Nc3 keeps White's options open. Black's replies are much the same as against 2.Nf3: most often 2...Nc6, but also 2...e6 and 2...d6. White can still play 3.Nf3 and reach a position from the 2.Nf3 lines, and many other lines transpose to the [Open Sicilian](/openings/sicilian-defense-open), the [Moscow Variation](/openings/sicilian-defense-moscow-variation) or the [Rossolimo Variation](/openings/sicilian-defense-nyezhmetdinov-rossolimo-attack). 2...e5 transposes into a [Vienna Game](/openings/vienna-game).
+2.Nc3 keeps White's options open. Black's replies are much the same as against 2.Nf3: most often 2...Nc6, but also 2...e6 and 2...d6. White can still play 3.Nf3 and reach a position from the 2.Nf3 lines, and many other lines transpose to the [Open Sicilian](/openings/sicilian-defense-open), the [Moscow Variation](/openings/sicilian-defense-moscow-variation) or the [Rossolimo Variation](/openings/sicilian-defense-nyezhmetdinov-rossolimo-attack). 2...e5 gives a position like the [Vienna Game](/openings/vienna-game), with an extra ...c5 for Black.
 
 ### The idea
 

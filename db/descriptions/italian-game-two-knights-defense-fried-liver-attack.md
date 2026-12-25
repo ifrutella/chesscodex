@@ -11,7 +11,7 @@ After 6.Nxf7 Kxf7 7.Qf3+, the king must go to e6 to protect the pinned d5-knight
 ### Main lines
 
 - 6.Nxf7, the Fried Liver itself: 6...Kxf7 7.Qf3+ Ke6 8.Nc3 Nb4, and ...c6 to reinforce the pinned knight. Here 9.Bb3, 9.Qe4 and 9.O-O are better choices than 9.a3, after which Black is quite strong.
-- The [Lolli Attack](/openings/italian-game-two-knights-defense-lolli-attack) 6.d4, which Bobby Fischer considered "incredibly strong". Because of it, 5...Nxd5 is rarely played.
+- The [Lolli Attack](/openings/italian-game-two-knights-defense-lolli-attack) 6.d4, which Bobby Fischer considered "incredibly strong". Because of it, masters rarely play 5...Nxd5.
 
 Black can avoid the whole line on move five:
 

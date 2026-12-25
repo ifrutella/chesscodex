@@ -6,7 +6,7 @@ White aims to control the d5-square and the long a1–h8 diagonal, and to expand
 
 ### The main line: 4...Bc5
 
-Black's main move is 4...Bc5, attacking f2 and forcing 5.e3, which blocks in White's bishop on c1. After 5...Nc6 White will not have enough pieces to hold the e5-pawn in the long run. The minor line 4...Nc6 delays the bishop's development so that it can go to the long diagonal instead.
+Black's main move in master games is 4...Bc5, attacking f2 and forcing 5.e3, which blocks in White's bishop on c1. After 5...Nc6 White will not have enough pieces to hold the e5-pawn in the long run. The move 4...Nc6, a minor line among masters, delays the bishop's development so that it can go to the long diagonal instead.
 
 An important decision for White is whether to play a2–a3, which prepares b2–b4. After 5.e3 Nc6 6.a3 Black typically answers 6...a5, and in the 1980s it was found that this suits Black, because the rook on a8 can then join the attack along the sixth rank. 6.a3 has gone from being the main continuation to being considered a mistake. Without a3, a typical line is 6.Be2 O-O 7.O-O Re8 8.Nc3 Ngxe5 9.Nxe5 Nxe5: Black has regained the pawn, White has more space in the centre, and Black can attack the kingside with rook lifts.
 

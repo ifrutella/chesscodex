@@ -1,4 +1,4 @@
-The Rubinstein System is 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3, White's most common way of meeting the [Nimzo-Indian Defense](/openings/nimzo-indian-defense). It is named after Akiba Rubinstein. White simply continues development before choosing a plan, and Svetozar Gligorić and Lajos Portisch did much for its theory and practice at the top level.
+The Rubinstein System is 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3, White's most common way of meeting the [Nimzo-Indian Defense](/openings/nimzo-indian-defense) in master games. It is named after Akiba Rubinstein. White simply continues development before choosing a plan, and Svetozar Gligorić and Lajos Portisch did much for its theory and practice at the top level.
 
 ### Main lines
 

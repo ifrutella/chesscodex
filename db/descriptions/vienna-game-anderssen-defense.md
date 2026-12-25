@@ -2,7 +2,7 @@ The Anderssen Defense is 1.e4 e5 2.Nc3 Bc5, an offbeat but playable answer to th
 
 ### 3.Nf3
 
-After 3.Nf3, the natural 3...Nc6, which transposes to the [Three Knights Game](/openings/three-knights-opening), runs into 4.Nxe5 Nxe5 5.d4 Bd6 6.dxe5 Bxe5 7.Bd3, with a large advantage for White. Stronger is 3...d6. The main line then runs 4.d4 exd4 5.Nxd4 Nf6 6.Bg5 h6 7.Bh4 O-O 8.Nb3, and Nick de Firmian gives 8...Bb4 9.Bd3 Re8 10.O-O Bxc3 11.bxc3 g5 12.Bg3 Nxe4, when Black's chances are at least equal. 4.Na4 Nd7 5.d3 Ngf6 6.Be2 O-O 7.O-O c6 8.Nxc5 Nxc5 9.Ne1 Ne6 10.c3 d5 is about even.
+After 3.Nf3, the natural 3...Nc6, which transposes to the [Three Knights Game](/openings/three-knights-opening), runs into 4.Nxe5 Nxe5 5.d4 Bd6 6.dxe5 Bxe5 7.Bd3, which Nick de Firmian considers much better for White, though the engine gives only a small edge. Stronger is 3...d6. The main line then runs 4.d4 exd4 5.Nxd4 Nf6 6.Bg5 h6 7.Bh4 O-O 8.Nb3, and de Firmian gives 8...Bb4 9.Bd3 Re8 10.O-O Bxc3 11.bxc3 g5 12.Bg3 Nxe4, when Black's chances are at least equal. 4.Na4 Nd7 5.d3 Ngf6 6.Be2 O-O 7.O-O c6 8.Nxc5 Nxc5 9.Ne1 Ne6 10.c3 d5 is about even.
 
 ### Other third moves
 

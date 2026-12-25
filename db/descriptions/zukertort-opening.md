@@ -17,7 +17,7 @@ That flexibility is the point: White waits to see Black's set-up and only then c
 
 ### Black's main answers
 
-In order of popularity: 1...Nf6, 1...d5, 1...c5 (the [Sicilian Invitation](/openings/zukertort-opening-sicilian-invitation)), 1...g6 ([Kingside Fianchetto](/openings/zukertort-opening-kingside-fianchetto)), 1...e6 and 1...f5. 1...Nf6 and 1...e6 are as non-committal as White's move, so the real opening is often decided only on move two or three.
+In master games the most popular replies are 1...Nf6, 1...d5 and 1...c5 (the [Sicilian Invitation](/openings/zukertort-opening-sicilian-invitation)), followed by 1...g6 ([Kingside Fianchetto](/openings/zukertort-opening-kingside-fianchetto)) and, more rarely, 1...f5, 1...d6 and 1...e6. On Lichess 1...d5 comes first. 1...Nf6 and 1...e6 are as non-committal as White's move, so the real opening is often decided only on move two or three.
 
 ### Strengths and weaknesses
 

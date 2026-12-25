@@ -6,7 +6,7 @@ Besides keeping the pawn structure intact, 2...e6 opens a diagonal for Black's k
 
 ### Other replies to 2.Bg5
 
-- 2...Ne4 is the most common reply. Black moves the same piece twice but attacks the bishop; White usually retreats with 3.Bf4 or 3.Bh4, or defends it with 3.h4, the Raptor Variation.
+- 2...Ne4 is the most common reply in master games. Black moves the same piece twice but attacks the bishop; White usually retreats with 3.Bf4 or 3.Bh4, or defends it with 3.h4, the Raptor Variation.
 - 2...d5 and 2...c5 grab space in the centre and allow the doubled pawns, counting on the bishop pair.
 - 2...g6 prepares a fianchetto, and 2...c6 threatens a later ...Qb6.
 

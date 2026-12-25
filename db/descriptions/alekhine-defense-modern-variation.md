@@ -1,4 +1,4 @@
-The Modern Variation is 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3, the most common variation of the [Alekhine Defense](/openings/alekhine-defense). As in the [Exchange Variation](/openings/alekhine-defense-exchange-variation), White settles for a modest space advantage and expects to keep it.
+The Modern Variation is 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3, the most common variation of the [Alekhine Defense](/openings/alekhine-defense) in master games. As in the [Exchange Variation](/openings/alekhine-defense-exchange-variation), White settles for a modest space advantage and expects to keep it.
 
 ### Main lines
 

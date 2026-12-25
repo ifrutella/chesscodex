@@ -1,4 +1,4 @@
-The Italian Variation of the [Petrov's Defense](/openings/petrovs-defense) is 1.e4 e5 2.Nf3 Nf6 3.Bc4. White leaves the e4-pawn undefended and develops the bishop, often intending to meet 3...Nxe4 with 4.Nc3, the Boden-Kieseritzky Gambit. It is an occasionally seen alternative to the main lines 3.Nxe5 and 3.d4.
+The Italian Variation of the [Petrov's Defense](/openings/petrovs-defense) is 1.e4 e5 2.Nf3 Nf6 3.Bc4. White leaves the e4-pawn undefended and develops the bishop, often intending to meet 3...Nxe4 with 4.Nc3, the Boden-Kieseritzky Gambit. It is an alternative to the main lines 3.Nxe5 and 3.d4, rare among masters but common on Lichess.
 
 ### Black's third move
 

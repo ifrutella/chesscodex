@@ -4,7 +4,7 @@ The Blackmar-Diemer Gambit Accepted is 1.d4 d5 2.e4 dxe4 3.Nc3 Nf6 4.f3 exf3, th
 
 White usually recaptures with the knight, and Black then has five main options:
 
-- 5...Bf5, the Gunderam Defence, analysed extensively by Gerhart Gunderam. White's main reply is 6.Ne5, aiming to chase the bishop with the kingside pawns.
+- 5...Bf5, the Gunderam Defence, analysed extensively by Gerhart Gunderam. White's main reply in theory is 6.Ne5, aiming to chase the bishop with the kingside pawns.
 - 5...Bg4, the Teichmann Defence, pins the knight, often to exchange it and undermine White's centre. White's best answer is 6.h3.
 - 5...e6, the Euwe Defence, analysed by Max Euwe, aims for a French-type position with an extra pawn. Play usually continues 6.Bg5 Be7, and White's most popular move is 7.Bd3.
 - 5...g6, the Bogoljubov Defence, fianchettoes the bishop to increase pressure on d4 after a later ...c5. Diemer himself played it against Bogoljubov.

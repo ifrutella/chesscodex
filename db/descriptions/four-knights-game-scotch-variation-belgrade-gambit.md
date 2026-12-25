@@ -2,7 +2,7 @@ The Belgrade Gambit is 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nd5: in the Scotc
 
 ### The idea
 
-The knight on d5 attacks the knight on f6, and White leaves the pawn on d4 in Black's hands for the moment. Black's most common replies are 5...Be7, 5...Nb4, 5...Nxd5 and 5...Nxe4.
+The knight on d5 attacks the knight on f6, and White leaves the pawn on d4 in Black's hands for the moment. Black's most common replies in master games are 5...Be7, 5...Nb4, 5...Nxe4 and 5...Nxd5.
 
 ### Main lines
 

@@ -2,7 +2,7 @@ The Kangaroo Defense, better known as the Keres Defence, is 1.d4 e6 2.c4 Bb4+: a
 
 ### Origins
 
-The opening has been known since the 1840s. Henry Thomas Buckle played it in his fourth match game against Johann Löwenthal in London in 1851. Howard Staunton recommended 3.Bd2, which is the standard reply today.
+The opening has been known since the 1840s. Henry Thomas Buckle played it in his fourth match game against Johann Löwenthal in London in 1851. Howard Staunton recommended 3.Bd2, which is the standard reply in master games today.
 
 ### The idea
 

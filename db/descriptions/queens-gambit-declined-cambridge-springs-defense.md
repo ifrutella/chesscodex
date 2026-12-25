@@ -10,7 +10,7 @@ The queen move breaks the pin of the f6-knight against the queen on the h4–d8 
 
 ### Main lines
 
-- 7.Nd2 is the main reply, meeting the pressure on the diagonal. After [7...Bb4 8.Qc2](/openings/queens-gambit-declined-cambridge-springs-defense-bogoljubow-variation) O-O there is a trap: 9.Bd3 loses a piece to 9...dxc4, threatening ...Qxg5, 10.Bxf6 cxd3 11.Qxd3 Nxf6.
+- 7.Nd2 is the main reply in master games, meeting the pressure on the diagonal. After [7...Bb4 8.Qc2](/openings/queens-gambit-declined-cambridge-springs-defense-bogoljubow-variation) O-O there is a trap: 9.Bd3 loses a piece to 9...dxc4, threatening ...Qxg5, 10.Bxf6 cxd3 11.Qxd3 Nxf6.
 - [7.cxd5](/openings/queens-gambit-declined-cambridge-springs-defense-2) resolves the central tension. The most common continuation is 7...Nxd5 8.Qd2 Bb4 9.Rc1.
 - 7.Bxf6 removes the bishop and with it any discovered attacks on it.
 

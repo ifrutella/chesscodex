@@ -16,7 +16,7 @@ The name Franco-Indian comes from the fact that the move may lead to the French 
   - 2...Nf6, heading for the [Nimzo-Indian](/openings/nimzo-indian-defense), [Queen's Indian](/openings/queens-indian-defense) or [Bogo-Indian](/openings/bogo-indian-defense) defences;
   - 2...f5, the [Dutch Defense](/openings/dutch-defense);
   - 2...b6, the [English Defense](/openings/english-defense);
-  - 2...Bb4+, the Keres Defence ([Kangaroo Defense](/openings/kangaroo-defense) in this database), where White usually plays 3.Bd2 to avoid a Nimzo-Indian;
+  - 2...Bb4+, the Keres Defence ([Kangaroo Defense](/openings/kangaroo-defense) in this database), where masters usually play 3.Bd2 to avoid a Nimzo-Indian;
   - 2...c5, leading to a Benoni after 3.d5 or to an English Opening after 3.Nf3.
 - 2.Nf3 offers a similar range of transpositions while avoiding 2...Bb4+.
 - 2.g3 may also lead to the [Catalan Opening](/openings/catalan-opening).

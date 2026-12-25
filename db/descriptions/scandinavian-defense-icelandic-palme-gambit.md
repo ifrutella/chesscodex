@@ -6,7 +6,7 @@ The most critical line in this double-edged variation is thought to be 4.dxe6 Bx
 
 ### After 3.c4
 
-With 3.c4 White tries to keep the extra pawn at the cost of leaving the light-squared bishop inactive. Black's most common answer is 3...c6, the Scandinavian Gambit. Taking it with 4.dxc6 Nxc6 gives Black too much central control and development; John Emms called it "a miserly pawn grab". Most common is 4.d4 cxd5, which transposes to the [Panov Attack](/openings/caro-kann-defense-panov-attack) of the Caro-Kann Defense.
+With 3.c4 White tries to keep the extra pawn at the cost of leaving the light-squared bishop inactive. Black's most common answer is 3...c6, the Scandinavian Gambit. Taking it with 4.dxc6 Nxc6 gives Black too much central control and development; John Emms called it "a miserly pawn grab". Masters most often play 4.d4 cxd5, which transposes to the [Panov Attack](/openings/caro-kann-defense-panov-attack) of the Caro-Kann Defense.
 
 ### The numbers
 

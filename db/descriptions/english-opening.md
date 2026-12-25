@@ -12,7 +12,7 @@ White fights for the centre by staking a claim to d5 from the wing. One common s
 
 - [King's English Variation](/openings/english-opening-kings-english-variation) 1...e5: the [Reversed Sicilian](/openings/english-opening-kings-english-variation-reversed-sicilian), where White plays a Sicilian with colours reversed, a tempo up. It includes the [Four Knights](/openings/english-opening-kings-english-variation-four-knights-variation) and [Reversed Closed Sicilian](/openings/english-opening-kings-english-variation-reversed-closed-sicilian) setups.
 - [Symmetrical Variation](/openings/english-opening-symmetrical-variation) 1...c5: Black copies White's c-pawn move, and either side may break early in the centre with the d-pawn.
-- [Anglo-Indian Defense](/openings/english-opening-anglo-indian-defense) 1...Nf6: the most common reply; Black usually aims to transpose into an Indian Defence, or into the [Hedgehog](/openings/english-opening-anglo-indian-defense-hedgehog-system) setups.
+- [Anglo-Indian Defense](/openings/english-opening-anglo-indian-defense) 1...Nf6: the most common reply in master games; Black usually aims to transpose into an Indian Defence, or into the [Hedgehog](/openings/english-opening-anglo-indian-defense-hedgehog-system) setups.
 - [Agincourt Defense](/openings/english-opening-agincourt-defense) 1...e6 and the [Caro-Kann setup](/openings/english-opening-caro-kann-defensive-system) 1...c6: Black prepares ...d5.
 - [Anglo-Scandinavian](/openings/english-opening-anglo-scandinavian-defense) 1...d5 and the [Anglo-Dutch](/openings/english-opening-anglo-dutch-defense) 1...f5.
 

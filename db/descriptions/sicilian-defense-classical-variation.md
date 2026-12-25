@@ -6,10 +6,10 @@ Unlike the other main Sicilian systems, Black develops the queen's knight before
 
 ### Main lines
 
-- 6.Bg5, the [Richter-Rauzer Attack](/openings/sicilian-defense-richter-rauzer-variation), White's most common reply. Kurt Richter invented the move, which threatens to double Black's pawns with Bxf6 and rules out a Dragon with 6...g6. After 6...e6 Vsevolod Rauzer introduced the modern plan of Qd2 and long castling in the 1930s. Black often has to recapture on f6 with the g-pawn, weakening the kingside but getting the bishop pair and a central pawn majority.
+- 6.Bg5, the [Richter-Rauzer Attack](/openings/sicilian-defense-richter-rauzer-variation), White's most common reply in master games. Kurt Richter invented the move, which threatens to double Black's pawns with Bxf6 and rules out a Dragon with 6...g6. After 6...e6 Vsevolod Rauzer introduced the modern plan of Qd2 and long castling in the 1930s. Black often has to recapture on f6 with the g-pawn, weakening the kingside but getting the bishop pair and a central pawn majority.
 - 6.Bc4, the [Sozin Attack](/openings/sicilian-defense-classical-variation-sozin-attack), bringing the bishop to an aggressive square. After 6...e6 White can castle short with Bb3, the Fischer–Sozin Attack, or castle long with Be3 and Qe2, the Velimirović Attack. Benko's 6...Qb6, the [Anti-Sozin](/openings/sicilian-defense-classical-variation-anti-sozin-variation), forces White to decide about the d4-knight and leads to more positional play.
-- 6.Be2, White's third most common move, when 6...e5 is the [Boleslavsky Variation](/openings/sicilian-defense-boleslavsky-variation), named after Isaac Boleslavsky; 6...e6 transposes to the [Scheveningen](/openings/sicilian-defense-scheveningen-variation) and 6...g6 to the Classical [Dragon](/openings/sicilian-defense-dragon-variation-classical-variation).
-- 6.Be3, 6.f3 and 6.g3 ([Fianchetto Variation](/openings/sicilian-defense-classical-variation-fianchetto-variation)) are less common.
+- 6.Be2, White's third most common move in master games, when 6...e5 is the [Boleslavsky Variation](/openings/sicilian-defense-boleslavsky-variation), named after Isaac Boleslavsky; 6...e6 transposes to the [Scheveningen](/openings/sicilian-defense-scheveningen-variation) and 6...g6 to the Classical [Dragon](/openings/sicilian-defense-dragon-variation-classical-variation).
+- 6.Be3, 6.f3 and 6.g3 ([Fianchetto Variation](/openings/sicilian-defense-classical-variation-fianchetto-variation)) are less common in master games, though 6.Be3 is the top choice on Lichess.
 
 ### Strengths and weaknesses
 

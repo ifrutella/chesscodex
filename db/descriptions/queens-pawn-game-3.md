@@ -2,7 +2,7 @@ After 1.d4 d5 Black answers the queen's pawn with the same move, which starts th
 
 ### Origins
 
-1...d5 is Black's traditional reply to 1.d4. The pair of moves became widely popular by the early 20th century, when players with White began to try first moves other than 1.e4 more often. It is still the second most popular answer to 1.d4. The [Indian Defense](/openings/indian-defense), 1...Nf6, is more common now, but it often transposes to the Queen's Gambit or another Closed Game.
+1...d5 is Black's traditional reply to 1.d4. The pair of moves became widely popular by the early 20th century, when players with White began to try first moves other than 1.e4 more often. On Lichess it is still the most popular answer to 1.d4. In master games the [Indian Defense](/openings/indian-defense), 1...Nf6, is more common now, but it often transposes to the Queen's Gambit or another Closed Game.
 
 ### The idea
 

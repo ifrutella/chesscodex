@@ -8,7 +8,7 @@ After 3...Qh4+ White loses the right to castle but answers 4.Kf1, where the king
 
 ### Main lines
 
-Besides 3...Qh4+, Black usually plays 3...Nf6 or 3...d5.
+Besides 3...Qh4+, masters usually play 3...Nf6 or 3...d5.
 
 - 3...Qh4+ 4.Kf1, the Classical Defense. It was the main line in the 19th century, a side line for most of the 20th, and is now about as common as 3...Nf6. The most common reply is [4...d6](/openings/kings-gambit-accepted-bishops-gambit-cozio-variation), the Cozio Variation, after which 5.Nf3 is usual. The aggressive 4...g5, the Lopez Variation, was once popular and is now only occasionally played. 4...Nf6 aims for ...Ng4 and ...Qf2 mate, and White usually attacks the queen at once with 5.Nf3.
 - [3...Nf6 4.Nc3](/openings/kings-gambit-accepted-bishops-gambit-bogoljubow-variation), the Bogoljubov Variation, has been called the modern main line. It most often continues [4...c6](/openings/kings-gambit-accepted-bishops-gambit-bogoljubow-defense) with the plan ...d5. A main line runs 5.Bb3 d5 6.exd5 cxd5 7.d4: Black has an extra pawn and active pieces, but weak pawns on d5 and f4, while White leads in development.

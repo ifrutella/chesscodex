@@ -2,7 +2,7 @@ The Agincourt Defense (1.c4 e6) answers the [English Opening](/openings/english-
 
 ### The idea
 
-Black intends 2...d5 and a solid centre. White usually replies 2.Nc3 or 2.Nf3, and the game most often transposes to the [Queen's Gambit Declined](/openings/queens-gambit-declined) or the [Catalan Opening](/openings/catalan-opening), or to lines of the [Anglo-Indian Defense](/openings/english-opening-anglo-indian-defense) if Black plays ...Nf6. For a Black player who wants a Queen's Gambit Declined against 1.c4, 1...e6 and 2...d5 is the most accurate move order: the game transposes if White plays d4. After 1...Nf6 2.Nc3 e6, by contrast, White can avoid the QGD with 3.e4.
+Black intends 2...d5 and a solid centre. In master games White usually replies 2.Nf3 or 2.Nc3, and the game most often transposes to the [Queen's Gambit Declined](/openings/queens-gambit-declined) or the [Catalan Opening](/openings/catalan-opening), or to lines of the [Anglo-Indian Defense](/openings/english-opening-anglo-indian-defense) if Black plays ...Nf6. For a Black player who wants a Queen's Gambit Declined against 1.c4, 1...e6 and 2...d5 is the most accurate move order: the game transposes if White plays d4. After 1...Nf6 2.Nc3 e6, by contrast, White can avoid the QGD with 3.e4.
 
 ### Main lines
 

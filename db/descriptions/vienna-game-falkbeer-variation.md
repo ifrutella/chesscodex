@@ -1,4 +1,4 @@
-The Falkbeer Variation of the [Vienna Game](/openings/vienna-game) (1.e4 e5 2.Nc3 Nf6) is Black's most common reply to 2.Nc3. It is named after Ernst Falkbeer. Black develops and attacks e4 at once, and White usually continues with 3.f4, 3.Bc4, 3.g3 or 3.Nf3.
+The Falkbeer Variation of the [Vienna Game](/openings/vienna-game) (1.e4 e5 2.Nc3 Nf6) is Black's most common reply to 2.Nc3 in master games. It is named after Ernst Falkbeer. Black develops and attacks e4 at once, and White usually continues with 3.f4, 3.Bc4, 3.g3 or 3.Nf3.
 
 ### The idea
 

@@ -8,7 +8,7 @@ Playing Bf4 on move two became common after Sverre Johnsen and Vlatko Kovačevi�
 
 ### The idea
 
-White builds the same structure whatever Black does: d4, Bf4, e3, Bd3, Nf3, Nbd2 and c3, often with h3 so the bishop can drop back to h2 and stay on the h2–b8 diagonal. The game is usually closed, and White often plants a knight on e5. Black's most common plan against the system is ...c5 and ...Qb6, hitting the b2-pawn once the bishop has left c1.
+White builds the same structure whatever Black does: d4, Bf4, e3, Bd3, Nf3, Nbd2 and c3, often with h3 so the bishop can drop back to h2 and stay on the h2–b8 diagonal. The game is usually closed, and White often plants a knight on e5. A popular plan for Black against the system is ...c5 and ...Qb6, hitting the b2-pawn once the bishop has left c1.
 
 ### Main lines
 

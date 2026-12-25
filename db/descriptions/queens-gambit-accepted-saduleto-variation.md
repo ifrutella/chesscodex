@@ -3,7 +3,7 @@ The Saduleto Variation, also called the Central Variation, is 1.d4 d5 2.c4 dxc4 
 ### Main lines
 
 - [3...e5](/openings/queens-gambit-accepted-central-variation-mcdonnell-defense) is the main reply, opposing White's centre in a highly theoretical system. White's best answer is 4.Nf3; 4.d5 is a common mistake. Play most often continues 4...exd4 5.Bxc4 Nc6 6.O-O Be6. Black can also play 4...Bb4+.
-- [3...b5](/openings/queens-gambit-accepted-central-variation-greco-variation) tries to keep the pawn. It is fairly risky and rarely seen, though its popularity rose in the 2020s after the discovery of 6...Qb6 in the line 4.a4 c6 5.axb5 cxb5 6.Nc3.
+- [3...b5](/openings/queens-gambit-accepted-central-variation-greco-variation) tries to keep the pawn. It is fairly risky and uncommon in master games, though its popularity rose in the 2020s after the discovery of 6...Qb6 in the line 4.a4 c6 5.axb5 cxb5 6.Nc3.
 
 ### Other replies
 

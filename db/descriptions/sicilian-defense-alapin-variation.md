@@ -15,7 +15,7 @@ White wants a classical centre with pawns on e4 and d4. Black's two main answers
 
 - [Barmen Defense](/openings/sicilian-defense-alapin-variation-barmen-defense) 2...d5 3.exd5 Qxd5, with the [Central Exchange](/openings/sicilian-defense-alapin-variation-barmen-defense-central-exchange) 4.d4 cxd4 5.cxd4 Nc6 6.Nf3 Bg4 and the [Modern Line](/openings/sicilian-defense-alapin-variation-barmen-defense-modern-line) 4.d4 Nf6 5.Nf3 Bg4.
 - 2...Nf6 3.e5 Nd5, with 4.d4 cxd4 ([Smith-Morra Declined](/openings/sicilian-defense-alapin-variation-smith-morra-declined)) or 4.Nf3 Nc6 5.Bc4 Nb6 6.Bb3 ([Stoltz Attack](/openings/sicilian-defense-alapin-variation-stoltz-attack)).
-- Rarer replies: 2...e6, 2...d6 and 2...e5.
+- Rarer replies in master games: 2...e6, 2...d6 and 2...e5.
 
 ### Strengths and weaknesses
 

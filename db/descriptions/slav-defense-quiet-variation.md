@@ -2,7 +2,7 @@ The Quiet Variation of the [Slav Defense](/openings/slav-defense), also called t
 
 ### Main line: 4...Bf5
 
-The most common continuation is 4...Bf5 5.Nc3 e6 6.Nh4. White wins the bishop pair, but Black gets a solid position and often counterplay with ...e5. This line was tested several times in the 2006 World Chess Championship.
+The most common continuation in master games is 4...Bf5 5.Nc3 e6 6.Nh4. White wins the bishop pair, but Black gets a solid position and often counterplay with ...e5. This line was tested several times in the 2006 World Chess Championship.
 
 ### Other lines
 

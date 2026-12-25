@@ -1,4 +1,4 @@
-The Classical Variation of the [Caro-Kann Defense](/openings/caro-kann-defense) (1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Bf5, or with 3.Nc3) is the most common way of handling the Caro-Kann. It is also called the Capablanca Variation after the Cuban world champion José Raúl Capablanca, and it was long considered to represent best play for both sides.
+The Classical Variation of the [Caro-Kann Defense](/openings/caro-kann-defense) (1.e4 c6 2.d4 d5 3.Nd2 dxe4 4.Nxe4 Bf5, or with 3.Nc3) is one of the main ways of handling the Caro-Kann. It is also called the Capablanca Variation after the Cuban world champion José Raúl Capablanca, and it was long considered to represent best play for both sides.
 
 ### The idea
 

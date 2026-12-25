@@ -13,7 +13,7 @@ Black keeps a firm point on e5, but the pin on the c6-knight makes this hard to 
 - 4.d4 Bd7 5.Nc3 Nf6, the main line described above; 6.Bxc6 is the [Nimzowitsch Attack](/openings/ruy-lopez-steinitz-defense-nimzowitsch-attack).
 - 4.d4 exd4 5.O-O, the [Center Gambit](/openings/ruy-lopez-steinitz-defense-center-gambit).
 - 4.d4 Bd7 5.c4, the [Semi-Duras Variation](/openings/ruy-lopez-steinitz-defense-semi-duras-variation).
-- The [Modern Steinitz Defense](/openings/ruy-lopez-morphy-defense-modern-steinitz-defense) (3...a6 4.Ba4 d6) gives Black a freer position and is more popular.
+- The [Modern Steinitz Defense](/openings/ruy-lopez-morphy-defense-modern-steinitz-defense) (3...a6 4.Ba4 d6) gives Black a freer position and is preferred by masters.
 
 ### Strengths and weaknesses
 
@@ -29,7 +29,7 @@ Black keeps a firm point on e5, but the pin on the c6-knight makes this hard to 
 
 ### Who should play it
 
-The Steinitz Defense suits patient, defensive players who are happy with a cramped but solid position; most Black players prefer the Modern Steinitz with 3...a6 4.Ba4 d6.
+The Steinitz Defense suits patient, defensive players who are happy with a cramped but solid position; masters prefer the Modern Steinitz with 3...a6 4.Ba4 d6.
 
 ### The numbers
 

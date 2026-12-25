@@ -11,7 +11,7 @@ The g7-bishop is the heart of Black's position: it presses on d4, on the long di
 ### Main lines
 
 - [Yugoslav Attack](/openings/sicilian-defense-dragon-variation-yugoslav-attack) 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6: one of the sharpest of all chess openings. White chooses between the [main line with 9.Bc4](/openings/sicilian-defense-dragon-variation-yugoslav-attack-main-line) and [9.O-O-O](/openings/sicilian-defense-dragon-variation-yugoslav-attack-modern-line), where Black often answers 9...d5.
-- [Classical Variation](/openings/sicilian-defense-dragon-variation-classical-variation) 6.Be2: the oldest reply and the second most common, with kingside castling.
+- [Classical Variation](/openings/sicilian-defense-dragon-variation-classical-variation) 6.Be2: the oldest reply and the second most common in master games, with kingside castling.
 - The [Accelerated Dragon](/openings/sicilian-defense-accelerated-dragon), which skips ...d6 to fight for ...d5 in one move, is a separate system.
 
 ### Strengths and weaknesses

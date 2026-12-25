@@ -10,7 +10,7 @@ This attack on f7 is generally considered premature. Black's best reply is 5...N
 
 ### 5.O-O
 
-After 5.O-O, the second most common reply, the game usually transposes to the [Max Lange Attack](/openings/italian-game-scotch-gambit-max-lange-attack) after 5...Nf6 6.e5, or leads to the Cochrane-Anderssen Variation after 5...d6 6.c3 Bg4.
+After 5.O-O, the second most common reply in master games, the game usually transposes to the [Max Lange Attack](/openings/italian-game-scotch-gambit-max-lange-attack) after 5...Nf6 6.e5, or leads to the Cochrane-Anderssen Variation after 5...d6 6.c3 Bg4.
 
 ### The numbers
 

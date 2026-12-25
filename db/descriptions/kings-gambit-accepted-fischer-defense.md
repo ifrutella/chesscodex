@@ -12,7 +12,7 @@ Fischer called 3...d6 "a high-class waiting move". It lets Black support the paw
 
 ### Main lines
 
-- 4.d4 is the most common reply. It threatens to win back the pawn with Bxf4, so Black plays 4...g5, the only accurate move. After 5.h4 g4 the knight must move: Fischer analysed 6.Ng5 f6 7.Nh3 gxh3 8.Qh5+ Kd7 9.Bxf4 Qe8 10.Qf3 Kd8 as winning easily for Black. The more common 6.Ng1 has done well for White after 6...Bh6 7.Nc3 c6 8.Nge2 Qf6 9.g3, and Nigel Short beat Vladimir Akopian in this line in Madrid 1997. A more modern idea is 5.Nc3, planning g3 to undermine Black's kingside pawns.
+- 4.d4 is the most common reply in master games. It threatens to win back the pawn with Bxf4, so Black plays 4...g5, the only accurate move. After 5.h4 g4 the knight must move: Fischer analysed 6.Ng5 f6 7.Nh3 gxh3 8.Qh5+ Kd7 9.Bxf4 Qe8 10.Qf3 Kd8 as winning easily for Black. The more common 6.Ng1 has done well for White after 6...Bh6 7.Nc3 c6 8.Nge2 Qf6 9.g3, and Nigel Short beat Vladimir Akopian in this line in Madrid 1997. A more modern idea is 5.Nc3, planning g3 to undermine Black's kingside pawns.
 - 4.Bc4 has become slightly better regarded than 4.d4. The usual answer is 4...h6, Fischer's recommendation. Together, ...d6 and ...h6 keep the knight on f3 out of both e5 and g5. The modern line 5.h4 Nf6 6.Nc3 stops ...g5 and is well regarded for White. After 5.d4 g5 the game Spassky–Karpov, Hamburg 1982, a one-hour game for West German television, was won by Spassky on time in an ending of queen and knight against queen.
 
 ### The numbers

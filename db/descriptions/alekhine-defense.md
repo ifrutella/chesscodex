@@ -10,7 +10,7 @@ After 2.e5 Nd5 3.d4 d6, White has a big centre and more space. Black's plan is t
 
 ### Main lines
 
-- [Modern Variation](/openings/alekhine-defense-modern-variation) 4.Nf3: the most common line, in which White accepts a modest space advantage and expects to keep it.
+- [Modern Variation](/openings/alekhine-defense-modern-variation) 4.Nf3: the most common line in master games, in which White accepts a modest space advantage and expects to keep it.
 - [Four Pawns Attack](/openings/alekhine-defense-four-pawns-attack) 4.c4 Nb6 5.f4: White's most ambitious try, building an imposing pawn centre that Black must attack vigorously.
 - [Exchange Variation](/openings/alekhine-defense-exchange-variation) 5.exd6: less ambitious, with a modest space advantage for White.
 - [Two Pawns Attack](/openings/alekhine-defense-two-pawns-attack) 3.c4 Nb6 4.c5: ambitious but strategically questionable.

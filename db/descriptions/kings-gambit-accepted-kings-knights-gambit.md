@@ -10,7 +10,7 @@ Black has two main approaches. One is to hold on to the extra pawn with ...g5, s
 - [3...d6](/openings/kings-gambit-accepted-fischer-defense), the Fischer Defense, was advocated by Bobby Fischer after Boris Spassky beat him in a Kieseritzky Gambit at Mar del Plata in 1960.
 - [3...h6](/openings/kings-gambit-accepted-becker-defense), the Becker Defense, builds the pawn chain h6, g5, f4 while avoiding the Kieseritzky.
 - [3...d5](/openings/kings-gambit-accepted-modern-defense), the Modern Defense, gives the pawn back for piece play. Its main line is the [Abbazia Defense](/openings/kings-gambit-accepted-abbazia-defense), 4.exd5 Nf6.
-- [3...Be7](/openings/kings-gambit-accepted-cunningham-defense), the Cunningham Defense, and [3...Nf6](/openings/kings-gambit-accepted-schallopp-defense), the Schallopp Defense, are the other named replies.
+- [3...Be7](/openings/kings-gambit-accepted-cunningham-defense), the Cunningham Defense, and [3...Nf6](/openings/kings-gambit-accepted-schallopp-defense), the Schallopp Defense, are two more named replies.
 
 ### The numbers
 

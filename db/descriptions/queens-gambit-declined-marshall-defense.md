@@ -1,4 +1,4 @@
-The Marshall Defense (1.d4 d5 2.c4 Nf6) is a rare and fairly dubious way of declining the [Queen's Gambit](/openings/queens-gambit). Black develops the knight at once instead of supporting d5 with ...e6 or ...c6, and invites White to take on d5.
+The Marshall Defense (1.d4 d5 2.c4 Nf6) is a fairly dubious way, rare among masters, of declining the [Queen's Gambit](/openings/queens-gambit). Black develops the knight at once instead of supporting d5 with ...e6 or ...c6, and invites White to take on d5.
 
 ### Origins
 
@@ -12,7 +12,7 @@ Black hopes to recapture on d5 with the knight and develop quickly. The problem 
 
 - 3.cxd5 Nxd5:
   - 4.e4, a common continuation, though White may be playing e4 too early; after 4...Nf6 White can play 5.e5, 5.f3 or 5.Nc3;
-  - 4.Nf3!, controlling e5 and preparing e4 without allowing ...e5. After 4...Bf5 White gets a large advantage with 5.Qb3.
+  - 4.Nf3!, controlling e5 and preparing e4 without allowing ...e5. After 4...Bf5 the usual recommendation is 5.Qb3, though the engine gives White only a small edge.
 - 3.cxd5 c6 4.dxc6 Nxc6, the [Tan Gambit](/openings/queens-gambit-declined-marshall-defense-tan-gambit): Black usually follows with ...e5 and an exchange of queens, but White keeps a small advantage in the queenless middlegame.
 - 3.cxd5 g6, a tricky try to transpose to the [Grünfeld Defense](/openings/grunfeld-defense) if White plays 4.Nc3; after 4.Qa4+ Black cannot regain the pawn and lacks compensation.
 - 3.Nc3 ignores the provocation and usually transposes to the [Queen's Gambit Declined](/openings/queens-gambit-declined) (3...e6), the [Slav](/openings/slav-defense) (3...c6), the [Queen's Gambit Accepted](/openings/queens-gambit-accepted) (3...dxc4) or the Grünfeld (3...g6).
@@ -25,8 +25,8 @@ Black hopes to recapture on d5 with the knight and develop quickly. The problem 
 
 **Weaknesses**
 
-- In the main lines after 3.cxd5 White keeps an advantage, large after 3...Nxd5 4.Nf3 Bf5 5.Qb3.
-- Its own inventor abandoned it, and experienced players no longer use it.
+- In the main lines after 3.cxd5 White keeps an advantage.
+- Frank Marshall himself gave it up, and experienced players no longer use it.
 
 ### Who should play it
 

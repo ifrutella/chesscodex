@@ -1,4 +1,4 @@
-The Richter-Rauzer Variation, also called the Richter–Rauzer Attack, is White's most common reply to the [Classical Variation](/openings/sicilian-defense-classical-variation) of the [Sicilian Defense](/openings/sicilian-defense): 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 Nc6 6.Bg5. Its ECO codes are B60–B69.
+The Richter-Rauzer Variation, also called the Richter–Rauzer Attack, is White's most common reply in master games to the [Classical Variation](/openings/sicilian-defense-classical-variation) of the [Sicilian Defense](/openings/sicilian-defense): 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 Nc6 6.Bg5. Its ECO codes are B60–B69.
 
 ### Origins
 

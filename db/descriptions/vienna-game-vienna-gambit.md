@@ -1,4 +1,4 @@
-The Vienna Gambit is 1.e4 e5 2.Nc3 Nf6 3.f4, the classical reply to the [Falkbeer Variation](/openings/vienna-game-falkbeer-variation) of the [Vienna Game](/openings/vienna-game). White offers the f-pawn, and Black usually declines it and strikes back in the centre with 3...d5.
+The Vienna Gambit is 1.e4 e5 2.Nc3 Nf6 3.f4, the classical reply to the [Falkbeer Variation](/openings/vienna-game-falkbeer-variation) of the [Vienna Game](/openings/vienna-game). White offers the f-pawn, and in master games Black usually declines it and strikes back in the centre with 3...d5.
 
 ### The name
 
@@ -6,7 +6,7 @@ Traditionally the term "Vienna Gambit" applies to 3.f4 after 2...Nc6, which this
 
 ### The idea
 
-Black should not accept the gambit. After 3...exf4 4.e5 the knight has to go back to g8; 4...Qe7 is even weaker, because 5.Qe2 forces 5...Ng8 anyway. Black usually plays 3...d5 instead, an idea similar to the [Falkbeer Countergambit](/openings/kings-gambit-declined-falkbeer-countergambit) of the King's Gambit. The classical main line continues 4.fxe5 Nxe4 and reaches a sharp position.
+Black should not accept the gambit. After 3...exf4 4.e5 the knight has to go back to g8; 4...Qe7 is even weaker, because 5.Qe2 forces 5...Ng8 anyway. Masters almost always play 3...d5 instead, an idea similar to the [Falkbeer Countergambit](/openings/kings-gambit-declined-falkbeer-countergambit) of the King's Gambit. The classical main line continues 4.fxe5 Nxe4 and reaches a sharp position.
 
 Anthony Santasiere and Weaver W. Adams, among others, advocated the gambit. Raymond Keene wrote that it is considered too risky at grandmaster level.
 
