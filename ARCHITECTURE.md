@@ -34,6 +34,9 @@ built from `public/css/NN-*.css` in file-name order), chessground CSS and a
 modulepreload of the board modules only when `$needsBoard` is set, and the
 `Cache-Control: public, s-maxage=600` header for anonymous GETs, and a
 `CDN-Cache-Control` that Cloudflare follows in its place.
+Templates escape with `e()` (`lib/strings.php`); the JSON-LD of every page is
+put together by `JsonLd`; the row of links on the ranking pages is
+`templates/partials/ranking_nav.php`.
 
 Assets carry `?v=<md5 of the file>` (`asset()` in `lib/strings.php`), so the web server can
 serve `*.js|css|wasm|png|…` as `immutable` for 30 days. esbuild (`tools/build.mjs`,
@@ -53,6 +56,9 @@ aliases, moves numbered), `OpeningSearch` (by moves, position and name),
 `OpeningLists` (the browse indexes) and `CuratedLists` (the homepage's
 picks). `Opening` keeps every old method name as
 a pass-through to them, so pages, tools and tests call `Opening::…` as before.
+Two more parts have a class of their own: `Sitemap` (the index and its parts)
+and `OgImage` (the share cards and board diagrams; `og.php` keeps the address
+check, the cache and the headers).
 
 ## Data flow for /openings/<slug>
 
@@ -95,7 +101,11 @@ The opening page is the most complex template. Order of operations:
 
 3. **public/app.js** mounts chessground on the board, replays the PGN move-by-move
    to populate the move list (one `<li>` per full move), and fires the stats
-   fetch when the printed numbers are missing or old.
+   fetch when the printed numbers are missing or old. The file only starts the
+   parts, each a module in `public/opening-page/`: `board`, `stats`, `share`,
+   `repertoire`, `suggest-form`, `recent`, `toast`. What several pages use is
+   in `public/lib/`: `helpers.js`, `board.js` (legal moves for chessground),
+   `clipboard.js` and `store.js` (localStorage).
 
 Every page also loads **public/site.js** (deferred): the name search with
 suggestions (`templates/partials/name_search.php`, on the home page, /search
