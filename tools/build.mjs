@@ -44,10 +44,11 @@ await build({
     plugins: [{
         name: 'versioned-vendor',
         setup(b) {
-            b.onResolve({ filter: /^\.\.\/vendor\// }, (args) => ({
-                path: `${args.path}?v=${version(`${vendor}/${args.path.slice('../vendor/'.length)}`)}`,
-                external: true,
-            }));
+            // Relative to the built file in public/, whatever folder the import is in.
+            b.onResolve({ filter: /^(\.\.\/)+vendor\// }, (args) => {
+                const file = args.path.replace(/^.*vendor\//, '');
+                return { path: `../vendor/${file}?v=${version(`${vendor}/${file}`)}`, external: true };
+            });
         },
     }],
 });
