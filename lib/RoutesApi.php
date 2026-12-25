@@ -8,6 +8,11 @@ declare(strict_types=1);
  */
 trait RoutesApi
 {
+    private static function jsonError(int $status, string $message): void
+    {
+        http_response_code($status);
+        echo json_encode(['error' => $message]);
+    }
 
     public static function apiSearch(): void
     {
@@ -19,8 +24,7 @@ trait RoutesApi
         $name = (string) ($_GET['name'] ?? '');
         if ($name !== '') {
             if (mb_strlen($name) > 100) {
-                http_response_code(400);
-                echo json_encode(['error' => 'Query too long']);
+                self::jsonError(400, 'Query too long');
                 return;
             }
             // Ten suggestions and how many names match in all: /search?q= lists the rest.
@@ -43,8 +47,7 @@ trait RoutesApi
         if ($fen !== '') {
             // The longest legal FEN is under 100 characters.
             if (strlen($fen) > 100 || !preg_match('#^[a-zA-Z0-9/]+ [wb] [-KQkq]+ [-a-h0-9]+( \d+ \d+)?$#', $fen)) {
-                http_response_code(400);
-                echo json_encode(['error' => 'Invalid FEN parameter']);
+                self::jsonError(400, 'Invalid FEN parameter');
                 return;
             }
             $matches = Opening::searchByFen($fen);
@@ -65,8 +68,7 @@ trait RoutesApi
 
         $moves = (string) ($_GET['moves'] ?? '');
         if ($moves !== '' && !preg_match('#^[A-Za-z0-9 =\-]{1,512}$#', $moves)) {
-            http_response_code(400);
-            echo json_encode(['error' => 'Invalid moves parameter']);
+            self::jsonError(400, 'Invalid moves parameter');
             return;
         }
         $canon = chess_codex_canonicalize_pgn($moves);
@@ -105,17 +107,15 @@ trait RoutesApi
         $id  = (int) ($_GET['id'] ?? 0);
         $uci = $id > 0 ? Opening::uciById($id) : null;
         if ($uci === null) {
-            http_response_code(400);
-            echo json_encode(['error' => 'Unknown opening']);
+            self::jsonError(400, 'Unknown opening');
             return;
         }
         $stats = StatsCache::getOrFetch($uci);
 
         if (isset($stats['error'])) {
-            http_response_code(503);
             header('Cache-Control: no-store');
             if (!empty($stats['busy'])) header('Retry-After: ' . (int) ($stats['retry_after'] ?? 2));
-            echo json_encode(['error' => $stats['error']]);
+            self::jsonError(503, (string) $stats['error']);
             return;
         }
         header('Cache-Control: public, max-age=300');
@@ -130,9 +130,8 @@ trait RoutesApi
         $page = filter_var($_GET['page'] ?? '', FILTER_VALIDATE_INT);
         $puzzles = is_int($band) && is_int($page) ? Puzzles::page($band, $page) : null;
         if ($puzzles === null) {
-            http_response_code(404);
             header('Cache-Control: no-store');
-            echo json_encode(['error' => 'No such page of puzzles']);
+            self::jsonError(404, 'No such page of puzzles');
             return;
         }
         // A page changes only when the puzzles are loaded again.
@@ -170,14 +169,12 @@ trait RoutesApi
         header('Cache-Control: public, max-age=3600');
         $iid = (int) $id;
         if ($iid <= 0) {
-            http_response_code(400);
-            echo json_encode(['error' => 'Bad id']);
+            self::jsonError(400, 'Bad id');
             return;
         }
         $parentRow = Opening::findById($iid);
         if ($parentRow === null) {
-            http_response_code(404);
-            echo json_encode(['error' => 'Unknown opening']);
+            self::jsonError(404, 'Unknown opening');
             return;
         }
         $rows = Opening::descendants($iid);
@@ -211,20 +208,17 @@ trait RoutesApi
         header('Cache-Control: no-store');
 
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
-            http_response_code(405);
-            echo json_encode(['error' => 'POST only']);
+            self::jsonError(405, 'POST only');
             return;
         }
         // Only the site's own form: browsers mark a post from another site, so a
         // hidden form elsewhere can't fill the queue from its visitors' IPs.
         if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin') !== 'same-origin') {
-            http_response_code(403);
-            echo json_encode(['error' => 'Please use the form on the opening page.']);
+            self::jsonError(403, 'Please use the form on the opening page.');
             return;
         }
         if (Submissions::pendingSince(date('Y-m-d H:i:s', time() - 86400)) >= Submissions::DAILY_CAP) {
-            http_response_code(429);
-            echo json_encode(['error' => 'Too many suggestions today. Please try again tomorrow.']);
+            self::jsonError(429, 'Too many suggestions today. Please try again tomorrow.');
             return;
         }
 
@@ -240,50 +234,16 @@ trait RoutesApi
             echo json_encode(['ok' => true]);
             return;
         }
-        if ($openingId <= 0) {
-            http_response_code(400);
-            echo json_encode(['error' => 'Missing opening reference.']);
+        $problem = self::suggestionProblem($openingId, $markdown, $email, $isReport);
+        if ($problem !== null) {
+            self::jsonError(400, $problem);
             return;
         }
-        // Validate the opening actually exists — otherwise INSERT fails on the
-        // FK and the user sees a generic 500. Cheap lookup by primary key.
-        if (Opening::findById($openingId) === null) {
-            http_response_code(400);
-            echo json_encode(['error' => 'Unknown opening.']);
+        // Last: the form's widget gives one token per send.
+        $problem = self::turnstileProblem();
+        if ($problem !== null) {
+            self::jsonError(403, $problem);
             return;
-        }
-        $minLength = $isReport ? 10 : 30;
-        if ($markdown === '' || mb_strlen($markdown) < $minLength) {
-            http_response_code(400);
-            echo json_encode(['error' => ($isReport ? 'Please say a little more' : 'Description is too short')
-                . " (minimum $minLength characters)."]);
-            return;
-        }
-        if (mb_strlen($markdown) > 5000) {
-            http_response_code(400);
-            echo json_encode(['error' => 'Description is too long (maximum 5000 characters).']);
-            return;
-        }
-        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            http_response_code(400);
-            echo json_encode(['error' => 'Email address looks invalid.']);
-            return;
-        }
-        // Cloudflare Turnstile, last: the form's widget gives one token per send.
-        $turnstile = Turnstile::config();
-        if ($turnstile !== null) {
-            $token = (string) ($_POST[Turnstile::FIELD] ?? '');
-            $why = Turnstile::verify($turnstile, $token, $_SERVER['REMOTE_ADDR'] ?? null);
-            if ($why !== null) {
-                error_log('Suggestion refused by Turnstile (' . ($_SERVER['REMOTE_ADDR'] ?? '?') . '): ' . $why);
-                http_response_code(403);
-                echo json_encode(['error' => match (true) {
-                    $token === ''         => 'Please complete the anti-spam check above the Send button.',
-                    $why === 'unreachable' => 'The anti-spam check could not be completed. Please try again in a minute.',
-                    default               => 'The anti-spam check failed. Please try again.',
-                }]);
-                return;
-            }
         }
 
         try {
@@ -297,8 +257,39 @@ trait RoutesApi
             echo json_encode(['ok' => true, 'id' => $id]);
         } catch (Throwable $e) {
             error_log('Submission failed: ' . $e->getMessage());
-            http_response_code(500);
-            echo json_encode(['error' => 'Could not save your submission. Please try again later.']);
+            self::jsonError(500, 'Could not save your submission. Please try again later.');
         }
+    }
+
+    /** What is wrong with the fields of a suggestion, in words for the visitor; null when nothing is. */
+    private static function suggestionProblem(int $openingId, string $markdown, string $email, bool $isReport): ?string
+    {
+        if ($openingId <= 0) return 'Missing opening reference.';
+        // Validate the opening actually exists — otherwise INSERT fails on the
+        // FK and the user sees a generic 500. Cheap lookup by primary key.
+        if (Opening::findById($openingId) === null) return 'Unknown opening.';
+        $minLength = $isReport ? 10 : 30;
+        if (mb_strlen($markdown) < $minLength) {
+            return ($isReport ? 'Please say a little more' : 'Description is too short') . " (minimum $minLength characters).";
+        }
+        if (mb_strlen($markdown) > 5000) return 'Description is too long (maximum 5000 characters).';
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) return 'Email address looks invalid.';
+        return null;
+    }
+
+    /** Why Cloudflare Turnstile refuses the request, in words for the visitor; null when it passes or is off. */
+    private static function turnstileProblem(): ?string
+    {
+        $turnstile = Turnstile::config();
+        if ($turnstile === null) return null;
+        $token = (string) ($_POST[Turnstile::FIELD] ?? '');
+        $why = Turnstile::verify($turnstile, $token, $_SERVER['REMOTE_ADDR'] ?? null);
+        if ($why === null) return null;
+        error_log('Suggestion refused by Turnstile (' . ($_SERVER['REMOTE_ADDR'] ?? '?') . '): ' . $why);
+        return match (true) {
+            $token === ''          => 'Please complete the anti-spam check above the Send button.',
+            $why === 'unreachable' => 'The anti-spam check could not be completed. Please try again in a minute.',
+            default                => 'The anti-spam check failed. Please try again.',
+        };
     }
 }

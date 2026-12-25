@@ -43,98 +43,20 @@ class OpeningPage
         // numbers are over a week old — same markup as its renderStats().
         $stats      = StatsCache::cached(Opening::uci($o));
         $statsTotal = $stats ? $stats['white'] + $stats['black'] + $stats['draws'] : 0;
-        $pct        = static fn (int $n, int $of): string => number_format($of > 0 ? $n * 100 / $of : 0, 1, '.', '');
         $barLabel   = static fn (string $w, string $d, string $b): string => "White $w%, Draw $d%, Black $b%";
-        [$wPct, $dPct, $bPct] = [$pct($stats['white'] ?? 0, $statsTotal), $pct($stats['draws'] ?? 0, $statsTotal), $pct($stats['black'] ?? 0, $statsTotal)];
-        $statsRows  = [];
-        foreach ($stats['top_moves'] ?? [] as $m) {
-            $mt = (int) $m['white'] + (int) $m['black'] + (int) $m['draws'];
-            if ($mt > 0) $statsRows[] = [$m['san'], $mt, $pct((int) $m['white'], $mt), $pct((int) $m['draws'], $mt), $pct((int) $m['black'], $mt)];
-        }
+        [$wPct, $dPct, $bPct] = [self::pct($stats['white'] ?? 0, $statsTotal), self::pct($stats['draws'] ?? 0, $statsTotal), self::pct($stats['black'] ?? 0, $statsTotal)];
 
-        // Moves from here that reach a named line — the variations one move on, and
-        // the lines a move transposes into — for the statistics table: SAN => link.
         $trans     = Opening::transpositions((int) $o['id']);
-        $nextLines = [];
-        foreach ($children as $c) {
-            if ((int) $c['move_count'] !== $plies + 1) continue;
-            $short = self::shortName((string) $c['name'], (string) $o['name']);
-            // A line under this very name but another ECO code is told apart by the
-            // code, after the last part of the name: "Sicilian Defense (B27)".
-            if ($short === (string) $o['name']) {
-                $parts = preg_split('/[:,] /', $short) ?: [$short];
-                $short = (string) $c['eco'] !== (string) $o['eco'] ? end($parts) . ' (' . $c['eco'] . ')' : 'same name';
-            }
-            $nextLines[self::lastSan((string) $c['pgn_moves'])] ??= [
-                'name' => $short,
-                'url'  => $baseUrl . '/openings/' . $c['slug'],
-            ];
-        }
-        foreach ($trans['to'] as [$t, $san]) {
-            $nextLines[(string) $san] ??= ['name' => (string) $t['name'], 'url' => $baseUrl . '/openings/' . $t['slug']];
-        }
-        foreach ($nextLines as $san => $line) {
-            if ($line['name'] === 'same name') unset($nextLines[$san]);
-        }
-
-        // Breadcrumb. Lichess files one name at several depths ("Sicilian
-        // Defense" is 1…c5, 2. Nf3, 2…d6 and more), so each name appears once, as
-        // its shortest line, and loses the part the name before it already said:
-        // "Sicilian Defense › Modern Variations › Main Line › Najdorf Variation".
-        $crumbs    = [];
-        $crumbSeen = [];
-        $prevName  = null;
-        foreach ($ancestors as $a) {
-            $name = (string) $a['name'];
-            if (isset($crumbSeen[$name])) continue;
-            $crumbSeen[$name] = true;
-            $crumbs[] = [$a, self::crumb($name, $prevName)];
-            $prevName = $name;
-        }
-        $currentCrumb = self::crumb((string) $o['name'], $prevName);
-        if (isset($crumbSeen[(string) $o['name']]) && $parent) {
-            // Same name as a line above it: the moves tell it apart.
-            $currentCrumb .= ' (' . Opening::movesFrom((string) $o['pgn_moves'], (int) $parent['move_count']) . ')';
-        }
+        $nextLines = self::nextLines($o, $children, $trans['to'], $baseUrl);
+        [$crumbs, $currentCrumb] = self::crumbs($o, $parent, $ancestors);
 
         $lead = !empty($o['description']) ? Opening::leadSentence((string) $o['description']) : null;
         [$descBody, $sourcesMd] = self::splitSources((string) ($o['description'] ?? ''));
         [$renderedDesc, $toc] = $descBody !== '' ? self::descriptionHtml($descBody) : ['', []];
 
-        // How the side to move answers the line, from the same Lichess numbers:
-        // the reply that scores best, the most played one and the lowest of the
-        // main ones (Replies), headed the way people search: "How to play against
-        // the London System". Where that would be wrong — a line that shares its
-        // name, or one whose name is the side to move's own (King's Indian
-        // Defense, after 3. Nc3) — it names the last move instead.
-        $eval         = EngineEval::forFen((string) ($o['fen'] ?? ''));
-        $whiteToMove  = $plies % 2 === 0;
-        $mainReplies  = $statsTotal > 0 ? Replies::main($stats['top_moves'], $statsTotal, $whiteToMove) : [];
-        $answersTitle = $answersHtml = null;
-        if ($mainReplies) {
-            $answersTitle = $lineTail === '' && Opening::nameSide((string) $o['name'], $plies) !== ($whiteToMove ? 'white' : 'black')
-                ? 'How to play against ' . Opening::article((string) $o['name']) . $o['name']
-                : 'How to answer ' . $lastMoveText;
-            $lineOf = static fn (string $san): ?array => isset($nextLines[$san]) && !preg_match('/ \([A-E]\d\d\)$/', $nextLines[$san]['name'])
-                ? [$nextLines[$san]['name'], $nextLines[$san]['url']]
-                : null;
-            $answersHtml = Replies::html($mainReplies, $whiteToMove, (intdiv($plies, 2) + 1) . ($whiteToMove ? '. ' : '…'), $lineOf,
-                !empty($eval['pv']) ? (string) $eval['pv'][0] : null);
-        }
-
-        // How often the line is played year by year: its share of the games, from
-        // the explorer's history (YearStats, fetched for the most-played lines).
-        // A line that shares its name is "this line", as in the answers above.
-        $years = YearStats::forOpening((int) $o['id']);
-        $yearsSentence = $years ? YearStats::sentence($years,
-            $lineTail === '' ? ucfirst(Opening::article((string) $o['name']) . $o['name']) : 'This line') : null;
-        $yearsLast = $yearsChart = null;
-        $yearsUntil = '';   // the last month of a year not yet over
-        if ($yearsSentence !== null) {
-            $yearsLast  = max(array_keys($years));
-            $yearsChart = TrendChart::years($years, 'Line chart: share of games by year, ' . YearStats::FIRST_YEAR . ' to ' . $yearsLast . '. The numbers are in the table below.');
-            if ($years[$yearsLast]['months'] < 12) $yearsUntil = date('F', (int) mktime(0, 0, 0, $years[$yearsLast]['months'], 1));
-        }
+        $eval = EngineEval::forFen((string) ($o['fen'] ?? ''));
+        [$answersTitle, $answersHtml] = self::answers($o, $lineTail, $lastMoveText, $stats, $statsTotal, $nextLines, $eval);
+        [$yearsSentence, $yearsChart, $yearsLast, $yearsUntil] = self::years($o, $lineTail);
 
         $canonical   = $siteUrl . $baseUrl . '/openings/' . $o['slug'];
         $description = self::metaDescription($o, $lineTail, $lead, $children, $stats, $statsTotal, [$wPct, $dPct, $bPct], $eval);
@@ -180,11 +102,11 @@ class OpeningPage
             'ownSide'            => $plies % 2 === 1 ? 'white' : 'black',
             'stats'              => $stats,
             'statsTotal'         => $statsTotal,
-            'statsRows'          => $statsRows,
+            'statsRows'          => self::statsRows($stats['top_moves'] ?? []),
             'wPct'               => $wPct,
             'dPct'               => $dPct,
             'bPct'               => $bPct,
-            'pct'                => $pct,
+            'pct'                => self::pct(...),
             'barLabel'           => $barLabel,
             'trans'              => $trans,
             'nextLines'          => $nextLines,
@@ -194,7 +116,7 @@ class OpeningPage
             'sourcesHtml'        => $sourcesMd !== '' ? self::descriptionHtml($sourcesMd)[0] : '',
             'answersTitle'       => $answersTitle,
             'answersHtml'        => $answersHtml,
-            'whiteToMove'        => $whiteToMove,
+            'whiteToMove'        => $plies % 2 === 0,
             'yearsSentence'      => $yearsSentence,
             'yearsChart'         => $yearsChart,
             'yearsLast'          => $yearsLast,
@@ -206,6 +128,146 @@ class OpeningPage
             'description'        => $description,
             'jsonLd'             => self::jsonLd($o, $parent, $title, $aliases, $description, $canonical, $siteUrl . $diagramUrl, $ecoGroupLabel, $baseUrl, $siteUrl, $cachedAt),
         ];
+    }
+
+    /** A share in percent with one decimal, as printed: "52.3". */
+    private static function pct(int $n, int $of): string
+    {
+        return number_format($of > 0 ? $n * 100 / $of : 0, 1, '.', '');
+    }
+
+    /**
+     * The rows of the statistics table.
+     *
+     * @param list<array<string, mixed>> $moves
+     * @return list<array{string, int, string, string, string}> move, games, White, draw, Black in percent
+     */
+    private static function statsRows(array $moves): array
+    {
+        $rows = [];
+        foreach ($moves as $m) {
+            $games = (int) $m['white'] + (int) $m['black'] + (int) $m['draws'];
+            if ($games > 0) $rows[] = [(string) $m['san'], $games, self::pct((int) $m['white'], $games), self::pct((int) $m['draws'], $games), self::pct((int) $m['black'], $games)];
+        }
+        return $rows;
+    }
+
+    /**
+     * Moves from here that reach a named line — the variations one move on, and
+     * the lines a move transposes into — for the statistics table: SAN => link.
+     *
+     * @param array<string, mixed>       $o
+     * @param list<array<string, mixed>> $children
+     * @param list<array{0: array<string, mixed>, 1: string}> $transposed  Opening::transpositions()['to']
+     * @return array<string, array{name: string, url: string}>
+     */
+    private static function nextLines(array $o, array $children, array $transposed, string $baseUrl): array
+    {
+        $nextLines = [];
+        foreach ($children as $c) {
+            if ((int) $c['move_count'] !== (int) $o['move_count'] + 1) continue;
+            $short = self::shortName((string) $c['name'], (string) $o['name']);
+            // A line under this very name but another ECO code is told apart by the
+            // code, after the last part of the name: "Sicilian Defense (B27)".
+            if ($short === (string) $o['name']) {
+                $parts = preg_split('/[:,] /', $short) ?: [$short];
+                $short = (string) $c['eco'] !== (string) $o['eco'] ? end($parts) . ' (' . $c['eco'] . ')' : 'same name';
+            }
+            $nextLines[self::lastSan((string) $c['pgn_moves'])] ??= [
+                'name' => $short,
+                'url'  => $baseUrl . '/openings/' . $c['slug'],
+            ];
+        }
+        foreach ($transposed as [$t, $san]) {
+            $nextLines[(string) $san] ??= ['name' => (string) $t['name'], 'url' => $baseUrl . '/openings/' . $t['slug']];
+        }
+        foreach ($nextLines as $san => $line) {
+            if ($line['name'] === 'same name') unset($nextLines[$san]);
+        }
+        return $nextLines;
+    }
+
+    /**
+     * The breadcrumb: the lines above this one as [row, name to show], and this
+     * line's own name. Lichess files one name at several depths ("Sicilian
+     * Defense" is 1…c5, 2. Nf3, 2…d6 and more), so each name appears once, as
+     * its shortest line, and loses the part the name before it already said:
+     * "Sicilian Defense › Modern Variations › Main Line › Najdorf Variation".
+     *
+     * @param array<string, mixed>       $o
+     * @param array<string, mixed>|null  $parent
+     * @param list<array<string, mixed>> $ancestors
+     * @return array{list<array{array<string, mixed>, string}>, string}
+     */
+    private static function crumbs(array $o, ?array $parent, array $ancestors): array
+    {
+        $crumbs    = [];
+        $crumbSeen = [];
+        $prevName  = null;
+        foreach ($ancestors as $a) {
+            $name = (string) $a['name'];
+            if (isset($crumbSeen[$name])) continue;
+            $crumbSeen[$name] = true;
+            $crumbs[] = [$a, self::crumb($name, $prevName)];
+            $prevName = $name;
+        }
+        $currentCrumb = self::crumb((string) $o['name'], $prevName);
+        if (isset($crumbSeen[(string) $o['name']]) && $parent) {
+            // Same name as a line above it: the moves tell it apart.
+            $currentCrumb .= ' (' . Opening::movesFrom((string) $o['pgn_moves'], (int) $parent['move_count']) . ')';
+        }
+        return [$crumbs, $currentCrumb];
+    }
+
+    /**
+     * How the side to move answers the line, from the same Lichess numbers:
+     * the reply that scores best, the most played one and the lowest of the
+     * main ones (Replies), headed the way people search: "How to play against
+     * the London System". Where that would be wrong — a line that shares its
+     * name, or one whose name is the side to move's own (King's Indian
+     * Defense, after 3. Nc3) — it names the last move instead.
+     *
+     * @param array<string, mixed>      $o
+     * @param array<string, mixed>|null $stats
+     * @param array<string, array{name: string, url: string}> $nextLines
+     * @param array<string, mixed>|null $eval
+     * @return array{?string, ?string} title, HTML
+     */
+    private static function answers(array $o, string $lineTail, string $lastMoveText, ?array $stats, int $statsTotal, array $nextLines, ?array $eval): array
+    {
+        $plies = (int) $o['move_count'];
+        $whiteToMove = $plies % 2 === 0;
+        $mainReplies = $statsTotal > 0 ? Replies::main($stats['top_moves'] ?? [], $statsTotal, $whiteToMove) : [];
+        if (!$mainReplies) return [null, null];
+        $title = $lineTail === '' && Opening::nameSide((string) $o['name'], $plies) !== ($whiteToMove ? 'white' : 'black')
+            ? 'How to play against ' . Opening::article((string) $o['name']) . $o['name']
+            : 'How to answer ' . $lastMoveText;
+        $lineOf = static fn (string $san): ?array => isset($nextLines[$san]) && !preg_match('/ \([A-E]\d\d\)$/', $nextLines[$san]['name'])
+            ? [$nextLines[$san]['name'], $nextLines[$san]['url']]
+            : null;
+        $html = Replies::html($mainReplies, $whiteToMove, (intdiv($plies, 2) + 1) . ($whiteToMove ? '. ' : '…'), $lineOf,
+            !empty($eval['pv']) ? (string) $eval['pv'][0] : null);
+        return [$title, $html];
+    }
+
+    /**
+     * How often the line is played year by year: its share of the games, from
+     * the explorer's history (YearStats, fetched for the most-played lines).
+     * A line that shares its name is "this line", as in the answers above.
+     *
+     * @param array<string, mixed> $o
+     * @return array{?string, ?string, ?int, string} sentence, chart, last year, its last month when that year is not over
+     */
+    private static function years(array $o, string $lineTail): array
+    {
+        $years = YearStats::forOpening((int) $o['id']);
+        $sentence = $years ? YearStats::sentence($years,
+            $lineTail === '' ? ucfirst(Opening::article((string) $o['name']) . $o['name']) : 'This line') : null;
+        if ($sentence === null) return [null, null, null, ''];
+        $last  = max(array_keys($years));
+        $chart = TrendChart::years($years, 'Line chart: share of games by year, ' . YearStats::FIRST_YEAR . ' to ' . $last . '. The numbers are in the table below.');
+        $until = $years[$last]['months'] < 12 ? date('F', (int) mktime(0, 0, 0, $years[$last]['months'], 1)) : '';
+        return [$sentence, $chart, $last, $until];
     }
 
     /**
