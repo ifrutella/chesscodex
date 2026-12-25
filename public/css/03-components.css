@@ -550,12 +550,6 @@ html .cg-wrap coords.squares { text-transform: none; }
 }
 
 /* Name search */
-.search-by-name {
-    position: relative;
-    margin: var(--space-4) auto var(--space-3);
-    max-width: 560px;
-    text-align: left;
-}
 .search-by-name-results {
     position: absolute;
     z-index: 5;

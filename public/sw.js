@@ -21,7 +21,7 @@ const STATIC_PATTERN = /\/(?:vendor|public)\/.+\.(?:js|css|wasm|svg|woff2|woff|p
 
 // Per-cache entry caps. When exceeded, oldest entries are pruned. Prevents
 // the SW cache from growing unbounded for users who browse the whole
-// 3,690-opening catalogue over many sessions.
+// catalogue over many sessions.
 const MAX_STATIC = 200;
 const MAX_HTML   = 100;
 

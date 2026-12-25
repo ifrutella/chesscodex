@@ -27,7 +27,7 @@ final class Routes
         // unambiguously treat /openings as crawlable.
         // /play/ is NOT disallowed: its pages carry <meta robots noindex>,
         // which crawlers can only obey if they may fetch them — blocked, the
-        // 3,690 linked /play/ URLs could be indexed without content. /search
+        // linked /play/ URLs (one per opening) could be indexed without content. /search
         // (the opening identifier) is an ordinary indexable page.
         echo "User-agent: *\n";
         echo "Allow: /\n";

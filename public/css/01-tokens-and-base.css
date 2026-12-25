@@ -36,7 +36,6 @@
        rounded, small marks less so; the board and page sections have none. */
     --radius-sm: 3px;
     --radius: 6px;
-    --radius-lg: 8px;
     /* Spacing scale (8-base) */
     --space-1: 0.25rem;
     --space-2: 0.5rem;
@@ -46,11 +45,9 @@
     --space-6: 2rem;
     --space-8: 3rem;
     /* Elevation */
-    --shadow-sm: none;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     /* Ease-out for hover and press: more natural than the default ease. */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
     /* Win/draw/loss bars have an outline, so the white part shows on the light
        theme and the black part on the dark one. */
     --stats-outline: #b3a88f;
@@ -73,7 +70,6 @@
     --stats-w-edge: #9a917e;
     --stats-d: #6e6759;
     --stats-b: #0c0c0c;
-    --shadow-sm: none;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     --stats-outline: #5c6370;
 }

@@ -166,9 +166,7 @@
     margin: var(--space-3) 0;
 }
 .admin-flash-ok { background: #e6f4ea; color: #1e6f3a; border-left: 3px solid #2ea759; }
-.admin-flash-error { background: #fde7e7; color: #8a1f1f; border-left: 3px solid #b03030; }
 [data-theme="dark"] .admin-flash-ok { background: #1c2a22; color: #88dfa6; }
-[data-theme="dark"] .admin-flash-error { background: #2a1818; color: #f0a6a6; }
 .admin-diff {
     display: grid;
     grid-template-columns: 1fr 1fr;

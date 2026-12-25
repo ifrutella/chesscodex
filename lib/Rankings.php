@@ -43,7 +43,7 @@ final class Rankings
     /**
      * Every opening with cached results — id, slug, name, eco, pgn_moves,
      * move_count, games, white, draws, black, updated (Y-m-d of the numbers)
-     * — most-played first. It looks up all 3,690 lines, so the list is kept
+     * — most-played first. It looks up every line, so the list is kept
      * for six hours.
      *
      * @return list<array<string, mixed>>
@@ -163,7 +163,6 @@ final class Rankings
         return number_format($n);
     }
 
-    /** Keeps the first row of each name — the most-played one, as all() is sorted. */
     /**
      * Where Stockfish and practice part ways among the 100 most-played gambits
      * (rows('gambits')), scored for the side that plays the gambit:
@@ -398,6 +397,8 @@ final class Rankings
     }
 
     /**
+     * Keeps the first row of each name — the most-played one, as all() is sorted.
+     *
      * @param array<array<string, mixed>> $rows
      * @return list<array<string, mixed>>
      */

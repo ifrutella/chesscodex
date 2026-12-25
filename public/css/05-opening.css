@@ -44,8 +44,7 @@
 }
 
 /* Actions, tools and share */
-.opening-share,
-.opening-tools {
+.opening-share {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
