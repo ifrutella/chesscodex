@@ -358,9 +358,9 @@ ob_start();
         </details>
         <?php endforeach; ?>
     </section>
-    <script type="module" src="<?= $baseEsc ?>/public/gambits.min.js?v=<?= @filemtime(__DIR__ . '/../public/gambits.min.js') ?: 1 ?>"></script>
+    <script type="module" src="<?= asset('/public/gambits.min.js') ?>"></script>
     <?php endif; ?>
-    <script type="module" src="<?= $baseEsc ?>/public/ranking.min.js?v=<?= @filemtime(__DIR__ . '/../public/ranking.min.js') ?: 1 ?>"></script>
+    <script type="module" src="<?= asset('/public/ranking.min.js') ?>"></script>
 </article>
 <?php
 $body        = ob_get_clean();

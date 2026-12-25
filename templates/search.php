@@ -170,7 +170,7 @@ $baseEsc = e($baseUrl);
     'openingPathFmt' => $baseUrl . '/openings/{slug}',
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR) ?>
 </script>
-<script type="module" src="<?= $baseEsc ?>/public/search.min.js?v=<?= @filemtime(__DIR__ . '/../public/search.min.js') ?: 1 ?>"></script>
+<script type="module" src="<?= asset('/public/search.min.js') ?>"></script>
 <?php
 $body = ob_get_clean();
 $needsBoard = true;

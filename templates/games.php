@@ -44,7 +44,7 @@ ob_start();
             New daily games start at midnight UTC.</p>
     </section>
 </article>
-<script type="module" src="<?= $baseEsc ?>/public/games.min.js?v=<?= @filemtime(__DIR__ . '/../public/games.min.js') ?: 1 ?>"></script>
+<script type="module" src="<?= asset('/public/games.min.js') ?>"></script>
 <?php
 $body        = ob_get_clean();
 $title       = 'Chess Games: Guess the Rating, Name the Opening, Puzzles';

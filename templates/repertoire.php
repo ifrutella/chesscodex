@@ -28,7 +28,7 @@ ob_start();
         </section>
     <?php endforeach; ?>
 </article>
-<script type="module" src="<?= $baseEsc ?>/public/repertoire.min.js?v=<?= @filemtime(__DIR__ . '/../public/repertoire.min.js') ?: 1 ?>"></script>
+<script type="module" src="<?= asset('/public/repertoire.min.js') ?>"></script>
 <?php
 $body        = ob_get_clean();
 $title       = 'My repertoire · Caissa Codex';

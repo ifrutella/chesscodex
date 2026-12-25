@@ -60,27 +60,6 @@ if (!headers_sent() && !isset($_COOKIE['codex_admin'])
         . ($daily || http_response_code() === 404 ? '' : ', stale-while-revalidate=86400'));
 }
 
-$projectRoot = realpath(__DIR__ . '/..');
-// Asset URL helper. Cache-bust uses a content hash (the first 8 hex of the
-// file's md5) so versioned URLs only change when content actually changes —
-// better than mtime, which flips on touch, git checkout or an upload of
-// unchanged files. Cached in-memory per request.
-$asset = static function (string $path) use ($baseEsc, $projectRoot): string {
-    static $cache = [];
-    if (isset($cache[$path])) return $cache[$path];
-    $abs = $projectRoot . $path;
-    $ver = '1';
-    if (is_file($abs)) {
-        // Hash the whole file: hashing only the first 64 KB kept the version
-        // unchanged for edits near the end of style.min.css (73 KB), so
-        // Cloudflare and browsers kept serving the stale "immutable" copy.
-        // md5, as tools/build.mjs versions the vendor imports in the modules.
-        $hash = @hash_file('md5', $abs);
-        $ver  = $hash !== false ? substr($hash, 0, 8) : (string) @filemtime($abs);
-    }
-    return $cache[$path] = $baseEsc . e($path) . '?v=' . $ver;
-};
-
 ?><!DOCTYPE html>
 <html lang="<?= e($locale) ?>">
 <head>
@@ -116,12 +95,12 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
     <meta name="twitter:description" content="<?= e($description) ?>">
     <meta name="twitter:image" content="<?= e($ogImg) ?>">
 
-    <link rel="icon" type="image/svg+xml" href="<?= $asset('/public/favicon.svg') ?>">
+    <link rel="icon" type="image/svg+xml" href="<?= asset('/public/favicon.svg') ?>">
     <?php /* Raster fallbacks: Google Search wants a multiple of 48 px, iOS needs PNG. */ ?>
-    <link rel="icon" type="image/png" sizes="192x192" href="<?= $asset('/public/icon-192.png') ?>">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= asset('/public/icon-192.png') ?>">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-    <link rel="apple-touch-icon" sizes="180x180" href="<?= $asset('/public/apple-touch-icon.png') ?>">
-    <link rel="manifest" href="<?= $asset('/public/manifest.webmanifest') ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= asset('/public/apple-touch-icon.png') ?>">
+    <link rel="manifest" href="<?= asset('/public/manifest.webmanifest') ?>">
 
     <meta name="author" content="<?= e(t('site.name')) ?>">
     <meta name="theme-color" content="#2a5d8f" media="(prefers-color-scheme: light)">
@@ -136,15 +115,15 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
          repeat visits. Page-specific entry (app.min.js / play.min.js / …)
          loads as usual via its <script type="module"> tag at the bottom. -->
     <?php if (!empty($needsBoard)): ?>
-    <link rel="modulepreload" href="<?= $asset('/vendor/chess.min.js') ?>">
-    <link rel="modulepreload" href="<?= $asset('/vendor/chessground.min.js') ?>">
+    <link rel="modulepreload" href="<?= asset('/vendor/chess.min.js') ?>">
+    <link rel="modulepreload" href="<?= asset('/vendor/chessground.min.js') ?>">
     <?php endif; ?>
 
     <?php /* Blocking on purpose: applies the saved theme before the first paint.
              An external file, not inline, so the CSP can forbid inline scripts. */ ?>
-    <script src="<?= $asset('/public/theme.min.js') ?>" data-base="<?= $baseEsc ?>"></script>
+    <script src="<?= asset('/public/theme.min.js') ?>" data-base="<?= $baseEsc ?>"></script>
     <?php /* Name search suggestions and the "/" shortcut, on every page. */ ?>
-    <script type="module" src="<?= $asset('/public/site.min.js') ?>" data-base="<?= $baseEsc ?>"></script>
+    <script type="module" src="<?= asset('/public/site.min.js') ?>" data-base="<?= $baseEsc ?>"></script>
     <?php /* Render-blocking on purpose: loading it async let the page paint
              half-styled and then reflow (PageSpeed CLS 0.72 on mobile). Being
              blocking, it made an inlined "critical CSS" block pointless: every
@@ -153,10 +132,10 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
              CSS instead of after it: arriving late, they reflowed text painted
              in the fallback (CLS up to 0.33). The build hashes their names. */ ?>
     <?php foreach (['source-serif-4', 'source-sans-3'] as $font):
-        foreach (glob($projectRoot . "/public/fonts/$font-latin-wght-normal-*.woff2") ?: [] as $file): ?>
+        foreach (glob(__DIR__ . "/../public/fonts/$font-latin-wght-normal-*.woff2") ?: [] as $file): ?>
     <link rel="preload" href="<?= $baseEsc ?>/public/fonts/<?= e(basename($file)) ?>" as="font" type="font/woff2" crossorigin>
     <?php endforeach; endforeach; ?>
-    <link rel="stylesheet" href="<?= $asset('/public/style.min.css') ?>">
+    <link rel="stylesheet" href="<?= asset('/public/style.min.css') ?>">
     <?php
     // Chessground board CSS — only loaded on pages that actually render a
     // board. Set $needsBoard = true in templates that mount Chessground
@@ -171,13 +150,13 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
     // Update them after any vendor/* file change.
     if (!empty($needsBoard)):
     ?>
-    <link rel="stylesheet" href="<?= $asset('/vendor/chessground.base.css') ?>"
+    <link rel="stylesheet" href="<?= asset('/vendor/chessground.base.css') ?>"
           integrity="sha384-xC640aoNTmtjZ0u134MQFxX+je+vedHUFNkXCvU7TQRU6ZJgXpTl8bUDKaIDraBz"
           crossorigin="anonymous">
-    <link rel="stylesheet" href="<?= $asset('/vendor/chessground.brown.css') ?>"
+    <link rel="stylesheet" href="<?= asset('/vendor/chessground.brown.css') ?>"
           integrity="sha384-FNiviQs+kF/vWoOm7Bi/QYTWBeQIH/DskHImXQ5g6zGjcJwj1eoUahVUSwYEXfH1"
           crossorigin="anonymous">
-    <link rel="stylesheet" href="<?= $asset('/vendor/chessground.cburnett.css') ?>"
+    <link rel="stylesheet" href="<?= asset('/vendor/chessground.cburnett.css') ?>"
           integrity="sha384-t0l6ORC8cGo8/GMWCsKb4kVgvWzfwkDU8W9CXOh6Ai8dvgfMdhWl5UYMddaI835A"
           crossorigin="anonymous">
     <?php endif; ?>

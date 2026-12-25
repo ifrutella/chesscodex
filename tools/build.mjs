@@ -7,7 +7,7 @@
 //   npm run build
 //
 // The board modules import ../vendor/*.js; those imports get ?v=<md5 of the
-// file>, the version $asset() in templates/layout.php gives the modulepreload
+// file>, the version asset() in lib/strings.php gives the modulepreload
 // links, so a page loads each module once and a changed vendor file gets a
 // new URL.
 import { build } from 'esbuild';

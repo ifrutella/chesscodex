@@ -35,7 +35,7 @@ modulepreload of the board modules only when `$needsBoard` is set, and the
 `Cache-Control: public, s-maxage=600` header for anonymous GETs, and a
 `CDN-Cache-Control` that Cloudflare follows in its place.
 
-Assets carry `?v=<md5 of the file>` (`$asset()` in the layout), so the web server can
+Assets carry `?v=<md5 of the file>` (`asset()` in `lib/strings.php`), so the web server can
 serve `*.js|css|wasm|png|…` as `immutable` for 30 days. esbuild (`tools/build.mjs`,
 `npm run build`) writes the `.min` files and gives the imports of vendor
 modules in them the same `?v=`, so a page loads chess.js / chessground once and

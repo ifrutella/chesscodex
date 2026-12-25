@@ -325,15 +325,15 @@ $baseEsc = e($baseUrl);
     <ul class="recent-strip-list" id="recent-strip-list"></ul>
 </aside>
 
-<script type="module" src="<?= $baseEsc ?>/public/opening.min.js?v=<?= @filemtime(__DIR__ . '/../public/opening.min.js') ?: 1 ?>"></script>
+<script type="module" src="<?= asset('/public/opening.min.js') ?>"></script>
 <?php if ($yearsSentence !== null): ?>
-<script type="module" src="<?= $baseEsc ?>/public/charts.min.js?v=<?= @filemtime(__DIR__ . '/../public/charts.min.js') ?: 1 ?>"></script>
+<script type="module" src="<?= asset('/public/charts.min.js') ?>"></script>
 <?php endif; ?>
 
 <script type="application/json" id="opening-data">
 <?= json_encode($island, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR) ?>
 </script>
-<script type="module" src="<?= $baseEsc ?>/public/app.min.js?v=<?= @filemtime(__DIR__ . '/../public/app.min.js') ?: 1 ?>"></script>
+<script type="module" src="<?= asset('/public/app.min.js') ?>"></script>
 <?php
 $body = ob_get_clean();
 $needsBoard = true;

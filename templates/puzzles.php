@@ -55,7 +55,7 @@ ob_start();
     </section>
 </article>
 <script type="application/json" id="pz-data"><?= json_encode($island, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) ?></script>
-<script type="module" src="<?= $baseEsc ?>/public/puzzles.min.js?v=<?= @filemtime(__DIR__ . '/../public/puzzles.min.js') ?: 1 ?>"></script>
+<script type="module" src="<?= asset('/public/puzzles.min.js') ?>"></script>
 <?php
 $body        = ob_get_clean();
 $needsBoard  = true;

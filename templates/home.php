@@ -66,7 +66,7 @@ $baseEsc  = e($baseUrl);
     <ul class="home-recent-list" id="home-recent-list"></ul>
 </section>
 <?php /* Not deferred: fills the section before the content below is painted. */ ?>
-<script src="<?= $baseEsc ?>/public/home.min.js?v=<?= @filemtime(__DIR__ . '/../public/home.min.js') ?: 1 ?>" data-base="<?= $baseEsc ?>"></script>
+<script src="<?= asset('/public/home.min.js') ?>" data-base="<?= $baseEsc ?>"></script>
 
 <?php /* The ECO classification as the five volumes it was printed in: each
          spine's height is its share of the lines, standing on one shelf. */
