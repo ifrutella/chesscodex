@@ -41,7 +41,7 @@ tar "${LOCAL_ONLY[@]}" --exclude=.git --exclude=.dev --exclude=deploy --exclude=
 # The PHP libraries as on the server: composer.lock without the development tools.
 composer install --no-dev --no-interaction --quiet --working-dir="$DEV"
 mkdir -p "$DEV/db/cache" "$DEV/db/og_cache" "$DEV/db/log"
-# og.php redraws a card older than its own ctime, but on Windows that is the
+# og.php redraws a card older than the ctime of lib/OgImage.php, but on Windows that is the
 # creation time, which an overwrite keeps: drop the drawn cards instead.
 rm -f "$DEV"/db/og_cache/*.png
 

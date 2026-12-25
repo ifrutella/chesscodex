@@ -18,7 +18,7 @@ class Opening
     /**
      * ?v= of every og.php URL (share cards and diagrams). Search engines and
      * social sites know the images by these URLs, so raise it only when the
-     * drawing itself changes, not for every edit of og.php.
+     * drawing itself changes, not for every edit of OgImage.php.
      */
     public const OG_VERSION = '2fbed566';
 

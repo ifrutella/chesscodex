@@ -44,7 +44,7 @@ final class PdoFetchAllReturnType implements DynamicMethodReturnTypeExtension
     }
 }
 
-// Every image in og.php comes from imagecreatetruecolor(), where allocation cannot fail.
+// Every image in OgImage.php comes from imagecreatetruecolor(), where allocation cannot fail.
 final class ImageColorAllocateReturnType implements DynamicFunctionReturnTypeExtension
 {
     public function isFunctionSupported(FunctionReflection $functionReflection): bool { return $functionReflection->getName() === 'imagecolorallocate'; }

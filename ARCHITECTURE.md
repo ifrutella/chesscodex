@@ -144,7 +144,7 @@ slow sequential CLI jobs on the server (the stats prewarm, fetch-levels, fetch-y
 | Static files | browser + CDN | 30 days, `immutable` | New `?v=<hash>` URL when the file changes |
 | Disk JSON cache | `db/cache/*.json` | 1–6 h | Expires; `Cache::forget($key)` |
 | Lichess stats | `codex_stats_cache` | refreshed by the stats prewarm on the server | `prewarm.php` |
-| OG cards / diagrams | `db/og_cache/*.png`, `*.webp` | 30 days, and whenever og.php changes | Delete the file |
+| OG cards / diagrams | `db/og_cache/*.png`, `*.webp` | 30 days, and whenever `lib/OgImage.php` changes | Delete the file |
 | Sitemap | `db/cache/sitemap/` | 24 h, and after an update of `lib/Sitemap.php` | Delete the folder after adding descriptions |
 | Service worker | the visitor's browser | per `CACHE_VERSION` | Versioned assets cache-first, pages network-first, `/api/*` and `/admin` never |
 
