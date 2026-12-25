@@ -3,11 +3,10 @@
 /** @var array  $gambits  Rankings::bestGambitsForBeginners(): 'white' => rows, 'black' => rows */
 /** @var string $baseUrl */
 /** @var string $siteUrl */
-$esc      = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc  = $esc($baseUrl);
+$baseEsc  = e($baseUrl);
 $minGames = Rankings::MIN_GAMES_AT_LEVEL['default'];
 $pct      = static fn (?float $x): string => $x === null ? '—' : number_format($x, 1) . '%';
-$lineUrl  = static fn (array $r): string => $baseEsc . $esc('/openings/' . $r['slug']);
+$lineUrl  = static fn (array $r): string => $baseEsc . e('/openings/' . $r['slug']);
 // First moves only: "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4…".
 $moves = static function (string $pgn): string {
     if (mb_strlen($pgn) <= 40) return $pgn;
@@ -23,16 +22,7 @@ ob_start();
         <p class="lede">Gambits ranked by how well they score for the side that plays them (wins plus half the
             draws) in rated Lichess games between players rated under 1400. Among the lines reached in at least
             <?= number_format($minGames) ?> such games; each gambit appears once, as its best-scoring line.</p>
-        <nav class="ranking-nav" aria-label="Other rankings">
-            <?php foreach (Rankings::LABELS as $path => $label): ?>
-                <?php if ($path === $page): ?>
-                    <strong aria-current="page"><?= $esc($label) ?></strong>
-                <?php else: ?>
-                    <a href="<?= $baseEsc . $esc('/' . $path) ?>"><?= $esc($label) ?></a>
-                <?php endif; ?>
-            <?php endforeach; ?>
-            <a href="<?= $baseEsc . $esc('/openings') ?>">All openings A–Z</a>
-        </nav>
+        <?php require __DIR__ . '/partials/ranking_nav.php'; ?>
     </header>
 
     <?php if (!$gambits['white'] && !$gambits['black']): ?>
@@ -41,8 +31,8 @@ ob_start();
         <p class="ranking-answer">
             <?php foreach (['white', 'black'] as $i => $side): $top = $gambits[$side][0] ?? null; if (!$top) continue; ?>
                 <?= $i === 0 ? 'Under 1400, the gambit that scores best for White is' : ($gambits['white'] ? 'for Black it is' : 'Under 1400, the gambit that scores best for Black is') ?>
-                <a href="<?= $lineUrl($top) ?>"><?= $esc($top['name']) ?></a>:
-                <?= $pct($top['low']) ?> in <?= $esc(Rankings::compact($top['games'])) ?> games<?= $i === 0 ? ';' : '.' ?>
+                <a href="<?= $lineUrl($top) ?>"><?= e($top['name']) ?></a>:
+                <?= $pct($top['low']) ?> in <?= e(Rankings::compact($top['games'])) ?> games<?= $i === 0 ? ';' : '.' ?>
             <?php endforeach; ?>
             A high score here says that players at this level often go wrong against the gambit, not that it is
             sound: the last two columns give the score at 2200 and up and Stockfish's verdict.
@@ -71,15 +61,15 @@ ob_start();
                         <td class="ranking-num"><?= $i + 1 ?></td>
                         <td class="ranking-name">
                             <a href="<?= $lineUrl($r) ?>">
-                                <span class="eco-tag"><?= $esc($r['eco']) ?></span>
-                                <span><?= $esc($r['name']) ?></span>
+                                <span class="eco-tag"><?= e($r['eco']) ?></span>
+                                <span><?= e($r['name']) ?></span>
                             </a>
                         </td>
-                        <td class="ranking-moves"><code><?= $esc($moves($r['pgn_moves'])) ?></code></td>
-                        <td class="ranking-num" data-unit="games"><?= $esc(Rankings::compact($r['games'])) ?></td>
+                        <td class="ranking-moves"><code><?= e($moves($r['pgn_moves'])) ?></code></td>
+                        <td class="ranking-num" data-unit="games"><?= e(Rankings::compact($r['games'])) ?></td>
                         <td class="ranking-num" data-label="Under 1400"><?= $pct($r['low']) ?></td>
                         <td class="ranking-num" data-label="2200+"><?= $pct($r['high']) ?></td>
-                        <td class="ranking-num" data-label="Stockfish"<?= $e ? ' title="' . $esc(EngineEval::verdict($e)) . '"' : '' ?>><?= $e ? $esc(EngineEval::scoreText($e)) : '—' ?></td>
+                        <td class="ranking-num" data-label="Stockfish"<?= $e ? ' title="' . e(EngineEval::verdict($e)) . '"' : '' ?>><?= $e ? e(EngineEval::scoreText($e)) : '—' ?></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
@@ -90,16 +80,16 @@ ob_start();
 
     <p class="ranking-method">
         Numbers: rated blitz, rapid and classical games on Lichess, fetched for the
-        <?= number_format(LevelStats::lineCount()) ?> most-played lines and last updated on <?= $esc(LevelStats::updated()) ?>. A line counts as a
+        <?= number_format(LevelStats::lineCount()) ?> most-played lines and last updated on <?= e(LevelStats::updated()) ?>. A line counts as a
         gambit when its name has "Gambit" or "Countergambit" in it, "… Gambit Declined" lines left out; it is
         scored for the side that offers the gambit. 2200+ is shown from 10,000 games. Stockfish 19 at depth 30,
         after the line's last move, in pawns from White's side.
     </p>
     <p class="ranking-method">
-        See also <a href="<?= $baseEsc . $esc('/gambits') ?>#all-gambits">all chess gambits A–Z</a>,
-        <a href="<?= $baseEsc . $esc('/gambits') ?>#stockfish-vs-practice">gambits that fade as the players get stronger</a>,
-        <a href="<?= $baseEsc . $esc('/best-openings-for-white/beginners') ?>">best openings for White for beginners</a> and
-        <a href="<?= $baseEsc . $esc('/best-openings-for-black/beginners') ?>">for Black</a>
+        See also <a href="<?= $baseEsc . e('/gambits') ?>#all-gambits">all chess gambits A–Z</a>,
+        <a href="<?= $baseEsc . e('/gambits') ?>#stockfish-vs-practice">gambits that fade as the players get stronger</a>,
+        <a href="<?= $baseEsc . e('/best-openings-for-white/beginners') ?>">best openings for White for beginners</a> and
+        <a href="<?= $baseEsc . e('/best-openings-for-black/beginners') ?>">for Black</a>
     </p>
 </article>
 <?php
@@ -109,33 +99,8 @@ $description = 'The gambits that score best for White and for Black among Liches
 $canonical   = $siteUrl . $baseUrl . '/' . $page;
 $noindex     = !$gambits['white'] && !$gambits['black'];
 $listed      = array_merge($gambits['white'], $gambits['black']);
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'       => 'CollectionPage',
-            'name'        => 'Best chess gambits for beginners',
-            'url'         => $canonical,
-            'description' => $description,
-            'inLanguage'  => 'en',
-            'mainEntity'  => [
-                '@type'           => 'ItemList',
-                'numberOfItems'   => count($listed),
-                'itemListElement' => array_map(static fn (int $i, array $r): array => [
-                    '@type'    => 'ListItem',
-                    'position' => $i + 1,
-                    'name'     => $r['name'],
-                    'url'      => $siteUrl . $baseUrl . '/openings/' . $r['slug'],
-                ], array_keys($listed), $listed),
-            ],
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Best chess gambits for beginners', 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::openingList($siteUrl . $baseUrl, 'Best chess gambits for beginners', $canonical, $description, $listed),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['Best chess gambits for beginners', $canonical]),
+);
 require __DIR__ . '/layout.php';

@@ -20,6 +20,12 @@ function t(string $key, array $replace = []): string
     return $s;
 }
 
+/** Text made safe to print in HTML, in an attribute too. */
+function e(mixed $s): string
+{
+    return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+}
+
 /**
  * The request's path exactly as sent, without the query string. Not
  * parse_url(): it reads "//x/admin" as host "x" and path "/admin", while

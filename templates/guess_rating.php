@@ -4,8 +4,7 @@
 /** @var int    $day    the day played */
 /** @var int    $today  today's number */
 /** @var list<array<string, mixed>> $games RatingGames::forDay($day) */
-$esc       = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc   = $esc($baseUrl);
+$baseEsc   = e($baseUrl);
 $canonical = $siteUrl . $baseUrl . '/games/guess-the-rating';
 $island = [
     'day'    => $day,
@@ -35,7 +34,7 @@ ob_start();
     <header class="play-header">
         <h1>Guess the rating</h1>
         <p class="parent-link">
-            Day <?= $day ?>, <?= $esc(Games::dateLabel($day)) ?>.
+            Day <?= $day ?>, <?= e(Games::dateLabel($day)) ?>.
             <?php if ($day > 1): ?><a href="<?= $baseEsc ?>/games/guess-the-rating?day=<?= $day - 1 ?>" rel="nofollow">The day before</a>,<?php endif; ?>
             <?php if ($day < $today): ?><a href="<?= $baseEsc ?>/games/guess-the-rating">today's games</a>,<?php endif; ?>
             <a href="<?= $baseEsc ?>/games">all games</a>
@@ -120,27 +119,8 @@ $title       = 'Guess the Elo: a Daily Chess Rating Game';
 $description = 'Five real Lichess games a day: watch the moves, guess the players\' rating and score points '
              . 'for getting close. Free, no account.';
 $noindex     = $day !== $today;
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'               => 'WebApplication',
-            'name'                => 'Guess the rating',
-            'url'                 => $canonical,
-            'description'         => $description,
-            'applicationCategory' => 'GameApplication',
-            'operatingSystem'     => 'Any',
-            'isAccessibleForFree' => true,
-            'inLanguage'          => 'en',
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Chess games', 'item' => $siteUrl . $baseUrl . '/games'],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => 'Guess the rating', 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::webApp('Guess the rating', $canonical, $description),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['Chess games', $siteUrl . $baseUrl . '/games'], ['Guess the rating', $canonical]),
+);
 require __DIR__ . '/layout.php';

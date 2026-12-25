@@ -5,8 +5,8 @@
 /** @var array  $counts */
 /** @var array  $filters       Search filters from $_GET */
 /** @var string|null $flash */
-$baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
-$csrf    = htmlspecialchars(Auth::csrfToken(), ENT_QUOTES, 'UTF-8');
+$baseEsc = e($baseUrl);
+$csrf    = e(Auth::csrfToken());
 ob_start();
 ?>
 <div class="admin-page">
@@ -24,7 +24,7 @@ ob_start();
     </header>
 
     <?php if (!empty($flash)): ?>
-        <p class="admin-flash admin-flash-ok"><?= htmlspecialchars($flash, ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="admin-flash admin-flash-ok"><?= e($flash) ?></p>
     <?php endif; ?>
 
     <p>Visits: <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" rel="noopener">Cloudflare Web Analytics</a>.</p>
@@ -37,8 +37,8 @@ ob_start();
                 <?php foreach (['pending', 'accepted', 'rejected', ''] as $s):
                     $label = $s === '' ? 'all' : $s;
                 ?>
-                    <option value="<?= htmlspecialchars($s, ENT_QUOTES, 'UTF-8') ?>"<?= ($filters['status'] ?? 'pending') === $s ? ' selected' : '' ?>>
-                        <?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?>
+                    <option value="<?= e($s) ?>"<?= ($filters['status'] ?? 'pending') === $s ? ' selected' : '' ?>>
+                        <?= e($label) ?>
                     </option>
                 <?php endforeach; ?>
             </select>
@@ -46,17 +46,17 @@ ob_start();
         <label>
             Opening
             <input type="search" name="opening_q" placeholder="name or slug…"
-                   value="<?= htmlspecialchars((string) ($filters['opening_q'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                   value="<?= e((string) ($filters['opening_q'] ?? '')) ?>">
         </label>
         <label>
             Author
             <input type="search" name="author_q" placeholder="name or email…"
-                   value="<?= htmlspecialchars((string) ($filters['author_q'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                   value="<?= e((string) ($filters['author_q'] ?? '')) ?>">
         </label>
         <label>
             Since
             <input type="date" name="since"
-                   value="<?= htmlspecialchars((string) ($filters['since'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                   value="<?= e((string) ($filters['since'] ?? '')) ?>">
         </label>
         <button type="submit">Filter</button>
         <a class="admin-filter-reset" href="<?= $baseEsc ?>/admin">Reset</a>
@@ -101,14 +101,14 @@ ob_start();
                             <input type="checkbox" name="ids[]" value="<?= (int) $s['id'] ?>"
                                    class="admin-bulk-check" aria-label="Select submission #<?= (int) $s['id'] ?>">
                         </td>
-                        <td><?= htmlspecialchars($s['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= e($s['created_at']) ?></td>
                         <td>
-                            <span class="eco-tag"><?= htmlspecialchars($s['eco'], ENT_QUOTES, 'UTF-8') ?></span>
-                            <?= htmlspecialchars($s['opening_name'], ENT_QUOTES, 'UTF-8') ?>
+                            <span class="eco-tag"><?= e($s['eco']) ?></span>
+                            <?= e($s['opening_name']) ?>
                         </td>
-                        <td><?= htmlspecialchars($s['author_name'] ?? '—', ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= e($s['author_name'] ?? '—') ?></td>
                         <td class="admin-preview">
-                            <?= htmlspecialchars(mb_substr($s['markdown'], 0, 120), ENT_QUOTES, 'UTF-8') ?><?php if (mb_strlen($s['markdown']) > 120) echo '…'; ?>
+                            <?= e(mb_substr($s['markdown'], 0, 120)) ?><?php if (mb_strlen($s['markdown']) > 120) echo '…'; ?>
                         </td>
                         <td><a class="admin-review-link" href="<?= $baseEsc ?>/admin/review/<?= (int) $s['id'] ?>">Review →</a></td>
                     </tr>

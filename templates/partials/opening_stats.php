@@ -25,20 +25,20 @@
         ?>
         <section class="opening-stats" id="opening-stats" aria-busy="<?= $stats ? 'false' : 'true' ?>" aria-live="polite"
                  data-stats="<?= $stats ? ($stats['fresh'] ? 'fresh' : 'stale') : 'none' ?>">
-            <h2><?= htmlspecialchars(t('opening.stats.title'), ENT_QUOTES, 'UTF-8') ?></h2>
+            <h2><?= e(t('opening.stats.title')) ?></h2>
             <?php if ($lastMoveText !== ''): /* app.js shows it while the board is away from the line's last position */ ?>
             <p class="stats-elsewhere" id="stats-elsewhere" hidden>These numbers are for the position after
-                <?= htmlspecialchars($lastMoveText, ENT_QUOTES, 'UTF-8') ?>, the line's last move.
-                <button type="button" id="stats-back">Back to <?= htmlspecialchars($lastMoveText, ENT_QUOTES, 'UTF-8') ?></button></p>
+                <?= e($lastMoveText) ?>, the line's last move.
+                <button type="button" id="stats-back">Back to <?= e($lastMoveText) ?></button></p>
             <?php endif; ?>
             <?php if ($stats && $statsTotal === 0): ?>
-                <p class="stats-status" data-state="empty"><?= htmlspecialchars(t('opening.stats.no_games'), ENT_QUOTES, 'UTF-8') ?></p>
+                <p class="stats-status" data-state="empty"><?= e(t('opening.stats.no_games')) ?></p>
             <?php elseif ($stats): ?>
                 <p class="stats-status" data-state="done" hidden></p>
             <?php else: ?>
-                <p class="stats-status" data-state="loading"><?= htmlspecialchars(t('opening.stats.loading'), ENT_QUOTES, 'UTF-8') ?></p>
+                <p class="stats-status" data-state="loading"><?= e(t('opening.stats.loading')) ?></p>
             <?php endif; ?>
-            <div class="stats-bar" role="img"<?= $statsTotal > 0 ? ' aria-label="' . htmlspecialchars($barLabel($wPct, $dPct, $bPct), ENT_QUOTES, 'UTF-8') . '" title="' . htmlspecialchars($barLabel($wPct, $dPct, $bPct), ENT_QUOTES, 'UTF-8') . '"' : ' hidden' ?>>
+            <div class="stats-bar" role="img"<?= $statsTotal > 0 ? ' aria-label="' . e($barLabel($wPct, $dPct, $bPct)) . '" title="' . e($barLabel($wPct, $dPct, $bPct)) . '"' : ' hidden' ?>>
                 <span class="stats-bar-w" style="width:<?= $wPct ?>%"></span>
                 <span class="stats-bar-d" style="width:<?= $dPct ?>%"></span>
                 <span class="stats-bar-b" style="width:<?= $bPct ?>%"></span>
@@ -53,17 +53,17 @@
                     $next = $nextLines[$san] ?? null; ?>
                     <tr>
                         <td class="stats-move">
-                            <button type="button" class="stats-move-btn" data-san="<?= htmlspecialchars((string) $san, ENT_QUOTES, 'UTF-8') ?>"
-                                    title="Show <?= htmlspecialchars($nextMoveNo . $san, ENT_QUOTES, 'UTF-8') ?> on the board"><?= htmlspecialchars($nextMoveNo . $san, ENT_QUOTES, 'UTF-8') ?></button>
-                            <?php if ($next): ?><a class="stats-move-line" href="<?= htmlspecialchars($next['url'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($next['name'], ENT_QUOTES, 'UTF-8') ?></a><?php endif; ?>
+                            <button type="button" class="stats-move-btn" data-san="<?= e($san) ?>"
+                                    title="Show <?= e($nextMoveNo . $san) ?> on the board"><?= e($nextMoveNo . $san) ?></button>
+                            <?php if ($next): ?><a class="stats-move-line" href="<?= e($next['url']) ?>"><?= e($next['name']) ?></a><?php endif; ?>
                         </td>
-                        <td><span class="n-long"><?= number_format($mt) ?></span><span class="n-short"><?= htmlspecialchars(Rankings::compact((int) $mt), ENT_QUOTES, 'UTF-8') ?></span></td>
-                        <td><div class="stats-bar inline" role="img" aria-label="<?= htmlspecialchars($barLabel($mw, $md, $mb), ENT_QUOTES, 'UTF-8') ?>" title="<?= htmlspecialchars($barLabel($mw, $md, $mb), ENT_QUOTES, 'UTF-8') ?>"><span class="stats-bar-w" style="width:<?= $mw ?>%"></span><span class="stats-bar-d" style="width:<?= $md ?>%"></span><span class="stats-bar-b" style="width:<?= $mb ?>%"></span></div>
+                        <td><span class="n-long"><?= number_format($mt) ?></span><span class="n-short"><?= e(Rankings::compact((int) $mt)) ?></span></td>
+                        <td><div class="stats-bar inline" role="img" aria-label="<?= e($barLabel($mw, $md, $mb)) ?>" title="<?= e($barLabel($mw, $md, $mb)) ?>"><span class="stats-bar-w" style="width:<?= $mw ?>%"></span><span class="stats-bar-d" style="width:<?= $md ?>%"></span><span class="stats-bar-b" style="width:<?= $mb ?>%"></span></div>
                             <span class="stats-pcts" aria-hidden="true"><?= $pctsText($mw, $md, $mb) ?></span></td>
                     </tr>
                 <?php endforeach; ?></tbody>
             </table>
-            <p class="stats-attribution"<?= $statsTotal > 0 ? '' : ' hidden' ?>><small><?= htmlspecialchars(t('opening.stats.attribution'), ENT_QUOTES, 'UTF-8') ?> <span class="stats-cached-at"><?= $stats !== null && $statsTotal > 0 ? htmlspecialchars($updated((string) $stats['cached_at']), ENT_QUOTES, 'UTF-8') : '' ?></span></small></p>
+            <p class="stats-attribution"<?= $statsTotal > 0 ? '' : ' hidden' ?>><small><?= e(t('opening.stats.attribution')) ?> <span class="stats-cached-at"><?= $stats !== null && $statsTotal > 0 ? e($updated((string) $stats['cached_at'])) : '' ?></span></small></p>
             <?php /* Stockfish's evaluation closes this column, so "By rating" sits right under the board. */ ?>
             <?php require __DIR__ . '/opening_eval.php'; ?>
         </section>

@@ -20,7 +20,6 @@ final class TrendChart
      */
     public static function years(array $years, string $label): string
     {
-        $esc  = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
         $list = array_keys($years);
         $n    = count($list);
         $shares = array_column($years, 'share');
@@ -58,9 +57,9 @@ final class TrendChart
         $h  = '<figure class="trend">';
         $h .= '<div class="trend-frame">';
         $h .= '<div class="trend-axis-y" aria-hidden="true">';
-        foreach ($ticks as [$pos, $text]) $h .= '<span style="bottom:' . $pos . '%">' . $esc($text) . '</span>';
+        foreach ($ticks as [$pos, $text]) $h .= '<span style="bottom:' . $pos . '%">' . e($text) . '</span>';
         $h .= '</div>';
-        $h .= '<div class="trend-plot" tabindex="0" role="img" aria-label="' . $esc($label) . '">';
+        $h .= '<div class="trend-plot" tabindex="0" role="img" aria-label="' . e($label) . '">';
         $h .= '<div class="trend-grid" aria-hidden="true">';
         foreach ($ticks as [$pos]) $h .= '<i style="bottom:' . $pos . '%"></i>';
         $h .= '</div>';
@@ -78,7 +77,7 @@ final class TrendChart
         foreach ($partial as $yr) $h .= '<span class="trend-dot is-partial" style="' . $at($yr) . '"></span>';
         foreach ($labelled as $yr) {
             $h .= '<span class="trend-value' . $edge($yr) . '" style="' . $at($yr) . '">'
-                . $esc(YearStats::percent($years[$yr]['share'])) . '</span>';
+                . e(YearStats::percent($years[$yr]['share'])) . '</span>';
         }
         $h .= '<span class="trend-cross" hidden></span><span class="trend-dot is-hover" hidden></span>';
         $h .= '</div>';
@@ -95,9 +94,9 @@ final class TrendChart
         foreach ($list as $yr) {
             $months = $years[$yr]['months'];
             $when   = $months < 12 ? $yr . ' (Jan' . ($months > 1 ? '–' . date('M', (int) mktime(0, 0, 0, $months, 1)) : '') . ')' : (string) $yr;
-            $h .= '<tr data-x="' . $x[$yr] . '" data-y="' . $y[$yr] . '"><th scope="row">' . $esc($when) . '</th>'
-                . '<td>' . $esc(YearStats::percent($years[$yr]['share'])) . '</td>'
-                . '<td>' . $esc(number_format($years[$yr]['games'])) . '</td></tr>';
+            $h .= '<tr data-x="' . $x[$yr] . '" data-y="' . $y[$yr] . '"><th scope="row">' . e($when) . '</th>'
+                . '<td>' . e(YearStats::percent($years[$yr]['share'])) . '</td>'
+                . '<td>' . e(number_format($years[$yr]['games'])) . '</td></tr>';
         }
         $h .= '</tbody></table></details>';
         return $h . '</figure>';

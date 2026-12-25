@@ -67,13 +67,12 @@ final class Replies
     {
         [$most, $best, $worst] = self::picks($main);
         [$side, $other] = $whiteToMove ? ['White', 'Black'] : ['Black', 'White'];
-        $h     = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
-        $move  = static fn (array $r): string => '<strong>' . $h($moveNo . $r['san']) . '</strong>';
+        $move  = static fn (array $r): string => '<strong>' . e($moveNo . $r['san']) . '</strong>';
         $pc    = static fn (float $p): string => number_format($p, 1) . '%';
         $games = static fn (array $r): string => Rankings::compact((int) $r['games']) . ' games';
 
         $line  = $lineOf($best['san']);
-        $named = $line ? ' (<a href="' . $h($line[1]) . '">' . $h($line[0]) . '</a>)' : '';
+        $named = $line ? ' (<a href="' . e($line[1]) . '">' . e($line[0]) . '</a>)' : '';
         $result = sprintf('%s, with %s winning %s and %s %s of %s', $pc($best['score']), $side, $pc($best['win']), $other, $pc($best['loss']), $games($best));
 
         if ($best['san'] === $most['san']) {
@@ -91,7 +90,7 @@ final class Replies
         if ($engineSan !== null && $engineSan !== '') {
             $text .= $engineSan === $best['san']
                 ? sprintf(' Stockfish\'s first choice is also %s.', $move($best))
-                : sprintf(' Stockfish\'s first choice is %s.', '<strong>' . $h($moveNo . $engineSan) . '</strong>');
+                : sprintf(' Stockfish\'s first choice is %s.', '<strong>' . e($moveNo . $engineSan) . '</strong>');
         }
         return $text;
     }

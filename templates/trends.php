@@ -3,26 +3,25 @@
 /** @var array  $trends  Rankings::trends() */
 /** @var string $baseUrl */
 /** @var string $siteUrl */
-$esc     = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc = $esc($baseUrl);
-$pct     = static fn (float $share): string => $esc(YearStats::percent($share));
+$baseEsc = e($baseUrl);
+$pct     = static fn (float $share): string => e(YearStats::percent($share));
 // To the opening page's own chart.
-$lineUrl = static fn (array $r): string => $baseEsc . $esc('/openings/' . $r['slug']) . '#opening-years-title';
-$lineA   = static fn (array $r): string => $esc(Opening::article($r['name'])) . '<a href="' . $lineUrl($r) . '">' . $esc($r['name']) . '</a>';
+$lineUrl = static fn (array $r): string => $baseEsc . e('/openings/' . $r['slug']) . '#opening-years-title';
+$lineA   = static fn (array $r): string => e(Opening::article($r['name'])) . '<a href="' . $lineUrl($r) . '">' . e($r['name']) . '</a>';
 // The moves too, where one name covers several positions (King's Pawn Game: 1. e4, and 1. e4 e5).
-$lineAM  = static fn (array $r): string => $lineA($r) . ' (<code>' . $esc($r['moves']) . '</code>)';
+$lineAM  = static fn (array $r): string => $lineA($r) . ' (<code>' . e($r['moves']) . '</code>)';
 $change  = static fn (array $r): string => YearStats::change($r['ratio']);
 ['from' => $from, 'to' => $to] = $trends;
 $ready = $to !== null && ($trends['rising'] || $trends['falling']);
-$table = static function (array $rows, string $caption) use ($esc, $pct, $lineUrl, $change, $from, $to): string {
-    $h = '<div class="ranking-table-wrap"><table class="ranking-table trends-table"><caption class="visually-hidden">' . $esc($caption) . '</caption>'
+$table = static function (array $rows, string $caption) use ($pct, $lineUrl, $change, $from, $to): string {
+    $h = '<div class="ranking-table-wrap"><table class="ranking-table trends-table"><caption class="visually-hidden">' . e($caption) . '</caption>'
        . '<thead><tr><th>Opening</th><th class="ranking-num">' . $from . '</th><th class="ranking-num">' . $to . '</th>'
        . '<th class="ranking-num">Change</th><th class="trends-spark" scope="col"><span class="visually-hidden">Share by year</span></th></tr></thead><tbody>';
     foreach ($rows as $r) {
-        $h .= '<tr><td class="ranking-name"><a href="' . $lineUrl($r) . '"><span class="eco-tag">' . $esc($r['eco']) . '</span> <span>' . $esc($r['name']) . '</span></a>'
-            . '<code class="trends-moves">' . $esc($r['moves']) . '</code></td>'
+        $h .= '<tr><td class="ranking-name"><a href="' . $lineUrl($r) . '"><span class="eco-tag">' . e($r['eco']) . '</span> <span>' . e($r['name']) . '</span></a>'
+            . '<code class="trends-moves">' . e($r['moves']) . '</code></td>'
             . '<td class="ranking-num">' . $pct($r['first']) . '</td><td class="ranking-num">' . $pct($r['last']) . '</td>'
-            . '<td class="ranking-num trends-change">' . $esc($change($r)) . '</td>'
+            . '<td class="ranking-num trends-change">' . e($change($r)) . '</td>'
             . '<td class="trends-spark">' . TrendChart::sparkline($r['years']) . '</td></tr>';
     }
     return $h . '</tbody></table></div>';
@@ -36,16 +35,7 @@ ob_start();
         <p class="lede">Which openings are played more and which less than<?= $ready ? ' in ' . $from : ' before' ?>: the share of
             rated Lichess games between players rated 1600 to 2500 that reach each of the <?= number_format($trends['lines']) ?>
             most played lines, year by year<?= $ready ? ' from ' . $from . ' to ' . $to : '' ?>.</p>
-        <nav class="ranking-nav" aria-label="Other rankings">
-            <?php foreach (Rankings::LABELS as $path => $label): ?>
-                <?php if ($path === $page): ?>
-                    <strong aria-current="page"><?= $esc($label) ?></strong>
-                <?php else: ?>
-                    <a href="<?= $baseEsc . $esc('/' . $path) ?>"><?= $esc($label) ?></a>
-                <?php endif; ?>
-            <?php endforeach; ?>
-            <a href="<?= $baseEsc . $esc('/openings') ?>">All openings A–Z</a>
-        </nav>
+        <?php require __DIR__ . '/partials/ranking_nav.php'; ?>
     </header>
 
     <?php if (!$ready): ?>
@@ -57,7 +47,7 @@ ob_start();
         <p class="ranking-answer">
             <?php if ($g): ?>The line that gained the most ground since <?= $from ?> is <?= $lineAM($g) ?>: <?= $pct($g['last']) ?>
                 of the games in <?= $to ?>, up from <?= $pct($g['first']) ?>.<?php endif; ?>
-            <?php if ($top): ?>The fastest risers: <?= implode(', ', array_map(static fn (array $r): string => $lineA($r) . ' (' . $esc($change($r)) . ')', $top)) ?>.<?php endif; ?>
+            <?php if ($top): ?>The fastest risers: <?= implode(', ', array_map(static fn (array $r): string => $lineA($r) . ' (' . e($change($r)) . ')', $top)) ?>.<?php endif; ?>
             <?php if ($l): ?>The biggest loss: <?= $lineAM($l) ?>, from <?= $pct($l['first']) ?> to <?= $pct($l['last']) ?>.<?php endif; ?>
         </p>
 
@@ -65,8 +55,8 @@ ob_start();
         <div class="trends-featured">
             <?php foreach ($featured as $f): $fy = YearStats::forOpening($f['id']); if (!$fy) continue; ?>
                 <section class="trends-chart">
-                    <h2 class="trends-chart-title"><a href="<?= $lineUrl($f) ?>"><?= $esc($f['name']) ?></a>
-                        <code class="trends-moves"><?= $esc($f['moves']) ?></code></h2>
+                    <h2 class="trends-chart-title"><a href="<?= $lineUrl($f) ?>"><?= e($f['name']) ?></a>
+                        <code class="trends-moves"><?= e($f['moves']) ?></code></h2>
                     <?= TrendChart::years($fy, 'Line chart: ' . Opening::article($f['name']) . $f['name'] . "'s share of games by year. The numbers are in the table below.") ?>
                 </section>
             <?php endforeach; ?>
@@ -101,10 +91,10 @@ ob_start();
         </p>
     <?php endif; ?>
     <p class="ranking-method">
-        See also <a href="<?= $baseEsc . $esc('/popular-openings') ?>">the most popular openings</a>,
-        <a href="<?= $baseEsc . $esc('/best-openings-for-white') ?>">best openings for White</a>,
-        <a href="<?= $baseEsc . $esc('/best-openings-for-black') ?>">for Black</a> and
-        <a href="<?= $baseEsc . $esc('/gambits') ?>">chess gambits</a>
+        See also <a href="<?= $baseEsc . e('/popular-openings') ?>">the most popular openings</a>,
+        <a href="<?= $baseEsc . e('/best-openings-for-white') ?>">best openings for White</a>,
+        <a href="<?= $baseEsc . e('/best-openings-for-black') ?>">for Black</a> and
+        <a href="<?= $baseEsc . e('/gambits') ?>">chess gambits</a>
     </p>
 </article>
 <?php if ($ready): ?>
@@ -119,33 +109,8 @@ $description = $ready && $trends['gained']
 $canonical   = $siteUrl . $baseUrl . '/' . $page;
 $noindex     = !$ready;
 $all         = array_merge($trends['rising'], $trends['falling']);
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'       => 'CollectionPage',
-            'name'        => 'Chess opening trends',
-            'url'         => $canonical,
-            'description' => $description,
-            'inLanguage'  => 'en',
-            'mainEntity'  => [
-                '@type'           => 'ItemList',
-                'numberOfItems'   => count($all),
-                'itemListElement' => array_map(static fn (int $i, array $r): array => [
-                    '@type'    => 'ListItem',
-                    'position' => $i + 1,
-                    'name'     => $r['name'],
-                    'url'      => $siteUrl . $baseUrl . '/openings/' . $r['slug'],
-                ], array_keys($all), $all),
-            ],
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Chess opening trends', 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::openingList($siteUrl . $baseUrl, 'Chess opening trends', $canonical, $description, $all),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['Chess opening trends', $canonical]),
+);
 require __DIR__ . '/layout.php';

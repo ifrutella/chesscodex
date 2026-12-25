@@ -8,7 +8,7 @@
 /** @var bool|null $noindex */
 /** @var array<string, mixed>|null $jsonLd */
 $title = $title ?? t('site.name');
-$baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
+$baseEsc = e($baseUrl);
 $description = $description ?? t('home.description', ['count' => number_format(array_sum(Opening::countsByGroup()))]);
 $canonical   = $canonical ?? null;
 $noindex     = !empty($noindex);
@@ -26,7 +26,6 @@ if (mb_strlen($description) > 160) {
     $description = preg_replace('/[\s,.;:·-]+$/u', '', $cut) . '…';
 }
 
-$esc = static fn ($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 
 // Admin-only quick link with pending-count badge (null = not logged in).
 // Anonymous visitors don't have a session cookie, so we skip both the
@@ -79,19 +78,19 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
         $hash = @hash_file('md5', $abs);
         $ver  = $hash !== false ? substr($hash, 0, 8) : (string) @filemtime($abs);
     }
-    return $cache[$path] = $baseEsc . htmlspecialchars($path, ENT_QUOTES, 'UTF-8') . '?v=' . $ver;
+    return $cache[$path] = $baseEsc . e($path) . '?v=' . $ver;
 };
 
 ?><!DOCTYPE html>
-<html lang="<?= $esc($locale) ?>">
+<html lang="<?= e($locale) ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $esc($title) ?></title>
-    <meta name="description" content="<?= $esc($description) ?>">
+    <title><?= e($title) ?></title>
+    <meta name="description" content="<?= e($description) ?>">
     <meta name="robots" content="<?= $noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1' ?>">
     <?php if ($canonical): ?>
-    <link rel="canonical" href="<?= $esc($canonical) ?>">
+    <link rel="canonical" href="<?= e($canonical) ?>">
     <?php endif; ?>
     <?php
     // Open Graph image: opening-specific slug if we're on an opening page, else
@@ -101,21 +100,21 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
     $ogSlug = isset($opening['slug']) ? (string) $opening['slug'] : '';
     $ogImg  = $siteUrl . $baseUrl . '/og.php?' . ($ogSlug !== '' ? 'slug=' . urlencode($ogSlug) . '&' : '') . 'v=' . Opening::OG_VERSION;
     ?>
-    <meta property="og:type" content="<?= $esc($ogType) ?>">
-    <meta property="og:site_name" content="<?= $esc(t('site.name')) ?>">
-    <meta property="og:title" content="<?= $esc($title) ?>">
-    <meta property="og:description" content="<?= $esc($description) ?>">
-    <meta property="og:image" content="<?= $esc($ogImg) ?>">
+    <meta property="og:type" content="<?= e($ogType) ?>">
+    <meta property="og:site_name" content="<?= e(t('site.name')) ?>">
+    <meta property="og:title" content="<?= e($title) ?>">
+    <meta property="og:description" content="<?= e($description) ?>">
+    <meta property="og:image" content="<?= e($ogImg) ?>">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="en_US">
     <?php if ($canonical): ?>
-    <meta property="og:url" content="<?= $esc($canonical) ?>">
+    <meta property="og:url" content="<?= e($canonical) ?>">
     <?php endif; ?>
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= $esc($title) ?>">
-    <meta name="twitter:description" content="<?= $esc($description) ?>">
-    <meta name="twitter:image" content="<?= $esc($ogImg) ?>">
+    <meta name="twitter:title" content="<?= e($title) ?>">
+    <meta name="twitter:description" content="<?= e($description) ?>">
+    <meta name="twitter:image" content="<?= e($ogImg) ?>">
 
     <link rel="icon" type="image/svg+xml" href="<?= $asset('/public/favicon.svg') ?>">
     <?php /* Raster fallbacks: Google Search wants a multiple of 48 px, iOS needs PNG. */ ?>
@@ -124,7 +123,7 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
     <link rel="apple-touch-icon" sizes="180x180" href="<?= $asset('/public/apple-touch-icon.png') ?>">
     <link rel="manifest" href="<?= $asset('/public/manifest.webmanifest') ?>">
 
-    <meta name="author" content="<?= $esc(t('site.name')) ?>">
+    <meta name="author" content="<?= e(t('site.name')) ?>">
     <meta name="theme-color" content="#2a5d8f" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
 
@@ -155,7 +154,7 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
              in the fallback (CLS up to 0.33). The build hashes their names. */ ?>
     <?php foreach (['source-serif-4', 'source-sans-3'] as $font):
         foreach (glob($projectRoot . "/public/fonts/$font-latin-wght-normal-*.woff2") ?: [] as $file): ?>
-    <link rel="preload" href="<?= $baseEsc ?>/public/fonts/<?= $esc(basename($file)) ?>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<?= $baseEsc ?>/public/fonts/<?= e(basename($file)) ?>" as="font" type="font/woff2" crossorigin>
     <?php endforeach; endforeach; ?>
     <link rel="stylesheet" href="<?= $asset('/public/style.min.css') ?>">
     <?php
@@ -194,9 +193,9 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
         <div class="site-header-inner">
-            <a class="brand" href="<?= $baseEsc . $esc('/') ?>">
+            <a class="brand" href="<?= $baseEsc . e('/') ?>">
                 <span class="brand-mark" aria-hidden="true">&#9816;</span>
-                <span class="brand-name"><?= $esc(t('site.name')) ?></span>
+                <span class="brand-name"><?= e(t('site.name')) ?></span>
             </a>
             <?php
             // Compute current path once for aria-current marking. Strip query +
@@ -216,18 +215,18 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
             };
             ?>
             <?php /* Phones: the search stays in the sticky row, and the menu below leaves it out. */ ?>
-            <a class="header-search" href="<?= $baseEsc . $esc('/search') ?>"<?= $navAria('/search') ?>><?= $esc(t('nav.search')) ?></a>
+            <a class="header-search" href="<?= $baseEsc . e('/search') ?>"<?= $navAria('/search') ?>><?= e(t('nav.search')) ?></a>
             <nav class="site-nav" aria-label="Main">
-                <a href="<?= $baseEsc . $esc('/openings') ?>"<?= $navAria('/openings') ?>>Openings</a>
-                <a class="nav-wide" href="<?= $baseEsc . $esc('/eco') ?>" title="Openings by ECO code"<?= $navAria('/eco') ?>>ECO</a>
-                <a href="<?= $baseEsc . $esc('/rankings') ?>"<?= $navAria('/rankings', '/best-openings-for-white', '/best-openings-for-black', '/popular-openings', '/gambits', '/best-gambits-for-beginners', '/how-to-play-against', '/opening-trends') ?>>Rankings</a>
-                <a class="nav-wide" href="<?= $baseEsc . $esc('/search') ?>" title="Press / on any page to search"<?= $navAria('/search') ?>>
-                    <?= $esc(t('nav.search')) ?>
+                <a href="<?= $baseEsc . e('/openings') ?>"<?= $navAria('/openings') ?>>Openings</a>
+                <a class="nav-wide" href="<?= $baseEsc . e('/eco') ?>" title="Openings by ECO code"<?= $navAria('/eco') ?>>ECO</a>
+                <a href="<?= $baseEsc . e('/rankings') ?>"<?= $navAria('/rankings', '/best-openings-for-white', '/best-openings-for-black', '/popular-openings', '/gambits', '/best-gambits-for-beginners', '/how-to-play-against', '/opening-trends') ?>>Rankings</a>
+                <a class="nav-wide" href="<?= $baseEsc . e('/search') ?>" title="Press / on any page to search"<?= $navAria('/search') ?>>
+                    <?= e(t('nav.search')) ?>
                     <kbd class="kbd-hint" aria-hidden="true">/</kbd>
                 </a>
-                <a class="nav-train" href="<?= $baseEsc . $esc('/train') ?>" title="Practice an opening's moves from memory"<?= $navAria('/train') ?>>Trainer</a>
-                <a href="<?= $baseEsc . $esc('/games') ?>" title="Daily chess games and puzzles"<?= $navAria('/games', '/puzzles') ?>>Games</a>
-                <a href="<?= $baseEsc . $esc('/repertoire') ?>" title="The lines you saved, to drill and download" rel="nofollow"<?= $navAria('/repertoire') ?>>Repertoire</a>
+                <a class="nav-train" href="<?= $baseEsc . e('/train') ?>" title="Practice an opening's moves from memory"<?= $navAria('/train') ?>>Trainer</a>
+                <a href="<?= $baseEsc . e('/games') ?>" title="Daily chess games and puzzles"<?= $navAria('/games', '/puzzles') ?>>Games</a>
+                <a href="<?= $baseEsc . e('/repertoire') ?>" title="The lines you saved, to drill and download" rel="nofollow"<?= $navAria('/repertoire') ?>>Repertoire</a>
                 <?php if ($adminPending !== null): ?>
                 <a class="admin-link" href="<?= $baseEsc ?>/admin">
                     Admin
@@ -237,8 +236,8 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
                 </a>
                 <?php endif; ?>
             </nav>
-            <button class="theme-toggle" type="button" aria-label="<?= $esc(t('nav.toggle_theme.dark')) ?>" id="theme-toggle"
-                    data-label-dark="<?= $esc(t('nav.toggle_theme.dark')) ?>" data-label-light="<?= $esc(t('nav.toggle_theme.light')) ?>">
+            <button class="theme-toggle" type="button" aria-label="<?= e(t('nav.toggle_theme.dark')) ?>" id="theme-toggle"
+                    data-label-dark="<?= e(t('nav.toggle_theme.dark')) ?>" data-label-light="<?= e(t('nav.toggle_theme.light')) ?>">
                 <span class="theme-icon-light" aria-hidden="true">&#9728;&#xFE0E;</span>
                 <span class="theme-icon-dark" aria-hidden="true">&#9790;&#xFE0E;</span>
             </button>
@@ -255,7 +254,7 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
          referenceable. `canonical` is set per-template; falls back to host. -->
     <?php if (!empty($canonical)): ?>
         <p class="print-only print-canonical">
-            <?= $esc($canonical) ?>
+            <?= e($canonical) ?>
         </p>
     <?php endif; ?>
     <footer class="site-footer">
@@ -267,16 +266,16 @@ $asset = static function (string $path) use ($baseEsc, $projectRoot): string {
         <?php if ($footerOpenings): ?>
         <nav class="footer-links" aria-label="Popular openings and rankings">
             <p><span class="footer-links-label">Popular openings:</span>
-                <?php foreach ($footerOpenings as $i => $fo): ?><?= $i > 0 ? ', ' : '' ?><a href="<?= $baseEsc . $esc('/openings/' . $fo['slug']) ?>"><?= $esc($fo['name']) ?></a><?php endforeach; ?>
+                <?php foreach ($footerOpenings as $i => $fo): ?><?= $i > 0 ? ', ' : '' ?><a href="<?= $baseEsc . e('/openings/' . $fo['slug']) ?>"><?= e($fo['name']) ?></a><?php endforeach; ?>
             </p>
             <p><span class="footer-links-label">Browse:</span>
-                <a href="<?= $baseEsc . $esc('/openings') ?>">All openings A–Z</a>,
-                <a href="<?= $baseEsc . $esc('/eco') ?>">ECO codes</a>,
-                <?php foreach (Rankings::LABELS as $fPath => $fLabel): ?><a href="<?= $baseEsc . $esc('/' . $fPath) ?>"><?= $esc($fLabel) ?></a>, <?php endforeach; ?>
-                <a href="<?= $baseEsc . $esc('/search') ?>">Opening identifier</a>,
-                <a href="<?= $baseEsc . $esc('/train') ?>">Opening trainer</a>,
-                <a href="<?= $baseEsc . $esc('/games') ?>">Daily chess games</a>,
-                <a href="<?= $baseEsc . $esc('/random') ?>" rel="nofollow">A random opening</a>
+                <a href="<?= $baseEsc . e('/openings') ?>">All openings A–Z</a>,
+                <a href="<?= $baseEsc . e('/eco') ?>">ECO codes</a>,
+                <?php foreach (Rankings::LABELS as $fPath => $fLabel): ?><a href="<?= $baseEsc . e('/' . $fPath) ?>"><?= e($fLabel) ?></a>, <?php endforeach; ?>
+                <a href="<?= $baseEsc . e('/search') ?>">Opening identifier</a>,
+                <a href="<?= $baseEsc . e('/train') ?>">Opening trainer</a>,
+                <a href="<?= $baseEsc . e('/games') ?>">Daily chess games</a>,
+                <a href="<?= $baseEsc . e('/random') ?>" rel="nofollow">A random opening</a>
             </p>
         </nav>
         <?php endif; ?>

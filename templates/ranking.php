@@ -4,8 +4,7 @@
 /** @var string|null $level  A LevelStats::LEVELS key, on the per-level best-for pages. */
 /** @var string $baseUrl */
 /** @var string $siteUrl */
-$esc     = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc = $esc($baseUrl);
+$baseEsc = e($baseUrl);
 $first   = $rows[0] ?? null;
 $side    = match ($page) {
     'best-openings-for-white' => 'white',
@@ -81,10 +80,10 @@ $evals = $page === 'gambits' ? EngineEval::forOpenings(array_column($rows, 'id')
 $trendFrom   = YearStats::FIRST_YEAR;
 $trendTo     = $page === 'popular-openings' ? YearStats::lastFullYear() : null;
 $trendShares = $trendTo !== null ? YearStats::allShares() : [];
-$trendCell   = static function (int $id) use ($trendShares, $trendFrom, $trendTo, $esc): string {
+$trendCell   = static function (int $id) use ($trendShares, $trendFrom, $trendTo): string {
     $y = $trendShares[$id] ?? [];
     if (($y[$trendFrom] ?? 0) <= 0 || ($y[$trendTo] ?? 0) <= 0) return '—';
-    return TrendChart::sparkline($y) . ' <span class="ranking-trend-change">' . $esc(YearStats::change($y[$trendTo] / $y[$trendFrom])) . '</span>';
+    return TrendChart::sparkline($y) . ' <span class="ranking-trend-change">' . e(YearStats::change($y[$trendTo] / $y[$trendFrom])) . '</span>';
 };
 // What the trend column sorts by: the share now over the share then, '' without both.
 $trendRatio  = static function (int $id) use ($trendShares, $trendFrom, $trendTo): string {
@@ -101,8 +100,8 @@ ob_start();
 ?>
 <article class="ranking-page">
     <header>
-        <h1><?= $esc($texts['h1']) ?></h1>
-        <p class="lede"><?= $esc($texts['lede']) ?></p>
+        <h1><?= e($texts['h1']) ?></h1>
+        <p class="lede"><?= e($texts['lede']) ?></p>
         <?php if (!empty($allGambits)): ?>
             <nav class="gambits-jump" aria-label="On this page">
                 <a href="#top-gambits">Top 100 by popularity</a>
@@ -112,16 +111,7 @@ ob_start();
                 <a href="#all-gambits">All <?= number_format(count($allGambits)) ?> gambits A–Z ↓</a>
             </nav>
         <?php endif; ?>
-        <nav class="ranking-nav" aria-label="Other rankings">
-            <?php foreach (Rankings::LABELS as $path => $label): ?>
-                <?php if ($path === $page): ?>
-                    <strong aria-current="page"><?= $esc($label) ?></strong>
-                <?php else: ?>
-                    <a href="<?= $baseEsc . $esc('/' . $path) ?>"><?= $esc($label) ?></a>
-                <?php endif; ?>
-            <?php endforeach; ?>
-            <a href="<?= $baseEsc . $esc('/openings') ?>">All openings A–Z</a>
-        </nav>
+        <?php require __DIR__ . '/partials/ranking_nav.php'; ?>
         <?php if ($side !== null):
             $base = '/best-openings-for-' . $side; ?>
             <nav class="ranking-nav ranking-levels" aria-label="Level">
@@ -129,9 +119,9 @@ ob_start();
                 <?php foreach (['' => 'All players, 1600–2500'] + array_map(static fn (array $l): string => $l['label'], LevelStats::LEVELS) as $key => $label):
                     $current = ($key === '' && $level === null) || $key === $level; ?>
                     <?php if ($current): ?>
-                        <strong aria-current="page"><?= $esc($label) ?></strong>
+                        <strong aria-current="page"><?= e($label) ?></strong>
                     <?php else: ?>
-                        <a href="<?= $baseEsc . $esc($base . ($key !== '' ? '/' . $key : '')) ?>"><?= $esc($label) ?></a>
+                        <a href="<?= $baseEsc . e($base . ($key !== '' ? '/' . $key : '')) ?>"><?= e($label) ?></a>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </nav>
@@ -144,8 +134,8 @@ ob_start();
     <?php
     // Best-for pages: the answer to "what's the best opening for White?" in a
     // sentence, from the ranking below.
-    $answerLink = static fn (array $r): string => '<a href="' . $baseEsc . $esc('/openings/' . $r['slug']) . '">'
-        . $esc($r['name']) . '</a>';
+    $answerLink = static fn (array $r): string => '<a href="' . $baseEsc . e('/openings/' . $r['slug']) . '">'
+        . e($r['name']) . '</a>';
     $scorePct = static fn (array $r): string => number_format($r['score'] * 100, 1) . '%';
     if ($side !== null && $rows):
         $where = match (true) {
@@ -156,7 +146,7 @@ ob_start();
         $next = array_slice($rows, 1, 2); ?>
         <p class="ranking-answer">
             <?= $where ?>, <?= $answerLink($rows[0]) ?> scores best for <?= ucfirst($side) ?>:
-            <?= $scorePct($rows[0]) ?> (wins plus half the draws) in <?= $esc(Rankings::compact($rows[0]['games'])) ?> games<?php
+            <?= $scorePct($rows[0]) ?> (wins plus half the draws) in <?= e(Rankings::compact($rows[0]['games'])) ?> games<?php
             if ($next): ?>, ahead of <?= implode(' and ', array_map(static fn (array $r): string =>
                 $answerLink($r) . ' (' . $scorePct($r) . ')', $next)) ?><?php endif; ?>.
         </p>
@@ -191,23 +181,23 @@ ob_start();
             ?>
                 <tr>
                     <td class="ranking-num"><?= $i + 1 ?></td>
-                    <td class="ranking-name" data-sort="<?= $esc($r['name']) ?>">
-                        <a href="<?= $baseEsc . $esc('/openings/' . $r['slug']) ?>">
-                            <span class="eco-tag"><?= $esc($r['eco']) ?></span>
-                            <span><?= $esc($r['name']) ?></span>
+                    <td class="ranking-name" data-sort="<?= e($r['name']) ?>">
+                        <a href="<?= $baseEsc . e('/openings/' . $r['slug']) ?>">
+                            <span class="eco-tag"><?= e($r['eco']) ?></span>
+                            <span><?= e($r['name']) ?></span>
                         </a>
                     </td>
-                    <td class="ranking-moves"><code><?= $esc($moves($r['pgn_moves'])) ?></code></td>
-                    <td class="ranking-num" data-unit="games" data-sort="<?= (int) $r['games'] ?>"><?= $esc(Rankings::compact($r['games'])) ?></td>
+                    <td class="ranking-moves"><code><?= e($moves($r['pgn_moves'])) ?></code></td>
+                    <td class="ranking-num" data-unit="games" data-sort="<?= (int) $r['games'] ?>"><?= e(Rankings::compact($r['games'])) ?></td>
                     <td data-sort="<?= round($w, 2) ?>">
                         <span class="ranking-result">
-                            <span class="stats-bar inline" role="img" aria-label="<?= $esc($label) ?>"><span class="stats-bar-w" style="width:<?= round($w, 1) ?>%"></span><span class="stats-bar-d" style="width:<?= round($d, 1) ?>%"></span><span class="stats-bar-b" style="width:<?= round($b, 1) ?>%"></span></span>
+                            <span class="stats-bar inline" role="img" aria-label="<?= e($label) ?>"><span class="stats-bar-w" style="width:<?= round($w, 1) ?>%"></span><span class="stats-bar-d" style="width:<?= round($d, 1) ?>%"></span><span class="stats-bar-b" style="width:<?= round($b, 1) ?>%"></span></span>
                             <span class="ranking-pcts"><?= round($w) ?> / <?= round($d) ?> / <?= round($b) ?></span>
                         </span>
                     </td>
                     <?php if ($side): ?><td class="ranking-num" data-label="Score" data-sort="<?= round($r['score'] * 100, 3) ?>"><?= number_format($r['score'] * 100, 1) ?>%</td><?php endif; ?>
                     <?php if ($evals): $e = $evals[(int) $r['id']] ?? null; ?>
-                        <td class="ranking-num" data-label="Stockfish" data-sort="<?= $e === null ? '' : ($e['mate'] !== null ? ($e['mate'] > 0 ? 100000 - $e['mate'] : -100000 - $e['mate']) : (int) $e['cp']) ?>"<?= $e ? ' title="' . $esc(EngineEval::verdict($e)) . '"' : '' ?>><?= $e ? $esc(EngineEval::scoreText($e)) : '—' ?></td>
+                        <td class="ranking-num" data-label="Stockfish" data-sort="<?= $e === null ? '' : ($e['mate'] !== null ? ($e['mate'] > 0 ? 100000 - $e['mate'] : -100000 - $e['mate']) : (int) $e['cp']) ?>"<?= $e ? ' title="' . e(EngineEval::verdict($e)) . '"' : '' ?>><?= $e ? e(EngineEval::scoreText($e)) : '—' ?></td>
                     <?php endif; ?>
                     <?php if ($trendShares): ?><td class="ranking-trend" data-label="<?= $trendFrom ?>–<?= $trendTo ?>" data-sort="<?= $trendRatio((int) $r['id']) ?>"><?= $trendCell((int) $r['id']) ?></td><?php endif; ?>
                 </tr>
@@ -223,14 +213,14 @@ ob_start();
         they are a week old.
         <?php elseif ($level === 'masters'): ?>
         Numbers: the Lichess masters database of over-the-board games between players rated 2200 and up,
-        fetched for the <?= number_format(LevelStats::lineCount()) ?> most-played lines and last updated on <?= $esc(LevelStats::updated()) ?>.
+        fetched for the <?= number_format(LevelStats::lineCount()) ?> most-played lines and last updated on <?= e(LevelStats::updated()) ?>.
         <?php else: ?>
-        Numbers: rated blitz, rapid and classical games on Lichess between players <?= $esc($levelWord[$level][1]) ?>,
-        fetched for the <?= number_format(LevelStats::lineCount()) ?> most-played lines and last updated on <?= $esc(LevelStats::updated()) ?>.
+        Numbers: rated blitz, rapid and classical games on Lichess between players <?= e($levelWord[$level][1]) ?>,
+        fetched for the <?= number_format(LevelStats::lineCount()) ?> most-played lines and last updated on <?= e(LevelStats::updated()) ?>.
         <?php endif; ?>
         Each name appears once, as its most-played line.<?php if ($trendShares): ?>
         <?= $trendFrom ?>–<?= $trendTo ?>: the line's share of the games each year and how it changed. See also
-        <a href="<?= $baseEsc . $esc('/opening-trends') ?>">the openings that rose and fell the most</a>.<?php endif; ?>
+        <a href="<?= $baseEsc . e('/opening-trends') ?>">the openings that rose and fell the most</a>.<?php endif; ?>
         <?php if ($page === 'gambits'): ?>
             A line counts as a gambit when its name has "Gambit" or "Countergambit" in it. Plain
             "… Gambit Declined" lines are left out, since nothing is sacrificed in them, but countergambits
@@ -265,7 +255,7 @@ ob_start();
         <ul>
             <?php foreach ($leaders as $key => [$label, $top]): ?>
             <li>
-                <a href="<?= $baseEsc . $esc('/' . $page . '/' . $key) ?>"><?= $esc($label) ?></a>:
+                <a href="<?= $baseEsc . e('/' . $page . '/' . $key) ?>"><?= e($label) ?></a>:
                 <?= $answerLink($top) ?>, <?= $scorePct($top) ?>
             </li>
             <?php endforeach; ?>
@@ -276,8 +266,8 @@ ob_start();
     <?php
     // Gambits: where the engine and the results part ways (Rankings::gambitInsights).
     $insights = $insights ?? ['dubious' => [], 'fading' => []];
-    $lineLink = static fn (array $r): string => '<a href="' . $baseEsc . $esc('/openings/' . $r['slug']) . '"><span class="eco-tag">'
-        . $esc($r['eco']) . '</span> <span>' . $esc($r['name']) . '</span></a>';
+    $lineLink = static fn (array $r): string => '<a href="' . $baseEsc . e('/openings/' . $r['slug']) . '"><span class="eco-tag">'
+        . e($r['eco']) . '</span> <span>' . e($r['name']) . '</span></a>';
     if ($insights['dubious'] || $insights['fading']): ?>
     <section class="gambits-numbers" id="stockfish-vs-practice">
         <h2 class="ranking-heading">Stockfish against practice</h2>
@@ -292,7 +282,7 @@ ob_start();
                 <?php foreach ($insights['dubious'] as $r): ?>
                     <tr>
                         <td class="ranking-name"><?= $lineLink($r) ?></td>
-                        <td class="ranking-num"><?= $esc(EngineEval::scoreText(['cp' => $r['cp'], 'mate' => null])) ?></td>
+                        <td class="ranking-num"><?= e(EngineEval::scoreText(['cp' => $r['cp'], 'mate' => null])) ?></td>
                         <td class="ranking-num"><?= ucfirst($r['side']) ?> <?= number_format($r['score'], 1) ?>%</td>
                     </tr>
                 <?php endforeach; ?>
@@ -342,13 +332,13 @@ ob_start();
         <p class="gambits-filter-empty" hidden>No gambit matches that name.</p>
         <nav class="openings-families gambits-families" id="gambits-contents" aria-label="Openings with gambits">
             <?php foreach ($byFamily as $family => $lines): ?>
-                <a href="#<?= $esc($familyId($family)) ?>"><?= $esc($family) ?> <span class="openings-jump-count"><?= count($lines) ?></span></a>
+                <a href="#<?= e($familyId($family)) ?>"><?= e($family) ?> <span class="openings-jump-count"><?= count($lines) ?></span></a>
             <?php endforeach; ?>
         </nav>
         <?php foreach ($byFamily as $family => $lines): ?>
         <?php /* Open in the markup; public/gambits.js folds the groups on a phone. */ ?>
-        <details class="openings-letter openings-family" id="<?= $esc($familyId($family)) ?>" open>
-            <summary><h3><?= $esc($family) ?> <span class="openings-letter-count"><?= count($lines) === 1 ? '1 line' : count($lines) . ' lines' ?></span></h3></summary>
+        <details class="openings-letter openings-family" id="<?= e($familyId($family)) ?>" open>
+            <summary><h3><?= e($family) ?> <span class="openings-letter-count"><?= count($lines) === 1 ? '1 line' : count($lines) . ' lines' ?></span></h3></summary>
             <a class="gambits-up" href="#gambits-contents">↑ Contents</a>
             <ul class="openings-letter-list">
                 <?php foreach ($lines as $g):
@@ -356,11 +346,11 @@ ob_start();
                     $label = $name === $family ? $family : ltrim(substr($name, strlen($family)), ':, ');
                 ?>
                     <li>
-                        <a href="<?= $baseEsc . $esc('/openings/' . $g['slug']) ?>" title="<?= $esc($name . ' (' . $g['eco'] . ')') ?>">
-                            <span class="eco-tag"><?= $esc($g['eco']) ?></span>
-                            <span class="openings-letter-name"><?= $esc($label) ?><?php if (($g['tail'] ?? '') !== ''): ?>
-                                <span class="openings-letter-tail"><?= $esc(Opening::keepNumbers((string) $g['tail'])) ?></span><?php endif; ?></span>
-                            <span class="openings-letter-plies"><?= $g['games'] > 0 ? $esc(Rankings::compact((int) $g['games'])) . ' games' : $esc(Opening::movesLabel((int) $g['move_count'])) ?></span>
+                        <a href="<?= $baseEsc . e('/openings/' . $g['slug']) ?>" title="<?= e($name . ' (' . $g['eco'] . ')') ?>">
+                            <span class="eco-tag"><?= e($g['eco']) ?></span>
+                            <span class="openings-letter-name"><?= e($label) ?><?php if (($g['tail'] ?? '') !== ''): ?>
+                                <span class="openings-letter-tail"><?= e(Opening::keepNumbers((string) $g['tail'])) ?></span><?php endif; ?></span>
+                            <span class="openings-letter-plies"><?= $g['games'] > 0 ? e(Rankings::compact((int) $g['games'])) . ' games' : e(Opening::movesLabel((int) $g['move_count'])) ?></span>
                         </a>
                     </li>
                 <?php endforeach; ?>
@@ -379,33 +369,8 @@ $description = $texts['desc'];
 $canonical   = $siteUrl . $baseUrl . '/' . $page . ($level !== null ? '/' . $level : '');
 // A level page stays out of the index until its numbers are in.
 $noindex     = $rows === [];
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'       => 'CollectionPage',
-            'name'        => $texts['h1'],
-            'url'         => $canonical,
-            'description' => $description,
-            'inLanguage'  => 'en',
-            'mainEntity'  => [
-                '@type'           => 'ItemList',
-                'numberOfItems'   => count($rows),
-                'itemListElement' => array_map(static fn (int $i, array $r): array => [
-                    '@type'    => 'ListItem',
-                    'position' => $i + 1,
-                    'name'     => $r['name'],
-                    'url'      => $siteUrl . $baseUrl . '/openings/' . $r['slug'],
-                ], array_keys($rows), $rows),
-            ],
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => $texts['h1'],   'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::openingList($siteUrl . $baseUrl, $texts['h1'], $canonical, $description, $rows),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, [$texts['h1'], $canonical]),
+);
 require __DIR__ . '/layout.php';

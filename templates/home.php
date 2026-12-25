@@ -11,18 +11,18 @@ ob_start();
 $total = 0;
 foreach ($groups as $g) $total += (int) $g['count'];
 $totalFmt = number_format($total);
-$baseEsc  = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
+$baseEsc  = e($baseUrl);
 ?>
 <?php /* The masthead opens with the job (find a line by name, moves or code)
          and the most characteristic thing in the subject: a position on the
          board, today's opening. */ ?>
 <section class="masthead">
     <div class="masthead-text">
-        <h1><?= htmlspecialchars(t('home.hero.h1'), ENT_QUOTES, 'UTF-8') ?></h1>
-        <p class="masthead-lede"><?= htmlspecialchars(t('home.hero.lede', ['count' => $totalFmt]), ENT_QUOTES, 'UTF-8') ?></p>
+        <h1><?= e(t('home.hero.h1')) ?></h1>
+        <p class="masthead-lede"><?= e(t('home.hero.lede', ['count' => $totalFmt])) ?></p>
         <?php /* The name search, with suggestions from site.js; without JavaScript
                  the form opens /search with the words filled in. */ ?>
-        <form class="masthead-search" action="<?= $baseEsc . htmlspecialchars('/search', ENT_QUOTES, 'UTF-8') ?>" method="get" role="search">
+        <form class="masthead-search" action="<?= $baseEsc . e('/search') ?>" method="get" role="search">
             <?php $nameSearchId = 'hero-search'; require __DIR__ . '/partials/name_search.php'; ?>
         </form>
         <?php /* Ways in besides the search, right under it (a directory's
@@ -36,21 +36,21 @@ $baseEsc  = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                 ['/games', 'Games and puzzles', 'daily games, unlimited puzzles'],
                 ['/play/italian-game', 'Play against Stockfish', 'start from the Italian Game'],
             ] as [$href, $label, $note]): ?>
-            <a href="<?= $baseEsc . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"<?= str_starts_with($href, '/play/') ? ' rel="nofollow"' : '' ?>>
-                <span class="masthead-browse-label"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></span>
-                <span class="masthead-browse-note"><?= htmlspecialchars($note, ENT_QUOTES, 'UTF-8') ?></span>
+            <a href="<?= $baseEsc . e($href) ?>"<?= str_starts_with($href, '/play/') ? ' rel="nofollow"' : '' ?>>
+                <span class="masthead-browse-label"><?= e($label) ?></span>
+                <span class="masthead-browse-note"><?= e($note) ?></span>
             </a>
             <?php endforeach; ?>
         </nav>
     </div>
     <?php if ($featured): ?>
-    <a class="masthead-board" href="<?= $baseEsc . htmlspecialchars('/openings/' . $featured['slug'], ENT_QUOTES, 'UTF-8') ?>">
-        <img src="<?= $baseEsc . htmlspecialchars(Opening::diagramPath((string) $featured['slug'], true), ENT_QUOTES, 'UTF-8') ?>"
-             width="720" height="720" alt="Chess diagram: <?= htmlspecialchars($featured['name'], ENT_QUOTES, 'UTF-8') ?>" decoding="async">
+    <a class="masthead-board" href="<?= $baseEsc . e('/openings/' . $featured['slug']) ?>">
+        <img src="<?= $baseEsc . e(Opening::diagramPath((string) $featured['slug'], true)) ?>"
+             width="720" height="720" alt="Chess diagram: <?= e($featured['name']) ?>" decoding="async">
         <span class="masthead-board-caption">
             <span class="masthead-board-label">Opening of the day, <?= date('F j') ?></span>
-            <span class="masthead-board-name"><?= htmlspecialchars($featured['name'], ENT_QUOTES, 'UTF-8') ?> <span class="eco-tag"><?= htmlspecialchars($featured['eco'], ENT_QUOTES, 'UTF-8') ?></span></span>
-            <span class="masthead-board-moves"><?= htmlspecialchars(Opening::keepNumbers(trim((string) ($featured['pgn_moves'] ?? ''))), ENT_QUOTES, 'UTF-8') ?></span>
+            <span class="masthead-board-name"><?= e($featured['name']) ?> <span class="eco-tag"><?= e($featured['eco']) ?></span></span>
+            <span class="masthead-board-moves"><?= e(Opening::keepNumbers(trim((string) ($featured['pgn_moves'] ?? '')))) ?></span>
         </span>
     </a>
     <?php endif; ?>
@@ -77,10 +77,10 @@ $maxGroup = max(array_map(static fn (array $g): int => (int) $g['count'], $group
     <?php foreach ($groups as $g):
         $href = $g['root_slug'] ? $baseUrl . '/openings/' . $g['root_slug'] : null; ?>
         <li style="--size: <?= round((int) $g['count'] / max(1, $maxGroup), 3) ?>">
-            <<?= $href ? 'a href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '"' : 'span' ?> class="shelf-volume">
-                <span class="shelf-letter"><?= htmlspecialchars($g['letter'], ENT_QUOTES, 'UTF-8') ?></span>
-                <span class="shelf-label"><?= htmlspecialchars($g['label'], ENT_QUOTES, 'UTF-8') ?></span>
-                <span class="shelf-count"><?= htmlspecialchars(t('home.card.openings', ['count' => number_format((int) $g['count'])]), ENT_QUOTES, 'UTF-8') ?></span>
+            <<?= $href ? 'a href="' . e($href) . '"' : 'span' ?> class="shelf-volume">
+                <span class="shelf-letter"><?= e($g['letter']) ?></span>
+                <span class="shelf-label"><?= e($g['label']) ?></span>
+                <span class="shelf-count"><?= e(t('home.card.openings', ['count' => number_format((int) $g['count'])])) ?></span>
             </<?= $href ? 'a' : 'span' ?>>
         </li>
     <?php endforeach; ?>
@@ -93,8 +93,8 @@ $renderStrip = static function (string $h2, string $lede, string $modifier, arra
     if (empty($rows)) return; ?>
     <section class="home-popular <?= $modifier ?>">
         <header class="home-popular-head">
-            <h2><?= htmlspecialchars($h2, ENT_QUOTES, 'UTF-8') ?></h2>
-            <p class="home-popular-lede"><?= htmlspecialchars($lede, ENT_QUOTES, 'UTF-8') ?></p>
+            <h2><?= e($h2) ?></h2>
+            <p class="home-popular-lede"><?= e($lede) ?></p>
         </header>
         <ul class="index-list">
             <?php foreach ($rows as $p):
@@ -102,16 +102,16 @@ $renderStrip = static function (string $h2, string $lede, string $modifier, arra
                 [$family, $rest] = $pos === false ? ['', (string) $p['name']]
                     : [substr((string) $p['name'], 0, $pos + 1), substr((string) $p['name'], $pos + 2)]; ?>
                 <li>
-                    <a href="<?= $baseEsc . htmlspecialchars('/openings/' . $p['slug'], ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="eco-tag"><?= htmlspecialchars($p['eco'], ENT_QUOTES, 'UTF-8') ?></span>
-                        <span class="index-name"><?php if ($family !== ''): ?><span class="index-family"><?= htmlspecialchars($family, ENT_QUOTES, 'UTF-8') ?></span> <?php endif; ?><?= htmlspecialchars($rest, ENT_QUOTES, 'UTF-8') ?></span>
+                    <a href="<?= $baseEsc . e('/openings/' . $p['slug']) ?>">
+                        <span class="eco-tag"><?= e($p['eco']) ?></span>
+                        <span class="index-name"><?php if ($family !== ''): ?><span class="index-family"><?= e($family) ?></span> <?php endif; ?><?= e($rest) ?></span>
                         <span class="index-leader" aria-hidden="true"></span>
-                        <span class="index-moves"><?= htmlspecialchars(Opening::keepNumbers(Opening::movesFrom((string) $p['pgn_moves'], 0)), ENT_QUOTES, 'UTF-8') ?></span>
+                        <span class="index-moves"><?= e(Opening::keepNumbers(Opening::movesFrom((string) $p['pgn_moves'], 0))) ?></span>
                     </a>
                 </li>
             <?php endforeach; ?>
         </ul>
-        <p class="home-popular-more"><a href="<?= $baseEsc . htmlspecialchars($moreUrl, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($moreText, ENT_QUOTES, 'UTF-8') ?></a></p>
+        <p class="home-popular-more"><a href="<?= $baseEsc . e($moreUrl) ?>"><?= e($moreText) ?></a></p>
     </section>
 <?php };
 
@@ -140,16 +140,15 @@ $fmPct = static function (float $share): string {
     return ($p >= 10 ? (string) round($p) : ($p >= 0.1 ? number_format($p, 1) : '<0.1')) . '%';
 };
 $fmLink = static function (array $n, string $class, bool $withPct = false) use ($baseEsc, $fmPct): string {
-    $esc  = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     $name = match (true) {
-        $n['label'] !== ''     => ' <span class="fm-name">' . $esc($n['label']) . '</span>',
-        $class === 'fm-link'   => ' <span class="fm-name is-same">' . $esc($n['name']) . '</span>',
-        default                => '<span class="visually-hidden"> ' . $esc($n['name']) . '</span>',
+        $n['label'] !== ''     => ' <span class="fm-name">' . e($n['label']) . '</span>',
+        $class === 'fm-link'   => ' <span class="fm-name is-same">' . e($n['name']) . '</span>',
+        default                => '<span class="visually-hidden"> ' . e($n['name']) . '</span>',
     };
-    return '<a class="' . $class . '" href="' . $baseEsc . $esc('/openings/' . $n['slug']) . '"'
-        . ($n['label'] === '' && $class !== 'fm-link' ? ' title="' . $esc($n['name']) . '"' : '') . '>'
-        . '<span class="fm-move"><span class="fm-no">' . $esc($n['no']) . '</span>' . $esc($n['move']) . '</span>'
-        . $name . ($withPct ? ' <span class="fm-pct">' . $esc($fmPct($n['share'])) . '</span>' : '') . '</a>';
+    return '<a class="' . $class . '" href="' . $baseEsc . e('/openings/' . $n['slug']) . '"'
+        . ($n['label'] === '' && $class !== 'fm-link' ? ' title="' . e($n['name']) . '"' : '') . '>'
+        . '<span class="fm-move"><span class="fm-no">' . e($n['no']) . '</span>' . e($n['move']) . '</span>'
+        . $name . ($withPct ? ' <span class="fm-pct">' . e($fmPct($n['share'])) . '</span>' : '') . '</a>';
 };
 // The first move's bar is a part of all games (on a track); the replies' bars
 // compare them with the most played one, which fills its bar.
@@ -167,13 +166,13 @@ $fmBar = static fn (float $width, string $class = 'fm-bar'): string =>
             $topReply = max(array_column($first['replies'], 'share') ?: [1]); ?>
             <div class="first-move">
                 <h3 class="fm-head"><?= $fmLink($first, 'fm-head-link') ?>
-                    <span class="fm-pct"><?= htmlspecialchars($fmPct($first['share']), ENT_QUOTES, 'UTF-8') ?><span class="visually-hidden"> of all games</span></span></h3>
+                    <span class="fm-pct"><?= e($fmPct($first['share'])) ?><span class="visually-hidden"> of all games</span></span></h3>
                 <?= $fmBar($first['share'], 'fm-bar is-head') ?>
                 <ul class="fm-replies">
                     <?php foreach ($first['replies'] as $reply): ?>
                         <li>
                             <div class="fm-row"><?= $fmLink($reply, 'fm-link') ?><?= $fmBar($reply['share'] / $topReply) ?>
-                                <span class="fm-pct"><?= htmlspecialchars($fmPct($reply['share']), ENT_QUOTES, 'UTF-8') ?></span></div>
+                                <span class="fm-pct"><?= e($fmPct($reply['share'])) ?></span></div>
                             <?php if ($reply['seconds']): ?>
                                 <ul class="fm-chips">
                                     <?php foreach ($reply['seconds'] as $second): ?>
@@ -199,7 +198,7 @@ $fmBar = static fn (float $width, string $class = 'fm-bar'): string =>
     <?php endif; ?>
     <p class="first-moves-note">A first move's percentage is its share of all games; a reply's or a second move's, its share
         of the games that reach the move above it. Rated Lichess games between players rated 1600 to 2500.
-        <a href="<?= $baseEsc . htmlspecialchars('/opening-trends', ENT_QUOTES, 'UTF-8') ?>">Opening trends since <?= YearStats::FIRST_YEAR ?></a></p>
+        <a href="<?= $baseEsc . e('/opening-trends') ?>">Opening trends since <?= YearStats::FIRST_YEAR ?></a></p>
 </section>
 <?php endif; ?>
 
@@ -211,8 +210,8 @@ $fmBar = static fn (float $width, string $class = 'fm-bar'): string =>
     <ul class="index-list index-list-plain">
         <?php foreach (Rankings::LABELS as $path => $label): ?>
             <li>
-                <a href="<?= $baseEsc . htmlspecialchars('/' . $path, ENT_QUOTES, 'UTF-8') ?>">
-                    <?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?>
+                <a href="<?= $baseEsc . e('/' . $path) ?>">
+                    <?= e($label) ?>
                 </a>
             </li>
         <?php endforeach; ?>
@@ -223,7 +222,7 @@ $fmBar = static fn (float $width, string $class = 'fm-bar'): string =>
     <h2>How the openings are organized</h2>
     <p>
         Every opening here carries one of the
-        <a href="<?= $baseEsc . htmlspecialchars('/eco', ENT_QUOTES, 'UTF-8') ?>">ECO codes</a>, a system that files chess openings into
+        <a href="<?= $baseEsc . e('/eco') ?>">ECO codes</a>, a system that files chess openings into
         five volumes: <strong>A</strong>, flank openings such as the English and the Réti, plus
         the Dutch and the Benoni; <strong>B</strong>, semi-open games such as the Sicilian, the
         Caro-Kann and the Pirc; <strong>C</strong>, open games after 1.e4 e5, plus the French
@@ -233,7 +232,7 @@ $fmBar = static fn (float $width, string $class = 'fm-bar'): string =>
     </p>
     <p>
         Names and move orders come from the Lichess chess-openings dataset:
-        <?= htmlspecialchars($totalFmt, ENT_QUOTES, 'UTF-8') ?> named lines spread over almost all of
+        <?= e($totalFmt) ?> named lines spread over almost all of
         the 500 ECO codes. Each
         opening page shows the moves on an interactive board, where the line sits in the opening
         tree, its sub-variations, and how it scores in Lichess games between players rated 1600 to
@@ -241,7 +240,7 @@ $fmBar = static fn (float $width, string $class = 'fm-bar'): string =>
     </p>
     <p>
         If you know the moves but not the name,
-        <a href="<?= $baseEsc . htmlspecialchars('/search', ENT_QUOTES, 'UTF-8') ?>">search by moves or by FEN</a>.
+        <a href="<?= $baseEsc . e('/search') ?>">search by moves or by FEN</a>.
         You can drill any line from memory or play it out against Stockfish at six strengths; the
         engine runs in your browser.
     </p>

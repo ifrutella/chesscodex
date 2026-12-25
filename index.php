@@ -19,9 +19,9 @@ set_exception_handler(function (Throwable $e) use ($baseUrl, $siteUrl) {
         header('Content-Type: text/html; charset=utf-8');
     }
     $title = t('error.500.title');
-    $body  = '<h1>' . htmlspecialchars(t('error.500.h1'), ENT_QUOTES, 'UTF-8') . '</h1>'
-           . '<p>' . htmlspecialchars(t('error.500.body'), ENT_QUOTES, 'UTF-8') . '</p>'
-           . '<p><a href="' . htmlspecialchars($baseUrl . '/', ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars(t('error.back_home'), ENT_QUOTES, 'UTF-8') . '</a></p>';
+    $body  = '<h1>' . e(t('error.500.h1')) . '</h1>'
+           . '<p>' . e(t('error.500.body')) . '</p>'
+           . '<p><a href="' . e($baseUrl . '/') . '">' . e(t('error.back_home')) . '</a></p>';
     $noindex = true;
     require __DIR__ . '/templates/layout.php';
     exit;

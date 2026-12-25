@@ -4,8 +4,7 @@
 /** @var array  $counts   Letter => named lines under it. */
 /** @var string $baseUrl */
 /** @var string $siteUrl */
-$esc     = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc = $esc($baseUrl);
+$baseEsc = e($baseUrl);
 $n       = count($rows);
 $firstName = Opening::family((string) $rows[0]['name']);
 $lastName  = Opening::family((string) $rows[$n - 1]['name']);
@@ -13,18 +12,18 @@ ob_start();
 ?>
 <article class="openings-index">
     <header class="openings-index-header">
-        <h1>Chess openings starting with <?= $esc($letter) ?></h1>
+        <h1>Chess openings starting with <?= e($letter) ?></h1>
         <p class="lede">
-            <?= number_format($n) ?> named line<?= $n === 1 ? '' : 's' ?><?= $firstName !== $lastName ? ', from ' . $esc($firstName) . ' to ' . $esc($lastName) : '' ?>.
-            Back to the <a href="<?= $baseEsc . $esc('/openings') ?>">list of chess openings A–Z</a>.
+            <?= number_format($n) ?> named line<?= $n === 1 ? '' : 's' ?><?= $firstName !== $lastName ? ', from ' . e($firstName) . ' to ' . e($lastName) : '' ?>.
+            Back to the <a href="<?= $baseEsc . e('/openings') ?>">list of chess openings A–Z</a>.
         </p>
         <nav class="openings-jump" aria-label="Other letters">
             <?php foreach ($counts as $l => $c): ?>
                 <?php if ($l === $letter): ?>
-                    <strong aria-current="page"><?= $esc($l) ?> <span class="openings-jump-count"><?= $c ?></span></strong>
+                    <strong aria-current="page"><?= e($l) ?> <span class="openings-jump-count"><?= $c ?></span></strong>
                 <?php else: ?>
-                    <a href="<?= $baseEsc . $esc('/openings/letter/' . strtolower((string) $l)) ?>">
-                        <?= $esc($l) ?> <span class="openings-jump-count"><?= $c ?></span>
+                    <a href="<?= $baseEsc . e('/openings/letter/' . strtolower((string) $l)) ?>">
+                        <?= e($l) ?> <span class="openings-jump-count"><?= $c ?></span>
                     </a>
                 <?php endif; ?>
             <?php endforeach; ?>
@@ -40,26 +39,26 @@ ob_start();
     $familyId = static fn (string $f): string => 'opening-' . str_replace(' ', '-', Opening::nameKey($f));
     ?>
     <?php if (count($byFamily) > 1): ?>
-    <nav class="openings-families" id="letter-contents" aria-label="Openings starting with <?= $esc($letter) ?>">
+    <nav class="openings-families" id="letter-contents" aria-label="Openings starting with <?= e($letter) ?>">
         <?php foreach ($byFamily as $family => $lines): ?>
-            <a href="#<?= $esc($familyId($family)) ?>"><?= $esc($family) ?> <span class="openings-jump-count"><?= count($lines) ?></span></a>
+            <a href="#<?= e($familyId($family)) ?>"><?= e($family) ?> <span class="openings-jump-count"><?= count($lines) ?></span></a>
         <?php endforeach; ?>
     </nav>
     <?php endif; ?>
 
     <?php foreach ($byFamily as $family => $lines): ?>
-    <section class="openings-letter openings-family" id="<?= $esc($familyId($family)) ?>">
-        <h2><?= $esc($family) ?> <span class="openings-letter-count"><?= count($lines) === 1 ? '1 line' : count($lines) . ' lines' ?></span></h2>
+    <section class="openings-letter openings-family" id="<?= e($familyId($family)) ?>">
+        <h2><?= e($family) ?> <span class="openings-letter-count"><?= count($lines) === 1 ? '1 line' : count($lines) . ' lines' ?></span></h2>
         <ul class="openings-letter-list">
             <?php foreach ($lines as $row):
                 $name  = (string) $row['name'];
                 $label = $name === $family ? $family : ltrim(substr($name, strlen($family)), ':, ');
             ?>
                 <li>
-                    <a href="<?= $baseEsc . $esc('/openings/' . $row['slug']) ?>" title="<?= $esc($name . ' (' . $row['eco'] . ')') ?>">
-                        <span class="eco-tag"><?= $esc($row['eco']) ?></span>
-                        <span class="openings-letter-name"><?= $esc($label) ?><?php if (($row['tail'] ?? '') !== ''): ?>
-                            <span class="openings-letter-tail"><?= $esc(Opening::keepNumbers((string) $row['tail'])) ?></span><?php endif; ?></span>
+                    <a href="<?= $baseEsc . e('/openings/' . $row['slug']) ?>" title="<?= e($name . ' (' . $row['eco'] . ')') ?>">
+                        <span class="eco-tag"><?= e($row['eco']) ?></span>
+                        <span class="openings-letter-name"><?= e($label) ?><?php if (($row['tail'] ?? '') !== ''): ?>
+                            <span class="openings-letter-tail"><?= e(Opening::keepNumbers((string) $row['tail'])) ?></span><?php endif; ?></span>
                         <span class="openings-letter-plies"><?= Opening::movesLabel((int) $row['move_count']) ?></span>
                     </a>
                 </li>
@@ -80,24 +79,8 @@ $description = $n === 1
       . ($firstName !== $lastName ? ', from ' . $firstName . ' to ' . $lastName : '')
       . ': moves, ECO codes and Lichess win rates.';
 $canonical = $siteUrl . $baseUrl . '/openings/letter/' . strtolower($letter);
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'       => 'CollectionPage',
-            'name'        => 'Chess openings starting with ' . $letter,
-            'url'         => $canonical,
-            'description' => $description,
-            'inLanguage'  => 'en',
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'List of chess openings', 'item' => $siteUrl . $baseUrl . '/openings'],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => 'Starting with ' . $letter, 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::page('CollectionPage', 'Chess openings starting with ' . $letter, $canonical, $description),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['List of chess openings', $siteUrl . $baseUrl . '/openings'], ['Starting with ' . $letter, $canonical]),
+);
 require __DIR__ . '/layout.php';

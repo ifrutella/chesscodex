@@ -6,8 +6,7 @@
 /** @var string|null $nextCode */
 /** @var string $baseUrl */
 /** @var string $siteUrl */
-$baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
-$esc     = static fn ($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+$baseEsc = e($baseUrl);
 $openingUrl = static fn (string $slug): string => $baseUrl . '/openings/' . $slug;
 
 $vol      = $code[0];
@@ -37,24 +36,24 @@ if ($mostPlayed !== null && $mostPlayed['slug'] === $root['slug']) $mostPlayed =
 ob_start();
 ?>
 <article class="eco-page">
-    <p class="eco-back"><a href="<?= $baseEsc . $esc('/eco') ?>#volume-<?= $vol ?>">← All ECO codes</a></p>
-    <h1>ECO <?= $code ?>: <?= $esc($info['label']) ?></h1>
+    <p class="eco-back"><a href="<?= $baseEsc . e('/eco') ?>#volume-<?= $vol ?>">← All ECO codes</a></p>
+    <h1>ECO <?= $code ?>: <?= e($info['label']) ?></h1>
 
     <section class="about-section">
         <p>
-            ECO <?= $code ?> is part of volume <?= $vol ?>, <?= $esc(t('group.' . $vol)) ?>.
+            ECO <?= $code ?> is part of volume <?= $vol ?>, <?= e(t('group.' . $vol)) ?>.
             The Lichess chess-openings dataset files <?= $n === 1 ? 'one named line' : $n . ' named lines' ?>
             under it<?= $families > 1 ? ', from ' . $families . ' different openings' : '' ?>.
             <?= $n === 1 ? 'It is' : 'The shortest is' ?>
-            <a href="<?= $esc($openingUrl($root['slug'])) ?>"><?= $esc($root['name']) ?></a>:
-            <code><?= $esc(Opening::keepNumbers((string) $root['pgn_moves'])) ?></code>.
+            <a href="<?= e($openingUrl($root['slug'])) ?>"><?= e($root['name']) ?></a>:
+            <code><?= e(Opening::keepNumbers((string) $root['pgn_moves'])) ?></code>.
             <?php if ($n > 1 && $inLabel > 0): ?>
                 <?= $inLabel === $n ? 'All of them are' : $inLabel . ' of the ' . $n . ' are' ?> lines of the
-                <?= $esc($info['label']) ?>.
+                <?= e($info['label']) ?>.
             <?php endif; ?>
             <?php if ($n > 1 && $mostPlayed !== null): ?>
                 The most played is
-                <a href="<?= $esc($openingUrl($mostPlayed['slug'])) ?>"><?= $esc($mostPlayed['name']) ?></a>,
+                <a href="<?= e($openingUrl($mostPlayed['slug'])) ?>"><?= e($mostPlayed['name']) ?></a>,
                 reached in <?= number_format((int) $mostPlayed['popularity']) ?> rated Lichess games.
             <?php endif; ?>
         </p>
@@ -75,9 +74,9 @@ ob_start();
         <tbody>
             <?php foreach ($lines as $l): ?>
             <tr>
-                <td><a href="<?= $esc($openingUrl($l['slug'])) ?>"><?= $esc($l['name']) ?></a></td>
-                <td><code><?= $esc(Opening::keepNumbers((string) $l['pgn_moves'])) ?></code></td>
-                <td class="eco-games"><?= $esc(Rankings::compact((int) $l['popularity'])) ?></td>
+                <td><a href="<?= e($openingUrl($l['slug'])) ?>"><?= e($l['name']) ?></a></td>
+                <td><code><?= e(Opening::keepNumbers((string) $l['pgn_moves'])) ?></code></td>
+                <td class="eco-games"><?= e(Rankings::compact((int) $l['popularity'])) ?></td>
                 <td><?= Opening::movesLabel((int) $l['move_count']) ?></td>
             </tr>
             <?php endforeach; ?>
@@ -87,10 +86,10 @@ ob_start();
 
     <nav class="eco-nav" aria-label="Neighboring ECO codes">
         <?php if ($prevCode): ?>
-            <a href="<?= $baseEsc . $esc('/eco/' . $prevCode) ?>">Previous: ECO <?= $prevCode ?></a>
+            <a href="<?= $baseEsc . e('/eco/' . $prevCode) ?>">Previous: ECO <?= $prevCode ?></a>
         <?php else: ?><span></span><?php endif; ?>
         <?php if ($nextCode): ?>
-            <a href="<?= $baseEsc . $esc('/eco/' . $nextCode) ?>">Next: ECO <?= $nextCode ?></a>
+            <a href="<?= $baseEsc . e('/eco/' . $nextCode) ?>">Next: ECO <?= $nextCode ?></a>
         <?php endif; ?>
     </nav>
 </article>
@@ -113,24 +112,8 @@ $description = 'ECO ' . $code . ' (' . $info['label'] . '): '
 // A code with a single line would only repeat that opening's own page.
 $noindex   = $n === 1;
 $canonical = $siteUrl . $baseUrl . '/eco/' . $code;
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'       => 'CollectionPage',
-            'name'        => 'ECO ' . $code . ': ' . $info['label'],
-            'url'         => $canonical,
-            'description' => $description,
-            'inLanguage'  => 'en',
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'ECO codes', 'item' => $siteUrl . $baseUrl . '/eco'],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => 'ECO ' . $code, 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::page('CollectionPage', 'ECO ' . $code . ': ' . $info['label'], $canonical, $description),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['ECO codes', $siteUrl . $baseUrl . '/eco'], ['ECO ' . $code, $canonical]),
+);
 require __DIR__ . '/layout.php';

@@ -3,12 +3,11 @@
 /** @var array  $answers  Rankings::answers(): 'black' => answers to White's openings, 'white' => to Black's defenses */
 /** @var string $baseUrl */
 /** @var string $siteUrl */
-$esc     = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc = $esc($baseUrl);
+$baseEsc = e($baseUrl);
 $pct     = static fn (float $x): string => number_format($x, 1) . '%';
 // To the opening page's own "How to play against …" section.
-$answerUrl = static fn (array $r): string => $baseEsc . $esc('/openings/' . $r['slug']) . '#opening-answers-title';
-$move      = static fn (array $r, string $san): string => '<code>' . $esc($r['moveNo'] . $san) . '</code>';
+$answerUrl = static fn (array $r): string => $baseEsc . e('/openings/' . $r['slug']) . '#opening-answers-title';
+$move      = static fn (array $r, string $san): string => '<code>' . e($r['moveNo'] . $san) . '</code>';
 $all       = array_merge($answers['black'], $answers['white']);
 $count     = count($all);
 // The page's answer in numbers: how often another answer scores at least a
@@ -30,16 +29,7 @@ ob_start();
         <p class="lede">For <?= $count ?> popular openings described on this site: the answer that scores best for
             the side to move (wins plus half the draws) in rated Lichess games between players rated 1600 to 2500,
             the answer played most often, and Stockfish's first choice.</p>
-        <nav class="ranking-nav" aria-label="Other rankings">
-            <?php foreach (Rankings::LABELS as $path => $label): ?>
-                <?php if ($path === $page): ?>
-                    <strong aria-current="page"><?= $esc($label) ?></strong>
-                <?php else: ?>
-                    <a href="<?= $baseEsc . $esc('/' . $path) ?>"><?= $esc($label) ?></a>
-                <?php endif; ?>
-            <?php endforeach; ?>
-            <a href="<?= $baseEsc . $esc('/openings') ?>">All openings A–Z</a>
-        </nav>
+        <?php require __DIR__ . '/partials/ranking_nav.php'; ?>
     </header>
 
     <?php if ($count === 0): ?>
@@ -48,7 +38,7 @@ ob_start();
         <p class="ranking-answer">
             Against <?= count($differs) ?> of the <?= $count ?> openings, another answer scores at least a point more
             than the most played one<?php if ($gap): ?>; the gap is widest against
-            <?= Opening::article($gap['name']) ?><a href="<?= $answerUrl($gap) ?>"><?= $esc($gap['name']) ?></a>,
+            <?= Opening::article($gap['name']) ?><a href="<?= $answerUrl($gap) ?>"><?= e($gap['name']) ?></a>,
             where <?= $move($gap, $gap['best']['san']) ?> scores <?= $pct($gap['best']['score']) ?> and the most played
             <?= $move($gap, $gap['most']['san']) ?> <?= $pct($gap['most']['score']) ?><?php endif; ?>.
             Stockfish's first choice is the best-scoring answer in <?= $agrees ?> of the <?= $count ?>.
@@ -58,14 +48,14 @@ ob_start();
     <?php if ($count > 0): ?>
     <nav class="openings-jump" id="answers-contents" aria-label="Jump to side">
         <?php foreach ($sections as $side => [$heading]): if (!$answers[$side]) continue; ?>
-            <a href="#answers-<?= $side ?>"><?= $esc($heading) ?> <span class="openings-jump-count"><?= count($answers[$side]) ?></span></a>
+            <a href="#answers-<?= $side ?>"><?= e($heading) ?> <span class="openings-jump-count"><?= count($answers[$side]) ?></span></a>
         <?php endforeach; ?>
     </nav>
     <?php endif; ?>
 
     <?php foreach ($sections as $side => [$heading, $sideName]): if (!$answers[$side]) continue; ?>
     <section id="answers-<?= $side ?>">
-        <h2 class="ranking-heading"><?= $esc($heading) ?></h2>
+        <h2 class="ranking-heading"><?= e($heading) ?></h2>
         <div class="ranking-table-wrap">
             <table class="ranking-table ranking-stack">
                 <thead>
@@ -81,8 +71,8 @@ ob_start();
                     <tr>
                         <td class="ranking-name">
                             <a href="<?= $answerUrl($r) ?>">
-                                <span class="eco-tag"><?= $esc($r['eco']) ?></span>
-                                <span><?= $esc($r['name']) ?></span>
+                                <span class="eco-tag"><?= e($r['eco']) ?></span>
+                                <span><?= e($r['name']) ?></span>
                             </a>
                         </td>
                         <td class="answers-move" data-label="Best answer"><?= $move($r, $r['best']['san']) ?> <?= $pct($r['best']['score']) ?></td>
@@ -104,10 +94,10 @@ ob_start();
         Each opening's page shows its answers in full, and the table of every move played next.
     </p>
     <p class="ranking-method">
-        See also <a href="<?= $baseEsc . $esc('/train') ?>">the trainer for these openings</a>,
-        <a href="<?= $baseEsc . $esc('/best-openings-for-white') ?>">best openings for White</a>,
-        <a href="<?= $baseEsc . $esc('/best-openings-for-black') ?>">for Black</a> and
-        <a href="<?= $baseEsc . $esc('/gambits') ?>">chess gambits</a>
+        See also <a href="<?= $baseEsc . e('/train') ?>">the trainer for these openings</a>,
+        <a href="<?= $baseEsc . e('/best-openings-for-white') ?>">best openings for White</a>,
+        <a href="<?= $baseEsc . e('/best-openings-for-black') ?>">for Black</a> and
+        <a href="<?= $baseEsc . e('/gambits') ?>">chess gambits</a>
     </p>
 </article>
 <?php
@@ -116,33 +106,8 @@ $title       = 'How to Play Against Popular Chess Openings: Best Answers';
 $description = 'The answer that scores best against each of ' . $count . ' popular chess openings in rated Lichess games, the most played one and Stockfish\'s first choice.';
 $canonical   = $siteUrl . $baseUrl . '/' . $page;
 $noindex     = $count === 0;
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'       => 'CollectionPage',
-            'name'        => 'How to play against popular openings',
-            'url'         => $canonical,
-            'description' => $description,
-            'inLanguage'  => 'en',
-            'mainEntity'  => [
-                '@type'           => 'ItemList',
-                'numberOfItems'   => $count,
-                'itemListElement' => array_map(static fn (int $i, array $r): array => [
-                    '@type'    => 'ListItem',
-                    'position' => $i + 1,
-                    'name'     => $r['name'],
-                    'url'      => $siteUrl . $baseUrl . '/openings/' . $r['slug'],
-                ], array_keys($all), $all),
-            ],
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'How to play against popular openings', 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::openingList($siteUrl . $baseUrl, 'How to play against popular openings', $canonical, $description, $all),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['How to play against popular openings', $canonical]),
+);
 require __DIR__ . '/layout.php';

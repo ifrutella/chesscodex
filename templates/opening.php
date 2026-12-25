@@ -56,40 +56,40 @@ ob_start();
     'jsonLd'             => $jsonLd,
 ] = $page;
 $o       = $opening;
-$baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
+$baseEsc = e($baseUrl);
 ?>
 <!-- Hidden data for the Recently viewed history. JS reads this on every
      opening page load and appends to localStorage['codex-recent']. -->
 <meta name="codex-current-opening"
-      data-slug="<?= htmlspecialchars((string) $o['slug'], ENT_QUOTES, 'UTF-8') ?>"
-      data-name="<?= htmlspecialchars((string) $o['name'], ENT_QUOTES, 'UTF-8') ?>"
-      data-eco="<?= htmlspecialchars((string) $o['eco'], ENT_QUOTES, 'UTF-8') ?>">
+      data-slug="<?= e($o['slug']) ?>"
+      data-name="<?= e($o['name']) ?>"
+      data-eco="<?= e($o['eco']) ?>">
 
 <article class="opening">
     <?php /* Each name once, as its shortest line, without what the one before
              it said (OpeningPage::crumb()). */ ?>
     <nav class="opening-breadcrumb" aria-label="Breadcrumb">
         <ol>
-            <li><a href="<?= $baseEsc . htmlspecialchars('/openings', ENT_QUOTES, 'UTF-8') ?>">Openings</a></li>
+            <li><a href="<?= $baseEsc . e('/openings') ?>">Openings</a></li>
             <?php foreach ($crumbs as [$a, $label]): ?>
-                <li><a href="<?= $baseEsc . htmlspecialchars('/openings/' . $a['slug'], ENT_QUOTES, 'UTF-8') ?>"
-                       title="<?= htmlspecialchars($a['name'] . ' (' . $a['eco'] . ')', ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></a></li>
+                <li><a href="<?= $baseEsc . e('/openings/' . $a['slug']) ?>"
+                       title="<?= e($a['name'] . ' (' . $a['eco'] . ')') ?>"><?= e($label) ?></a></li>
             <?php endforeach; ?>
-            <li aria-current="page"><?= htmlspecialchars($currentCrumb, ENT_QUOTES, 'UTF-8') ?></li>
+            <li aria-current="page"><?= e($currentCrumb) ?></li>
         </ol>
     </nav>
     <header class="opening-header">
-        <a class="eco-tag" href="<?= $baseEsc . htmlspecialchars('/eco/' . $o['eco'], ENT_QUOTES, 'UTF-8') ?>"
-           title="All openings under ECO <?= htmlspecialchars($o['eco'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($o['eco'], ENT_QUOTES, 'UTF-8') ?></a>
-        <h1><?= htmlspecialchars($o['name'], ENT_QUOTES, 'UTF-8') ?><?php if ($lineTail !== ''): ?>
+        <a class="eco-tag" href="<?= $baseEsc . e('/eco/' . $o['eco']) ?>"
+           title="All openings under ECO <?= e($o['eco']) ?>"><?= e($o['eco']) ?></a>
+        <h1><?= e($o['name']) ?><?php if ($lineTail !== ''): ?>
             <?php /* Same-name lines: the moves that tell this one apart, as in the title. */ ?>
-            <span class="opening-title-tail"><?= htmlspecialchars($lineTail, ENT_QUOTES, 'UTF-8') ?></span><?php endif; ?></h1>
+            <span class="opening-title-tail"><?= e($lineTail) ?></span><?php endif; ?></h1>
         <?php if ($aliases): ?>
             <p class="opening-aka">Also known as <?= implode(' or ', array_map(
-                static fn (string $a): string => '<strong>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</strong>', $aliases)) ?></p>
+                static fn (string $a): string => '<strong>' . e($a) . '</strong>', $aliases)) ?></p>
         <?php endif; ?>
         <?php if ($lead !== null): ?>
-            <p class="opening-lead"><?= htmlspecialchars($lead, ENT_QUOTES, 'UTF-8') ?>
+            <p class="opening-lead"><?= e($lead) ?>
                 <a href="#description">Read the guide</a></p>
         <?php endif; ?>
     </header>
@@ -98,10 +98,10 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
              device's own share sheet where the browser has one (app.js), the PGN. */ ?>
     <div class="opening-grid">
         <div class="opening-board-wrap">
-            <div id="board" class="opening-board"><img class="board-still" src="<?= htmlspecialchars($diagramUrl, ENT_QUOTES, 'UTF-8') ?>" width="720" height="720"
-                 fetchpriority="high" alt="Chess diagram: <?= htmlspecialchars((string) $o['name'], ENT_QUOTES, 'UTF-8') ?><?= $lastMoveText !== '' ? ' after ' . htmlspecialchars($lastMoveText, ENT_QUOTES, 'UTF-8') : '' ?>"></div>
+            <div id="board" class="opening-board"><img class="board-still" src="<?= e($diagramUrl) ?>" width="720" height="720"
+                 fetchpriority="high" alt="Chess diagram: <?= e($o['name']) ?><?= $lastMoveText !== '' ? ' after ' . e($lastMoveText) : '' ?>"></div>
             <div class="board-controls" role="group" aria-label="Board">
-                <button id="board-reset" type="button" title="Back to the starting position"><?= htmlspecialchars(t('opening.board.reset'), ENT_QUOTES, 'UTF-8') ?></button>
+                <button id="board-reset" type="button" title="Back to the starting position"><?= e(t('opening.board.reset')) ?></button>
                 <button id="board-prev" type="button" class="board-step" aria-label="Previous move" title="Previous move (←)">‹</button>
                 <button id="board-next" type="button" class="board-step" aria-label="Next move" title="Next move (→)">›</button>
                 <button id="board-flip" type="button" title="Turn the board around">
@@ -111,32 +111,32 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
             <?php $moveInputId = 'board-move'; require __DIR__ . '/partials/move_input.php'; ?>
             <p class="visually-hidden" id="board-live" aria-live="polite"></p>
             <p class="board-explore" id="board-explore" aria-live="polite" hidden></p>
-            <p class="board-hint"><?= htmlspecialchars(t('opening.board.hint'), ENT_QUOTES, 'UTF-8') ?></p>
+            <p class="board-hint"><?= e(t('opening.board.hint')) ?></p>
         </div>
 
         <aside class="opening-side">
-            <h2><?= htmlspecialchars(t('opening.moves'), ENT_QUOTES, 'UTF-8') ?></h2>
+            <h2><?= e(t('opening.moves')) ?></h2>
             <?php /* The same list app.js builds (and rebuilds), so the line's moves are in the HTML. */ ?>
-            <ol id="move-list" class="move-list move-list-paired" aria-label="<?= htmlspecialchars(t('opening.moves'), ENT_QUOTES, 'UTF-8') ?>">
+            <ol id="move-list" class="move-list move-list-paired" aria-label="<?= e(t('opening.moves')) ?>">
                 <?php foreach ($movePairs as $k => $pairSans): ?>
-                <li><span class="move-no"><?= $k + 1 ?>.</span><?php foreach ($pairSans as $j => $san): ?><button type="button" data-idx="<?= 2 * $k + $j + 1 ?>"><?= htmlspecialchars($san, ENT_QUOTES, 'UTF-8') ?></button><?php endforeach; ?></li>
+                <li><span class="move-no"><?= $k + 1 ?>.</span><?php foreach ($pairSans as $j => $san): ?><button type="button" data-idx="<?= 2 * $k + $j + 1 ?>"><?= e($san) ?></button><?php endforeach; ?></li>
                 <?php endforeach; ?>
             </ol>
 
             <div class="opening-actions">
                 <?php /* nofollow: the thousands of play pages are noindex, no crawl needed; so are the
                          trainers, except those of the described lines (templates/train.php). */ ?>
-                <a class="board-cta" rel="nofollow" href="<?= htmlspecialchars($baseUrl . '/play/' . $o['slug'], ENT_QUOTES, 'UTF-8') ?>"
-                   data-prefetch="<?= $baseEsc ?>/vendor/stockfish.js?v=<?= substr((string) @hash_file('xxh3', __DIR__ . '/../vendor/stockfish.js'), 0, 8) ?> <?= $baseEsc ?>/vendor/stockfish.wasm"><?= htmlspecialchars(t('opening.board.cta'), ENT_QUOTES, 'UTF-8') ?></a>
+                <a class="board-cta" rel="nofollow" href="<?= e($baseUrl . '/play/' . $o['slug']) ?>"
+                   data-prefetch="<?= $baseEsc ?>/vendor/stockfish.js?v=<?= substr((string) @hash_file('xxh3', __DIR__ . '/../vendor/stockfish.js'), 0, 8) ?> <?= $baseEsc ?>/vendor/stockfish.wasm"><?= e(t('opening.board.cta')) ?></a>
                 <a class="board-cta board-cta-secondary"<?= empty($o['description']) ? ' rel="nofollow"' : '' ?>
-                   href="<?= htmlspecialchars($baseUrl . '/train/' . $o['slug'], ENT_QUOTES, 'UTF-8') ?>"
+                   href="<?= e($baseUrl . '/train/' . $o['slug']) ?>"
                    title="Play this line's moves from memory, with review on a schedule">Practice the line</a>
                 <div class="repertoire-toggle"
-                     data-slug="<?= htmlspecialchars((string) $o['slug'], ENT_QUOTES, 'UTF-8') ?>"
-                     data-name="<?= htmlspecialchars((string) $o['name'], ENT_QUOTES, 'UTF-8') ?>"
-                     data-eco="<?= htmlspecialchars((string) $o['eco'], ENT_QUOTES, 'UTF-8') ?>"
-                     data-pgn="<?= htmlspecialchars(trim((string) $o['pgn_moves']), ENT_QUOTES, 'UTF-8') ?>">
-                    <a class="repertoire-toggle-label" rel="nofollow" href="<?= htmlspecialchars($baseUrl . '/repertoire', ENT_QUOTES, 'UTF-8') ?>">My repertoire:</a>
+                     data-slug="<?= e($o['slug']) ?>"
+                     data-name="<?= e($o['name']) ?>"
+                     data-eco="<?= e($o['eco']) ?>"
+                     data-pgn="<?= e(trim((string) $o['pgn_moves'])) ?>">
+                    <a class="repertoire-toggle-label" rel="nofollow" href="<?= e($baseUrl . '/repertoire') ?>">My repertoire:</a>
                     <?php foreach (['white' => 'White', 'black' => 'Black'] as $side => $sideLabel): ?>
                         <button type="button" class="opening-tool-btn" data-repertoire-side="<?= $side ?>" aria-pressed="false"
                                 title="<?= $side === $ownSide
@@ -147,18 +147,18 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                 <details class="opening-more">
                     <summary>Copy &amp; export</summary>
                     <div class="opening-more-menu opening-share" data-opening-tools
-                         data-pgn="<?= htmlspecialchars(trim((string) $o['pgn_moves']), ENT_QUOTES, 'UTF-8') ?>"
-                         data-slug="<?= htmlspecialchars((string) $o['slug'], ENT_QUOTES, 'UTF-8') ?>"
-                         data-canonical-url="<?= htmlspecialchars($shareUrl, ENT_QUOTES, 'UTF-8') ?>"
-                         data-share-url="<?= htmlspecialchars($shareUrl, ENT_QUOTES, 'UTF-8') ?>"
-                         data-share-title="<?= htmlspecialchars($shareText, ENT_QUOTES, 'UTF-8') ?>">
+                         data-pgn="<?= e(trim((string) $o['pgn_moves'])) ?>"
+                         data-slug="<?= e($o['slug']) ?>"
+                         data-canonical-url="<?= e($shareUrl) ?>"
+                         data-share-url="<?= e($shareUrl) ?>"
+                         data-share-title="<?= e($shareText) ?>">
                         <button type="button" data-tool-copy-pgn title="Copy the moves as PGN">
                             <span aria-hidden="true">⎘</span> Copy PGN</button>
                         <button type="button" data-tool-copy-fen disabled title="Copy the FEN of the final position">
                             <span aria-hidden="true">⎘</span> Copy FEN</button>
                         <button type="button" data-share-copy><span aria-hidden="true">⎘</span> Copy link</button>
                         <button type="button" data-share-native hidden><span aria-hidden="true">↗</span> Share…</button>
-                        <a href="<?= $baseEsc . htmlspecialchars('/openings/' . $o['slug'] . '.pgn', ENT_QUOTES, 'UTF-8') ?>"
+                        <a href="<?= $baseEsc . e('/openings/' . $o['slug'] . '.pgn') ?>"
                            download rel="nofollow" title="One PGN file, for a Lichess study or ChessBase">
                             <span aria-hidden="true">⤓</span> Download PGN
                             <small><?= $descendantCount > 0
@@ -223,7 +223,7 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                                   placeholder="### Origin&#10;…&#10;&#10;### Strategic ideas&#10;…"></textarea>
                     </label>
                     <?php if ($turnstile = Turnstile::config()): // the widget: app.js loads Cloudflare's script when the form opens ?>
-                        <div class="suggest-turnstile" data-sitekey="<?= htmlspecialchars($turnstile['site_key']) ?>"></div>
+                        <div class="suggest-turnstile" data-sitekey="<?= e($turnstile['site_key']) ?>"></div>
                     <?php endif; ?>
                     <p class="suggest-actions">
                         <button type="submit">Send</button>
@@ -251,7 +251,7 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                  section on every page reads as thin content. */ ?>
         <?php if (!empty($o['description'])): ?>
         <h2>
-            <?= htmlspecialchars(t('opening.description.title'), ENT_QUOTES, 'UTF-8') ?>
+            <?= e(t('opening.description.title')) ?>
         </h2>
         <?php endif; ?>
         <?php if (!empty($o['description'])): ?>
@@ -261,8 +261,8 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                     <ol>
                         <?php foreach ($toc as $entry): ?>
                             <li class="description-toc-<?= $entry['level'] ?>">
-                                <a href="#<?= htmlspecialchars($entry['slug'], ENT_QUOTES, 'UTF-8') ?>">
-                                    <?= htmlspecialchars($entry['text'], ENT_QUOTES, 'UTF-8') ?>
+                                <a href="#<?= e($entry['slug']) ?>">
+                                    <?= e($entry['text']) ?>
                                 </a>
                             </li>
                         <?php endforeach; ?>
@@ -283,22 +283,22 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
 
     <?php if ($answersTitle !== null): ?>
     <section class="opening-answers" aria-labelledby="opening-answers-title">
-        <h2 id="opening-answers-title"><?= htmlspecialchars($answersTitle, ENT_QUOTES, 'UTF-8') ?></h2>
+        <h2 id="opening-answers-title"><?= e($answersTitle) ?></h2>
         <p><?= $answersHtml ?></p>
         <p class="opening-answers-note"><small>Main answers: those played in at least 5% of these games. Score: <?= $whiteToMove ? 'White' : 'Black' ?>'s wins
             plus half the draws, in rated Lichess games between players rated 1600 to 2500.
-            <a href="<?= $baseEsc . htmlspecialchars('/how-to-play-against', ENT_QUOTES, 'UTF-8') ?>">How to play against other popular openings</a></small></p>
+            <a href="<?= $baseEsc . e('/how-to-play-against') ?>">How to play against other popular openings</a></small></p>
     </section>
     <?php endif; ?>
 
     <?php if ($yearsSentence !== null): ?>
     <section class="opening-years" aria-labelledby="opening-years-title">
         <h2 id="opening-years-title">Popularity by year</h2>
-        <p><?= htmlspecialchars($yearsSentence, ENT_QUOTES, 'UTF-8') ?></p>
+        <p><?= e($yearsSentence) ?></p>
         <?= $yearsChart ?>
         <p class="trend-caption">Share of rated Lichess games between players rated 1600 to 2500 (blitz, rapid and classical)
             that reach this position, by year<?= $yearsUntil !== '' ? '; ' . $yearsLast . ': January to ' . $yearsUntil : '' ?>.
-            <a href="<?= $baseEsc . htmlspecialchars('/opening-trends', ENT_QUOTES, 'UTF-8') ?>">Which openings are rising and falling</a></p>
+            <a href="<?= $baseEsc . e('/opening-trends') ?>">Which openings are rising and falling</a></p>
     </section>
     <?php endif; ?>
 
@@ -314,7 +314,7 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
 
     <section class="opening-cite" aria-labelledby="opening-cite-title">
         <h2 id="opening-cite-title" class="opening-cite-title">Cite this page</h2>
-        <p class="opening-cite-text" id="opening-cite-text"><?= htmlspecialchars($citation, ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="opening-cite-text" id="opening-cite-text"><?= e($citation) ?></p>
         <button type="button" class="opening-tool-btn" data-cite-copy aria-describedby="opening-cite-text">
             <span aria-hidden="true">⎘</span> Copy citation</button>
     </section>

@@ -2,8 +2,7 @@
 /** @var string $baseUrl */
 /** @var string $siteUrl */
 /** @var array<int, int> $bands Puzzles::bands(): band => pages */
-$esc       = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc   = $esc($baseUrl);
+$baseEsc   = e($baseUrl);
 $canonical = $siteUrl . $baseUrl . '/puzzles';
 $island    = ['base' => $baseUrl, 'bands' => $bands, 'page' => Puzzles::PAGE];
 $lowest    = array_key_first($bands);
@@ -63,27 +62,8 @@ $needsBoard  = true;
 $title       = 'Free Chess Puzzles: Unlimited and Rated';
 $description = 'Solve as many chess puzzles as you like, with no daily limit: tactics from the Lichess '
              . 'puzzle database that follow your puzzle rating. Free, no account.';
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'               => 'WebApplication',
-            'name'                => 'Chess puzzles',
-            'url'                 => $canonical,
-            'description'         => $description,
-            'applicationCategory' => 'GameApplication',
-            'operatingSystem'     => 'Any',
-            'isAccessibleForFree' => true,
-            'inLanguage'          => 'en',
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Chess games', 'item' => $siteUrl . $baseUrl . '/games'],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => 'Chess puzzles', 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::webApp('Chess puzzles', $canonical, $description),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['Chess games', $siteUrl . $baseUrl . '/games'], ['Chess puzzles', $canonical]),
+);
 require __DIR__ . '/layout.php';

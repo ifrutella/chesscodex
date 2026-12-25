@@ -34,18 +34,18 @@
     <?php if ($children): ?>
     <?php $pageSize = 20; $needsToggle = count($children) > $pageSize; ?>
     <section class="opening-children" data-children-collapsed="<?= $needsToggle ? '1' : '0' ?>">
-        <h2><?= htmlspecialchars(t('opening.variations', ['count' => count($children)]), ENT_QUOTES, 'UTF-8') ?></h2>
+        <h2><?= e(t('opening.variations', ['count' => count($children)])) ?></h2>
         <ul class="child-list">
             <?php foreach ($children as $i => $c):
                 [$childLabel, $childMoves] = $variationLabel($c, (string) $o['name'], $plies);
             ?>
                 <li<?= ($needsToggle && $i >= $pageSize) ? ' class="is-overflow" hidden' : '' ?>>
-                    <a href="<?= htmlspecialchars($baseUrl . '/openings/' . $c['slug'], ENT_QUOTES, 'UTF-8') ?>"
-                       title="<?= htmlspecialchars($c['name'] . ' (' . $c['eco'] . ')', ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="eco-tag"><?= htmlspecialchars($c['eco'], ENT_QUOTES, 'UTF-8') ?></span>
-                        <span class="child-list-name"><?= htmlspecialchars($childLabel, ENT_QUOTES, 'UTF-8') ?></span>
+                    <a href="<?= e($baseUrl . '/openings/' . $c['slug']) ?>"
+                       title="<?= e($c['name'] . ' (' . $c['eco'] . ')') ?>">
+                        <span class="eco-tag"><?= e($c['eco']) ?></span>
+                        <span class="child-list-name"><?= e($childLabel) ?></span>
                         <?php if ($childMoves !== ''): ?>
-                            <span class="child-list-plies"><?= htmlspecialchars(Opening::keepNumbers($childMoves), ENT_QUOTES, 'UTF-8') ?></span>
+                            <span class="child-list-plies"><?= e(Opening::keepNumbers($childMoves)) ?></span>
                         <?php endif; ?>
                     </a>
                 </li>
@@ -53,9 +53,9 @@
         </ul>
         <?php if ($needsToggle): ?>
             <button type="button" class="children-toggle"
-                data-show-text="<?= htmlspecialchars(t('opening.variations.show', ['count' => count($children)]), ENT_QUOTES, 'UTF-8') ?>"
-                data-hide-text="<?= htmlspecialchars(t('opening.variations.hide'), ENT_QUOTES, 'UTF-8') ?>">
-                <?= htmlspecialchars(t('opening.variations.show', ['count' => count($children)]), ENT_QUOTES, 'UTF-8') ?>
+                data-show-text="<?= e(t('opening.variations.show', ['count' => count($children)])) ?>"
+                data-hide-text="<?= e(t('opening.variations.hide')) ?>">
+                <?= e(t('opening.variations.show', ['count' => count($children)])) ?>
             </button>
         <?php endif; ?>
     </section>
@@ -64,9 +64,9 @@
     <?php if (!empty($siblings) && $parent): ?>
     <section class="opening-related">
         <h2>Other lines from the same position</h2>
-        <p class="opening-related-lede">Instead of <?= htmlspecialchars($movesFromParent = Opening::movesFrom((string) $o['pgn_moves'], (int) $parent['move_count']), ENT_QUOTES, 'UTF-8') ?>,
+        <p class="opening-related-lede">Instead of <?= e($movesFromParent = Opening::movesFrom((string) $o['pgn_moves'], (int) $parent['move_count'])) ?>,
             the position after
-            <a href="<?= htmlspecialchars($baseUrl . '/openings/' . $parent['slug'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $parent['name'], ENT_QUOTES, 'UTF-8') ?></a>
+            <a href="<?= e($baseUrl . '/openings/' . $parent['slug']) ?>"><?= e($parent['name']) ?></a>
             also goes on to:</p>
         <ul class="child-list opening-related-list">
             <?php foreach ($siblings as $sib):
@@ -75,12 +75,12 @@
                 if (Opening::family((string) $sib['name']) !== Opening::family((string) $parent['name'])) $sibLabel = (string) $sib['name'];
             ?>
                 <li>
-                    <a href="<?= htmlspecialchars($baseUrl . '/openings/' . $sib['slug'], ENT_QUOTES, 'UTF-8') ?>"
-                       title="<?= htmlspecialchars($sib['name'] . ' (' . $sib['eco'] . ')', ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="eco-tag"><?= htmlspecialchars($sib['eco'], ENT_QUOTES, 'UTF-8') ?></span>
-                        <span class="child-list-name"><?= htmlspecialchars($sibLabel, ENT_QUOTES, 'UTF-8') ?></span>
+                    <a href="<?= e($baseUrl . '/openings/' . $sib['slug']) ?>"
+                       title="<?= e($sib['name'] . ' (' . $sib['eco'] . ')') ?>">
+                        <span class="eco-tag"><?= e($sib['eco']) ?></span>
+                        <span class="child-list-name"><?= e($sibLabel) ?></span>
                         <?php if ($sibMoves !== ''): ?>
-                            <span class="child-list-plies"><?= htmlspecialchars($sibMoves, ENT_QUOTES, 'UTF-8') ?></span>
+                            <span class="child-list-plies"><?= e($sibMoves) ?></span>
                         <?php endif; ?>
                     </a>
                 </li>
@@ -99,16 +99,16 @@
         <?php foreach (['from' => 'This position is also reached from these lines, by another move order:',
                         'to'   => 'From here, a move transposes into another named line:'] as $dir => $lede):
             if (!$trans[$dir]) continue; ?>
-            <p class="opening-related-lede"><?= htmlspecialchars($lede, ENT_QUOTES, 'UTF-8') ?></p>
+            <p class="opening-related-lede"><?= e($lede) ?></p>
             <ul class="child-list">
                 <?php foreach ($trans[$dir] as [$t, $san]):
                     // The move is played from the "from" line's position.
                     $move = $moveAt($dir === 'from' ? (int) $t['move_count'] : $plies, (string) $san); ?>
                     <li>
-                        <a href="<?= htmlspecialchars($baseUrl . '/openings/' . $t['slug'], ENT_QUOTES, 'UTF-8') ?>">
-                            <span class="eco-tag"><?= htmlspecialchars((string) $t['eco'], ENT_QUOTES, 'UTF-8') ?></span>
-                            <span class="child-list-name"><?= htmlspecialchars((string) $t['name'], ENT_QUOTES, 'UTF-8') ?></span>
-                            <span class="child-list-plies"><?= $dir === 'from' ? 'then ' : 'after ' ?><?= htmlspecialchars($move, ENT_QUOTES, 'UTF-8') ?></span>
+                        <a href="<?= e($baseUrl . '/openings/' . $t['slug']) ?>">
+                            <span class="eco-tag"><?= e($t['eco']) ?></span>
+                            <span class="child-list-name"><?= e($t['name']) ?></span>
+                            <span class="child-list-plies"><?= $dir === 'from' ? 'then ' : 'after ' ?><?= e($move) ?></span>
                         </a>
                     </li>
                 <?php endforeach; ?>
@@ -122,7 +122,7 @@
     <section class="opening-subtree">
         <details<?= $subtreeLazy ? ' data-lazy="' . (int) $o['id'] . '"'
                      . ' data-api="' . $baseEsc . '/api/subtree/"'
-                     . ' data-href="' . $baseEsc . htmlspecialchars('/openings/', ENT_QUOTES, 'UTF-8') . '"' : '' ?>
+                     . ' data-href="' . $baseEsc . e('/openings/') . '"' : '' ?>
                  data-parent-depth="<?= (int) $o['depth'] ?>">
             <summary>
                 <span class="opening-subtree-icon" aria-hidden="true">&#9660;</span>
@@ -158,10 +158,10 @@
                         }
                     ?>
                         <li style="--depth-indent: <?= max(0, (int) $d['depth'] - (int) $o['depth'] - 1) ?>;">
-                            <a href="<?= $baseEsc . htmlspecialchars('/openings/' . $d['slug'], ENT_QUOTES, 'UTF-8') ?>"
-                               title="<?= htmlspecialchars($d['name'], ENT_QUOTES, 'UTF-8') ?>">
-                                <span class="eco-tag"><?= htmlspecialchars($d['eco'], ENT_QUOTES, 'UTF-8') ?></span>
-                                <span class="opening-subtree-name"><?= htmlspecialchars($display, ENT_QUOTES, 'UTF-8') ?></span>
+                            <a href="<?= $baseEsc . e('/openings/' . $d['slug']) ?>"
+                               title="<?= e($d['name']) ?>">
+                                <span class="eco-tag"><?= e($d['eco']) ?></span>
+                                <span class="opening-subtree-name"><?= e($display) ?></span>
                                 <span class="opening-subtree-plies"><?= Opening::movesLabel((int) $d['move_count']) ?></span>
                             </a>
                         </li>

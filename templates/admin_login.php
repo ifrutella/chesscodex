@@ -2,13 +2,13 @@
 /** @var string $baseUrl */
 /** @var string $siteUrl */
 /** @var string|null $error */
-$baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
+$baseEsc = e($baseUrl);
 ob_start();
 ?>
 <div class="admin-login">
     <h1>Admin login</h1>
     <?php if (!empty($error)): ?>
-        <p class="admin-error"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="admin-error"><?= e($error) ?></p>
     <?php endif; ?>
     <form method="post" action="<?= $baseEsc ?>/admin/login" autocomplete="off">
         <label>

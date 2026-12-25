@@ -1,7 +1,7 @@
 <?php
 /** @var string $baseUrl */
 /** @var string $siteUrl */
-$baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
+$baseEsc = e($baseUrl);
 ob_start();
 ?>
 <article class="about-page">
@@ -146,7 +146,7 @@ ob_start();
         // The build identifier from the VERSION file, for bug reports.
         $codexVersion = is_file(__DIR__ . '/../VERSION') ? trim((string) @file_get_contents(__DIR__ . '/../VERSION')) : '';
         if ($codexVersion !== ''): ?>
-            <p class="about-version">Site version <?= htmlspecialchars($codexVersion, ENT_QUOTES, 'UTF-8') ?>.</p>
+            <p class="about-version">Site version <?= e($codexVersion) ?>.</p>
         <?php endif; ?>
     </section>
 </article>
@@ -155,23 +155,8 @@ $body = ob_get_clean();
 $title = 'About Caissa Codex — a Free Chess Openings Encyclopedia';
 $description = 'About Caissa Codex: a free, ad-free encyclopedia of ' . number_format(array_sum(Opening::countsByGroup())) . ' named chess opening lines, built as a hobby project by a high school student in Norway.';
 $canonical = $siteUrl . $baseUrl . '/about';
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type' => 'AboutPage',
-            'name'  => 'About Caissa Codex',
-            'url'   => $canonical,
-            'description' => $description,
-            'inLanguage'  => 'en',
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'About',         'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::page('AboutPage', 'About Caissa Codex', $canonical, $description),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['About', $canonical]),
+);
 require __DIR__ . '/layout.php';

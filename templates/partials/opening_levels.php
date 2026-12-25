@@ -27,17 +27,17 @@
     if ($levels): ?>
     <section class="opening-levels">
         <h2>By rating</h2>
-        <?php if ($trend !== null): ?><p class="levels-trend"><?= htmlspecialchars($trend, ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
+        <?php if ($trend !== null): ?><p class="levels-trend"><?= e($trend) ?></p><?php endif; ?>
         <table class="stats-moves stats-levels">
             <thead><tr><th>Players</th><th>Games</th><th><span class="th-long">White / Draw / Black</span><span class="th-short">W / D / B</span></th></tr></thead>
             <tbody>
             <?php foreach ($levels as $key => $l):
                 [$lw, $ld, $lb] = [$pct($l['white'], $l['games']), $pct($l['draws'], $l['games']), $pct($l['black'], $l['games'])]; ?>
                 <tr>
-                    <td><?= htmlspecialchars(LevelStats::LEVELS[$key]['label'], ENT_QUOTES, 'UTF-8') ?></td>
-                    <td><?= $l['games'] > 0 ? htmlspecialchars(Rankings::compact($l['games']), ENT_QUOTES, 'UTF-8') : '—' ?></td>
+                    <td><?= e(LevelStats::LEVELS[$key]['label']) ?></td>
+                    <td><?= $l['games'] > 0 ? e(Rankings::compact($l['games'])) : '—' ?></td>
                     <td><?php if ($l['games'] > 0): ?>
-                        <div class="stats-bar inline" role="img" aria-label="<?= htmlspecialchars($barLabel($lw, $ld, $lb), ENT_QUOTES, 'UTF-8') ?>" title="<?= htmlspecialchars($barLabel($lw, $ld, $lb), ENT_QUOTES, 'UTF-8') ?>"><span class="stats-bar-w" style="width:<?= $lw ?>%"></span><span class="stats-bar-d" style="width:<?= $ld ?>%"></span><span class="stats-bar-b" style="width:<?= $lb ?>%"></span></div>
+                        <div class="stats-bar inline" role="img" aria-label="<?= e($barLabel($lw, $ld, $lb)) ?>" title="<?= e($barLabel($lw, $ld, $lb)) ?>"><span class="stats-bar-w" style="width:<?= $lw ?>%"></span><span class="stats-bar-d" style="width:<?= $ld ?>%"></span><span class="stats-bar-b" style="width:<?= $lb ?>%"></span></div>
                         <span class="stats-pcts" aria-hidden="true"><?= $pctsText($lw, $ld, $lb) ?></span>
                     <?php else: ?>no games<?php endif; ?></td>
                 </tr>
@@ -50,13 +50,13 @@
                 <?php foreach ($masterGames as $g):
                     $result = match ($g['winner']) { 'white' => '1–0', 'black' => '0–1', default => '½–½' }; ?>
                     <li><a href="https://lichess.org/<?= rawurlencode((string) $g['id']) ?>" target="_blank" rel="noopener nofollow">
-                        <?= htmlspecialchars($player((string) $g['white']), ENT_QUOTES, 'UTF-8') ?> – <?= htmlspecialchars($player((string) $g['black']), ENT_QUOTES, 'UTF-8') ?></a>
+                        <?= e($player((string) $g['white'])) ?> – <?= e($player((string) $g['black'])) ?></a>
                         <span class="master-games-meta"><?= $result ?><?= $g['year'] > 0 ? ', ' . (int) $g['year'] : '' ?></span></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
         <p class="stats-attribution"><small>Rated blitz, rapid and classical Lichess games by rating band, and
             over-the-board games of players rated 2200+ from the Lichess masters database,
-            updated <?= htmlspecialchars($updated((string) max(array_column($levels, 'fetched_at'))), ENT_QUOTES, 'UTF-8') ?></small></p>
+            updated <?= e($updated((string) max(array_column($levels, 'fetched_at')))) ?></small></p>
     </section>
     <?php endif; ?>

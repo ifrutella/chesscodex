@@ -4,8 +4,7 @@
 /** @var int    $day        today's number (Games::dayNumber) */
 /** @var bool   $hasRating  whether Guess the rating has games */
 /** @var bool   $hasPuzzles whether the puzzles are loaded */
-$esc     = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc = $esc($baseUrl);
+$baseEsc = e($baseUrl);
 $per     = Games::PER_DAY;
 ob_start();
 ?>
@@ -52,12 +51,5 @@ $title       = 'Chess Games: Guess the Rating, Name the Opening, Puzzles';
 $description = 'Daily chess games: guess the rating of five Lichess games and name five openings, '
              . 'plus chess puzzles with no daily limit. Free, no account.';
 $canonical   = $siteUrl . $baseUrl . '/games';
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@type'    => 'BreadcrumbList',
-    'itemListElement' => [
-        ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Chess games', 'item' => $canonical],
-    ],
-];
+$jsonLd = ['@context' => 'https://schema.org'] + JsonLd::breadcrumbs($siteUrl . $baseUrl, ['Chess games', $canonical]);
 require __DIR__ . '/layout.php';

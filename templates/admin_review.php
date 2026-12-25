@@ -3,8 +3,8 @@
 /** @var string $siteUrl */
 /** @var array  $submission */
 /** @var array<string, mixed>|null $opening   Current opening (for side-by-side diff). */
-$baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
-$csrf    = htmlspecialchars(Auth::csrfToken(), ENT_QUOTES, 'UTF-8');
+$baseEsc = e($baseUrl);
+$csrf    = e(Auth::csrfToken());
 $s       = $submission;
 // Problem reports come through the same form, marked by Routes::apiSuggest();
 // they are read, never published.
@@ -27,17 +27,17 @@ ob_start();
     <dl class="admin-fields">
         <dt>Opening</dt>
         <dd>
-            <span class="eco-tag"><?= htmlspecialchars($s['eco'], ENT_QUOTES, 'UTF-8') ?></span>
-            <a href="<?= $baseEsc ?>/openings/<?= htmlspecialchars($s['opening_slug'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">
-                <?= htmlspecialchars($s['opening_name'], ENT_QUOTES, 'UTF-8') ?> ↗
+            <span class="eco-tag"><?= e($s['eco']) ?></span>
+            <a href="<?= $baseEsc ?>/openings/<?= e($s['opening_slug']) ?>" target="_blank" rel="noopener">
+                <?= e($s['opening_name']) ?> ↗
             </a>
         </dd>
         <dt>Status</dt>
-        <dd><strong><?= htmlspecialchars($s['status'], ENT_QUOTES, 'UTF-8') ?></strong></dd>
+        <dd><strong><?= e($s['status']) ?></strong></dd>
         <dt>Submitted</dt>
-        <dd><?= htmlspecialchars($s['created_at'], ENT_QUOTES, 'UTF-8') ?> (IP <?= htmlspecialchars($s['ip_address'] ?? '—', ENT_QUOTES, 'UTF-8') ?>)</dd>
+        <dd><?= e($s['created_at']) ?> (IP <?= e($s['ip_address'] ?? '—') ?>)</dd>
         <dt>Author</dt>
-        <dd><?= htmlspecialchars($s['author_name'] ?? '(anonymous)', ENT_QUOTES, 'UTF-8') ?><?php if (!empty($s['author_email'])): ?> · <?= htmlspecialchars($s['author_email'], ENT_QUOTES, 'UTF-8') ?><?php endif; ?></dd>
+        <dd><?= e($s['author_name'] ?? '(anonymous)') ?><?php if (!empty($s['author_email'])): ?> · <?= e($s['author_email']) ?><?php endif; ?></dd>
     </dl>
 
     <h2>Current and submitted</h2>
@@ -70,12 +70,12 @@ ob_start();
 
     <details class="admin-raw-details">
         <summary>Raw markdown (submitted)</summary>
-        <pre class="admin-raw"><?= htmlspecialchars((string) $s['markdown'], ENT_QUOTES, 'UTF-8') ?></pre>
+        <pre class="admin-raw"><?= e($s['markdown']) ?></pre>
     </details>
     <?php if ($currentMd !== ''): ?>
         <details class="admin-raw-details">
             <summary>Raw markdown (current)</summary>
-            <pre class="admin-raw"><?= htmlspecialchars($currentMd, ENT_QUOTES, 'UTF-8') ?></pre>
+            <pre class="admin-raw"><?= e($currentMd) ?></pre>
         </details>
     <?php endif; ?>
 
@@ -98,10 +98,10 @@ ob_start();
         </div>
     <?php else: ?>
         <p class="admin-resolved">
-            Already reviewed: <strong><?= htmlspecialchars($s['status'], ENT_QUOTES, 'UTF-8') ?></strong>
-            on <?= htmlspecialchars((string) $s['reviewed_at'], ENT_QUOTES, 'UTF-8') ?>
+            Already reviewed: <strong><?= e($s['status']) ?></strong>
+            on <?= e($s['reviewed_at']) ?>
             <?php if (!empty($s['review_notes'])): ?>
-                <br>Notes: <em><?= htmlspecialchars($s['review_notes'], ENT_QUOTES, 'UTF-8') ?></em>
+                <br>Notes: <em><?= e($s['review_notes']) ?></em>
             <?php endif; ?>
         </p>
     <?php endif; ?>

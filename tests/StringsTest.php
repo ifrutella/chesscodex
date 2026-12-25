@@ -17,4 +17,11 @@ final class StringsTest extends TestCase
         $this->assertSame('no.such.key', t('no.such.key'));
         $this->assertSame('no.such.key', t('no.such.key', ['count' => 1]));
     }
+
+    public function testEscapesHtml(): void
+    {
+        self::assertSame('&lt;b class=&quot;x&quot;&gt;King&#039;s &amp; Queen&lt;/b&gt;', e('<b class="x">King\'s & Queen</b>'));
+        self::assertSame('', e(null));
+        self::assertSame('7', e(7));
+    }
 }

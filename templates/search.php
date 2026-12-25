@@ -4,12 +4,12 @@
 /** @var string $nameQuery                          the ?q= text, '' without one */
 /** @var list<array<string, mixed>> $nameMatches    every name that matches it, best first */
 ob_start();
-$baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
+$baseEsc = e($baseUrl);
 ?>
 <article class="search">
     <header class="search-header">
-        <h1><?= htmlspecialchars(t('search.h1'), ENT_QUOTES, 'UTF-8') ?></h1>
-        <p class="lede"><?= htmlspecialchars(t('search.lede'), ENT_QUOTES, 'UTF-8') ?></p>
+        <h1><?= e(t('search.h1')) ?></h1>
+        <p class="lede"><?= e(t('search.lede')) ?></p>
         <?php
         $nameSearchId = 'search-name';
         $nameSearchLabel = 'By name or ECO code';
@@ -20,7 +20,7 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
 
     <?php if ($nameQuery !== ''):
         $nameTotal = count($nameMatches);
-        $nameQuoted = '“' . htmlspecialchars($nameQuery, ENT_QUOTES, 'UTF-8') . '”'; ?>
+        $nameQuoted = '“' . e($nameQuery) . '”'; ?>
         <section class="search-names" aria-labelledby="search-names-title">
             <h2 id="search-names-title"><?= $nameTotal === 0 ? 'No openings match ' . $nameQuoted
                 : number_format($nameTotal) . ($nameTotal === 1 ? ' opening matches ' : ' openings match ') . $nameQuoted ?></h2>
@@ -33,7 +33,7 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                         '/gambits' => 'Chess gambits',
                         '/best-openings-for-white/beginners' => 'Best openings for beginners as White',
                         '/best-openings-for-black/beginners' => 'Best openings for beginners as Black',
-                    ] as $href => $label): ?><?= $href === '/games' ? '' : ', ' ?><a href="<?= $baseEsc . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></a><?php endforeach; ?>.
+                    ] as $href => $label): ?><?= $href === '/games' ? '' : ', ' ?><a href="<?= $baseEsc . e($href) ?>"><?= e($label) ?></a><?php endforeach; ?>.
                 </p>
             <?php elseif ($nameTotal > 200): ?>
                 <p>The first 200 are listed. Add a word to shorten the list.</p>
@@ -41,9 +41,9 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
             <ul class="child-list">
                 <?php foreach (array_slice($nameMatches, 0, 200) as $m): ?>
                     <li>
-                        <a href="<?= $baseEsc . htmlspecialchars('/openings/' . $m['slug'], ENT_QUOTES, 'UTF-8') ?>">
-                            <span class="eco-tag"><?= htmlspecialchars($m['eco'], ENT_QUOTES, 'UTF-8') ?></span>
-                            <span class="child-list-name"><?= htmlspecialchars($m['name'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <a href="<?= $baseEsc . e('/openings/' . $m['slug']) ?>">
+                            <span class="eco-tag"><?= e($m['eco']) ?></span>
+                            <span class="child-list-name"><?= e($m['name']) ?></span>
                             <span class="child-list-plies"><?= Opening::movesLabel((int) $m['move_count']) ?></span>
                         </a>
                     </li>
@@ -59,19 +59,19 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
         <div class="identify-grid">
             <div class="search-board-wrap">
                 <?php /* One column (phone): the answer in a line above the board; the card is a screen below. */ ?>
-                <p class="search-match-line" id="search-match-line" aria-hidden="true"><?= htmlspecialchars(t('search.empty'), ENT_QUOTES, 'UTF-8') ?></p>
+                <p class="search-match-line" id="search-match-line" aria-hidden="true"><?= e(t('search.empty')) ?></p>
                 <div id="search-board" class="opening-board"></div>
                 <div class="board-controls">
-                    <button id="search-undo" type="button"><?= htmlspecialchars(t('search.board.undo'), ENT_QUOTES, 'UTF-8') ?></button>
-                    <button id="search-reset" type="button"><?= htmlspecialchars(t('search.board.reset'), ENT_QUOTES, 'UTF-8') ?></button>
-                    <span class="board-hint"><?= htmlspecialchars(t('search.board.hint'), ENT_QUOTES, 'UTF-8') ?></span>
+                    <button id="search-undo" type="button"><?= e(t('search.board.undo')) ?></button>
+                    <button id="search-reset" type="button"><?= e(t('search.board.reset')) ?></button>
+                    <span class="board-hint"><?= e(t('search.board.hint')) ?></span>
                 </div>
             </div>
 
             <div class="identify-side">
                 <section class="search-result" id="search-result" data-state="empty" aria-live="polite">
-                    <h3><?= htmlspecialchars(t('search.match'), ENT_QUOTES, 'UTF-8') ?></h3>
-                    <p class="search-empty"><?= htmlspecialchars(t('search.empty'), ENT_QUOTES, 'UTF-8') ?></p>
+                    <h3><?= e(t('search.match')) ?></h3>
+                    <p class="search-empty"><?= e(t('search.empty')) ?></p>
                     <div class="search-match" hidden>
                         <a class="search-match-link" href="#">
                             <span class="eco-tag"></span>
@@ -81,32 +81,32 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
                     </div>
                     <p class="search-played" id="search-played-list" hidden></p>
                     <div class="search-continuations" id="search-continuations" hidden>
-                        <h3><?= htmlspecialchars(t('search.continuations'), ENT_QUOTES, 'UTF-8') ?></h3>
+                        <h3><?= e(t('search.continuations')) ?></h3>
                         <ul class="child-list"></ul>
                     </div>
                 </section>
 
                 <form id="search-paste-form" class="identify-paste" autocomplete="off">
-                    <label for="search-paste-input"><?= htmlspecialchars(t('search.paste.label'), ENT_QUOTES, 'UTF-8') ?></label>
+                    <label for="search-paste-input"><?= e(t('search.paste.label')) ?></label>
                     <textarea id="search-paste-input" rows="3" spellcheck="false"
                               aria-describedby="search-paste-hint"
                               placeholder="1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6"></textarea>
                     <div class="identify-paste-row">
-                        <small id="search-paste-hint"><?= htmlspecialchars(t('search.paste.hint'), ENT_QUOTES, 'UTF-8') ?></small>
-                        <button type="submit"><?= htmlspecialchars(t('search.paste.find'), ENT_QUOTES, 'UTF-8') ?></button>
+                        <small id="search-paste-hint"><?= e(t('search.paste.hint')) ?></small>
+                        <button type="submit"><?= e(t('search.paste.find')) ?></button>
                     </div>
                     <p class="search-paste-status" id="search-paste-status" aria-live="polite" hidden></p>
                 </form>
 
                 <details class="identify-fen">
-                    <summary><?= htmlspecialchars(t('search.fen.label'), ENT_QUOTES, 'UTF-8') ?></summary>
-                    <p class="search-fen-hint"><?= htmlspecialchars(t('search.fen.hint'), ENT_QUOTES, 'UTF-8') ?></p>
+                    <summary><?= e(t('search.fen.label')) ?></summary>
+                    <p class="search-fen-hint"><?= e(t('search.fen.hint')) ?></p>
                     <form id="search-fen-form" autocomplete="off">
                         <input type="text" id="search-fen-input"
                             placeholder="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2"
                             aria-label="FEN string"
                             spellcheck="false">
-                        <button type="submit"><?= htmlspecialchars(t('search.fen.find'), ENT_QUOTES, 'UTF-8') ?></button>
+                        <button type="submit"><?= e(t('search.fen.find')) ?></button>
                     </form>
                 </details>
             </div>
@@ -154,10 +154,10 @@ $baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
         <ul class="search-examples">
             <?php foreach ($examples as [$moves, $slug, $name, $eco]): ?>
             <li>
-                <a href="<?= htmlspecialchars($searchUrl . '?moves=' . rawurlencode($moves), ENT_QUOTES, 'UTF-8') ?>"><code><?= htmlspecialchars($moves, ENT_QUOTES, 'UTF-8') ?></code></a>
+                <a href="<?= e($searchUrl . '?moves=' . rawurlencode($moves)) ?>"><code><?= e($moves) ?></code></a>
                 is the
-                <a href="<?= htmlspecialchars($baseUrl . '/openings/' . $slug, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?></a>
-                (<?= htmlspecialchars($eco, ENT_QUOTES, 'UTF-8') ?>)
+                <a href="<?= e($baseUrl . '/openings/' . $slug) ?>"><?= e($name) ?></a>
+                (<?= e($eco) ?>)
             </li>
             <?php endforeach; ?>
         </ul>
@@ -180,26 +180,8 @@ $description = t('search.lede');
 // ?moves=… all point their canonical here.
 $canonical = $siteUrl . $baseUrl . '/search';
 $noindex = $nameQuery !== '';
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'               => 'WebApplication',
-            'name'                => t('search.h1'),
-            'url'                 => $canonical,
-            'description'         => t('search.lede'),
-            'applicationCategory' => 'GameApplication',
-            'operatingSystem'     => 'Any',
-            'isAccessibleForFree' => true,
-            'inLanguage'          => 'en',
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => t('search.h1'), 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::webApp(t('search.h1'), $canonical, t('search.lede')),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, [t('search.h1'), $canonical]),
+);
 require __DIR__ . '/layout.php';

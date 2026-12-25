@@ -6,7 +6,7 @@
  * @var string $summaryId id of the box; its heading is "<id>-title"
  * @var string $otherGame link (HTML) to the other daily game
  */
-$sumId = htmlspecialchars($summaryId, ENT_QUOTES, 'UTF-8');
+$sumId = e($summaryId);
 ?>
 <section class="game-summary" id="<?= $sumId ?>" hidden>
     <h2 id="<?= $sumId ?>-title" tabindex="-1">Today's score: <span data-summary="total"></span></h2>

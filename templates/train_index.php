@@ -2,8 +2,7 @@
 /** @var array  $openings  Opening::described(), most played first. */
 /** @var string $baseUrl */
 /** @var string $siteUrl */
-$esc     = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc = $esc($baseUrl);
+$baseEsc = e($baseUrl);
 // The side that makes a line's last move chooses it, and practises it by default.
 $bySide = ['white' => [], 'black' => []];
 foreach ($openings as $o) $bySide[(int) $o['move_count'] % 2 === 1 ? 'white' : 'black'][] = $o;
@@ -31,7 +30,7 @@ ob_start();
         </p>
         <nav class="openings-jump" id="train-contents" aria-label="Jump to side">
             <?php foreach ($sideTitle as $side => $label): ?>
-                <a href="#train-<?= $side ?>"><?= $esc($label) ?>
+                <a href="#train-<?= $side ?>"><?= e($label) ?>
                     <span class="openings-jump-count"><?= count($bySide[$side]) ?></span></a>
             <?php endforeach; ?>
         </nav>
@@ -39,15 +38,15 @@ ob_start();
 
     <?php foreach ($sideTitle as $side => $label): if (!$bySide[$side]) continue; ?>
         <section class="openings-letter" id="train-<?= $side ?>">
-            <h2><?= $esc($label) ?> <span class="openings-letter-count"><?= count($bySide[$side]) ?></span></h2>
+            <h2><?= e($label) ?> <span class="openings-letter-count"><?= count($bySide[$side]) ?></span></h2>
             <ul class="openings-letter-list eco-code-list">
                 <?php foreach ($bySide[$side] as $o): $n = $counts[$o['slug']] ?? 1; ?>
                     <li>
-                        <a href="<?= $baseEsc . $esc('/train/' . $o['slug']) ?>">
-                            <span class="eco-tag"><?= $esc($o['eco']) ?></span>
+                        <a href="<?= $baseEsc . e('/train/' . $o['slug']) ?>">
+                            <span class="eco-tag"><?= e($o['eco']) ?></span>
                             <span class="eco-code-text">
-                                <span class="openings-letter-name"><?= $esc($o['name']) ?></span>
-                                <span class="eco-code-meta"><code><?= $esc(Opening::keepNumbers($moves(trim((string) $o['pgn_moves'])))) ?></code>,
+                                <span class="openings-letter-name"><?= e($o['name']) ?></span>
+                                <span class="eco-code-meta"><code><?= e(Opening::keepNumbers($moves(trim((string) $o['pgn_moves'])))) ?></code>,
                                     <?= $n === 1 ? '1 line' : number_format(min($n, 300)) . ' lines' ?></span>
                             </span>
                         </a>
@@ -74,15 +73,15 @@ ob_start();
         <h2>Practice your own repertoire</h2>
         <p>
             On any opening page, add the line to your repertoire with <strong>+ White</strong> or
-            <strong>+ Black</strong>. <a href="<?= $baseEsc . $esc('/repertoire') ?>">My repertoire</a>
+            <strong>+ Black</strong>. <a href="<?= $baseEsc . e('/repertoire') ?>">My repertoire</a>
             then drills all the lines you saved for one side together.
         </p>
         <h2>Any other line</h2>
         <p>
             Every one of the <?= number_format(array_sum(Opening::countsByGroup())) ?> named lines has a
             <strong>Practice the line</strong> button on its page. Find a line by name or by its moves in the
-            <a href="<?= $baseEsc . $esc('/search') ?>">opening identifier</a>, or browse the
-            <a href="<?= $baseEsc . $esc('/openings') ?>">openings A–Z</a>.
+            <a href="<?= $baseEsc . e('/search') ?>">opening identifier</a>, or browse the
+            <a href="<?= $baseEsc . e('/openings') ?>">openings A–Z</a>.
         </p>
     </section>
 </article>
@@ -92,26 +91,8 @@ $title       = 'Chess Opening Trainer: Practice Openings Move by Move';
 $description = 'Free chess opening trainer: play the moves of ' . count($openings)
              . ' openings from memory, with the replies played for you and spaced-repetition review. No account needed.';
 $canonical   = $siteUrl . $baseUrl . '/train';
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'               => 'WebApplication',
-            'name'                => 'Chess opening trainer',
-            'url'                 => $canonical,
-            'description'         => $description,
-            'applicationCategory' => 'GameApplication',
-            'operatingSystem'     => 'Any',
-            'isAccessibleForFree' => true,
-            'inLanguage'          => 'en',
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Chess opening trainer', 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::webApp('Chess opening trainer', $canonical, $description),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['Chess opening trainer', $canonical]),
+);
 require __DIR__ . '/layout.php';

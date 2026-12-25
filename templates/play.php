@@ -5,7 +5,7 @@
 ob_start();
 
 $o = $opening;
-$baseEsc = htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8');
+$baseEsc = e($baseUrl);
 
 $island = [
     'pgn'             => $o['pgn_moves'],
@@ -35,10 +35,10 @@ $island = [
 ?>
 <article class="play">
     <header class="play-header">
-        <span class="eco-tag"><?= htmlspecialchars($o['eco'], ENT_QUOTES, 'UTF-8') ?></span>
-        <h1><?= htmlspecialchars(t('play.h1', ['name' => Opening::article($o['name']) . $o['name']]), ENT_QUOTES, 'UTF-8') ?></h1>
+        <span class="eco-tag"><?= e($o['eco']) ?></span>
+        <h1><?= e(t('play.h1', ['name' => Opening::article($o['name']) . $o['name']])) ?></h1>
         <p class="parent-link">
-            <a href="<?= $baseEsc . htmlspecialchars('/openings/' . $o['slug'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(t('play.back'), ENT_QUOTES, 'UTF-8') ?></a>
+            <a href="<?= $baseEsc . e('/openings/' . $o['slug']) ?>"><?= e(t('play.back')) ?></a>
         </p>
     </header>
 
@@ -51,7 +51,7 @@ $island = [
             <span class="play-color-piece" aria-hidden="true">&#9823;&#xFE0E;</span> Black
         </button>
     </div>
-    <p class="play-level-link"><a href="#play-status">Stockfish level: <span id="play-level-now"><?= htmlspecialchars(t('play.diff.casual'), ENT_QUOTES, 'UTF-8') ?>, ~1500 Elo</span></a></p>
+    <p class="play-level-link"><a href="#play-status">Stockfish level: <span id="play-level-now"><?= e(t('play.diff.casual')) ?>, ~1500 Elo</span></a></p>
 
     <div class="play-grid">
         <div class="play-board-wrap">
@@ -61,20 +61,20 @@ $island = [
                 <p class="play-result" hidden role="status" aria-live="assertive"></p>
             </div>
             <div class="board-controls">
-                <button id="play-new" type="button"><?= htmlspecialchars(t('play.button.new'), ENT_QUOTES, 'UTF-8') ?></button>
-                <button id="play-undo" type="button"><?= htmlspecialchars(t('play.button.undo'), ENT_QUOTES, 'UTF-8') ?></button>
-                <button id="play-flip" type="button"><?= htmlspecialchars(t('play.button.flip'), ENT_QUOTES, 'UTF-8') ?></button>
-                <button id="play-resign" type="button"><?= htmlspecialchars(t('play.button.resign'), ENT_QUOTES, 'UTF-8') ?></button>
+                <button id="play-new" type="button"><?= e(t('play.button.new')) ?></button>
+                <button id="play-undo" type="button"><?= e(t('play.button.undo')) ?></button>
+                <button id="play-flip" type="button"><?= e(t('play.button.flip')) ?></button>
+                <button id="play-resign" type="button"><?= e(t('play.button.resign')) ?></button>
             </div>
             <?php $moveInputId = 'play-move'; require __DIR__ . '/partials/move_input.php'; ?>
         </div>
 
         <aside class="play-sidebar">
             <section class="play-game" id="play-game">
-                <h2><?= htmlspecialchars(t('play.game'), ENT_QUOTES, 'UTF-8') ?></h2>
+                <h2><?= e(t('play.game')) ?></h2>
                 <p class="play-eval" hidden></p>
                 <label class="play-eval-toggle"><input type="checkbox" id="play-show-eval"> Show the engine's evaluation</label>
-                <ol id="play-moves" class="move-list" aria-label="<?= htmlspecialchars(t('play.game'), ENT_QUOTES, 'UTF-8') ?>"></ol>
+                <ol id="play-moves" class="move-list" aria-label="<?= e(t('play.game')) ?>"></ol>
                 <p class="play-export">
                     <button type="button" id="play-copy-pgn">Copy PGN</button>
                     <a id="play-lichess" href="https://lichess.org/analysis" target="_blank" rel="noopener">Analyze on Lichess ↗</a>
@@ -82,40 +82,40 @@ $island = [
             </section>
 
             <section class="play-status" id="play-status">
-                <h2><?= htmlspecialchars(t('play.engine'), ENT_QUOTES, 'UTF-8') ?></h2>
-                <p class="play-engine-state" data-state="loading" aria-live="polite"><?= htmlspecialchars(t('play.engine.loading'), ENT_QUOTES, 'UTF-8') ?></p>
+                <h2><?= e(t('play.engine')) ?></h2>
+                <p class="play-engine-state" data-state="loading" aria-live="polite"><?= e(t('play.engine.loading')) ?></p>
                 <p class="play-current-level" id="play-current-level">
-                    <?= htmlspecialchars(t('play.difficulty'), ENT_QUOTES, 'UTF-8') ?>
-                    <strong class="play-current-level-name"><?= htmlspecialchars(t('play.diff.casual'), ENT_QUOTES, 'UTF-8') ?></strong>
-                    <span class="play-current-level-elo"><?= htmlspecialchars(t('play.difficulty.elo', ['elo' => '~1500']), ENT_QUOTES, 'UTF-8') ?></span>
+                    <?= e(t('play.difficulty')) ?>
+                    <strong class="play-current-level-name"><?= e(t('play.diff.casual')) ?></strong>
+                    <span class="play-current-level-elo"><?= e(t('play.difficulty.elo', ['elo' => '~1500'])) ?></span>
                 </p>
                 <div class="play-difficulty" id="play-difficulty" role="radiogroup" aria-label="Engine difficulty">
-                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="0"  data-mt="100"  data-novice="1" data-name="<?= htmlspecialchars(t('play.diff.novice'), ENT_QUOTES, 'UTF-8') ?>"       data-elo="~600"  data-desc="<?= htmlspecialchars(t('play.diff.novice.desc'), ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="diff-name"><?= htmlspecialchars(t('play.diff.novice'), ENT_QUOTES, 'UTF-8') ?></span>
+                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="0"  data-mt="100"  data-novice="1" data-name="<?= e(t('play.diff.novice')) ?>"       data-elo="~600"  data-desc="<?= e(t('play.diff.novice.desc')) ?>">
+                        <span class="diff-name"><?= e(t('play.diff.novice')) ?></span>
                         <span class="diff-elo">~600</span>
                     </button>
-                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="0"  data-mt="200"  data-name="<?= htmlspecialchars(t('play.diff.beginner'), ENT_QUOTES, 'UTF-8') ?>"     data-elo="~1100" data-desc="<?= htmlspecialchars(t('play.diff.beginner.desc'), ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="diff-name"><?= htmlspecialchars(t('play.diff.beginner'), ENT_QUOTES, 'UTF-8') ?></span>
+                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="0"  data-mt="200"  data-name="<?= e(t('play.diff.beginner')) ?>"     data-elo="~1100" data-desc="<?= e(t('play.diff.beginner.desc')) ?>">
+                        <span class="diff-name"><?= e(t('play.diff.beginner')) ?></span>
                         <span class="diff-elo">~1100</span>
                     </button>
-                    <button type="button" role="radio" aria-checked="true" tabindex="0" data-level="5"  data-mt="500"  data-name="<?= htmlspecialchars(t('play.diff.casual'), ENT_QUOTES, 'UTF-8') ?>"       data-elo="~1500" data-desc="<?= htmlspecialchars(t('play.diff.casual.desc'), ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="diff-name"><?= htmlspecialchars(t('play.diff.casual'), ENT_QUOTES, 'UTF-8') ?></span>
+                    <button type="button" role="radio" aria-checked="true" tabindex="0" data-level="5"  data-mt="500"  data-name="<?= e(t('play.diff.casual')) ?>"       data-elo="~1500" data-desc="<?= e(t('play.diff.casual.desc')) ?>">
+                        <span class="diff-name"><?= e(t('play.diff.casual')) ?></span>
                         <span class="diff-elo">~1500</span>
                     </button>
-                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="10" data-mt="1000" data-name="<?= htmlspecialchars(t('play.diff.intermediate'), ENT_QUOTES, 'UTF-8') ?>" data-elo="~1900" data-desc="<?= htmlspecialchars(t('play.diff.intermediate.desc'), ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="diff-name"><?= htmlspecialchars(t('play.diff.intermediate'), ENT_QUOTES, 'UTF-8') ?></span>
+                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="10" data-mt="1000" data-name="<?= e(t('play.diff.intermediate')) ?>" data-elo="~1900" data-desc="<?= e(t('play.diff.intermediate.desc')) ?>">
+                        <span class="diff-name"><?= e(t('play.diff.intermediate')) ?></span>
                         <span class="diff-elo">~1900</span>
                     </button>
-                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="15" data-mt="1500" data-name="<?= htmlspecialchars(t('play.diff.strong'), ENT_QUOTES, 'UTF-8') ?>"       data-elo="~2300" data-desc="<?= htmlspecialchars(t('play.diff.strong.desc'), ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="diff-name"><?= htmlspecialchars(t('play.diff.strong'), ENT_QUOTES, 'UTF-8') ?></span>
+                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="15" data-mt="1500" data-name="<?= e(t('play.diff.strong')) ?>"       data-elo="~2300" data-desc="<?= e(t('play.diff.strong.desc')) ?>">
+                        <span class="diff-name"><?= e(t('play.diff.strong')) ?></span>
                         <span class="diff-elo">~2300</span>
                     </button>
-                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="20" data-mt="2500" data-name="<?= htmlspecialchars(t('play.diff.master'), ENT_QUOTES, 'UTF-8') ?>"       data-elo="~2700+" data-desc="<?= htmlspecialchars(t('play.diff.master.desc'), ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="diff-name"><?= htmlspecialchars(t('play.diff.master'), ENT_QUOTES, 'UTF-8') ?></span>
+                    <button type="button" role="radio" aria-checked="false" tabindex="-1" data-level="20" data-mt="2500" data-name="<?= e(t('play.diff.master')) ?>"       data-elo="~2700+" data-desc="<?= e(t('play.diff.master.desc')) ?>">
+                        <span class="diff-name"><?= e(t('play.diff.master')) ?></span>
                         <span class="diff-elo">~2700+</span>
                     </button>
                 </div>
-                <p class="play-difficulty-desc" id="play-difficulty-desc"><?= htmlspecialchars(t('play.diff.casual.desc'), ENT_QUOTES, 'UTF-8') ?></p>
+                <p class="play-difficulty-desc" id="play-difficulty-desc"><?= e(t('play.diff.casual.desc')) ?></p>
             </section>
 
         </aside>

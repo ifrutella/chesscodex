@@ -4,8 +4,7 @@
 /** @var string $baseUrl */
 /** @var string $siteUrl */
 $o       = $opening;
-$esc     = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc = $esc($baseUrl);
+$baseEsc = e($baseUrl);
 $island  = [
     'base'      => $baseUrl,
     'slug'      => $o['slug'],
@@ -27,12 +26,12 @@ ob_start();
 ?>
 <article class="train">
     <header class="play-header">
-        <span class="eco-tag"><?= $esc($o['eco']) ?></span>
-        <h1><?= $esc($o['name']) ?> trainer</h1>
+        <span class="eco-tag"><?= e($o['eco']) ?></span>
+        <h1><?= e($o['name']) ?> trainer</h1>
         <p class="parent-link">
-            <a href="<?= $baseEsc . $esc('/openings/' . $o['slug']) ?>">Back to the opening</a>,
-            <a href="<?= $baseEsc . $esc('/train') ?>">all openings to practice</a> or
-            <a href="<?= $baseEsc . $esc('/repertoire') ?>">my repertoire</a>
+            <a href="<?= $baseEsc . e('/openings/' . $o['slug']) ?>">Back to the opening</a>,
+            <a href="<?= $baseEsc . e('/train') ?>">all openings to practice</a> or
+            <a href="<?= $baseEsc . e('/repertoire') ?>">my repertoire</a>
         </p>
     </header>
     <div class="play-grid">
@@ -68,25 +67,25 @@ ob_start();
     </div>
 
     <section class="about-section train-about">
-        <h2>Practice the <?= $esc($o['name']) ?></h2>
+        <h2>Practice the <?= e($o['name']) ?></h2>
         <p>
-            <?php if ($lead !== null): ?><?= $esc($lead) ?><?php endif; ?>
+            <?php if ($lead !== null): ?><?= e($lead) ?><?php endif; ?>
             Play <?= $sideName ?>'s moves of the line
-            (<code><?= $esc(Opening::keepNumbers(trim((string) $o['pgn_moves']))) ?></code>) from memory, and the trainer plays
+            (<code><?= e(Opening::keepNumbers(trim((string) $o['pgn_moves']))) ?></code>) from memory, and the trainer plays
             <?= $otherName ?>'s replies; "Play the other side" turns it around.
         </p>
         <?php if (count($lines) > 1): ?>
         <p>
             "Drill all" adds the <?= number_format(count($lines) - 1) ?> named
             line<?= count($lines) === 2 ? '' : 's' ?> that continue it<?php if ($others): ?>, such as
-            <?= implode('; ', array_map(static fn (array $l): string => '<a href="' . $baseEsc . $esc('/openings/' . $l['slug']) . '">'
-                . $esc($l['name']) . '</a>', $others)) ?><?php endif; ?>.
+            <?= implode('; ', array_map(static fn (array $l): string => '<a href="' . $baseEsc . e('/openings/' . $l['slug']) . '">'
+                . e($l['name']) . '</a>', $others)) ?><?php endif; ?>.
         </p>
         <?php endif; ?>
         <p>
             Read about the line, its statistics on Lichess and Stockfish's evaluation on the
-            <a href="<?= $baseEsc . $esc('/openings/' . $o['slug']) ?>"><?= $esc($o['name']) ?> page</a>,
-            or pick another opening in the <a href="<?= $baseEsc . $esc('/train') ?>">opening trainer</a>.
+            <a href="<?= $baseEsc . e('/openings/' . $o['slug']) ?>"><?= e($o['name']) ?> page</a>,
+            or pick another opening in the <a href="<?= $baseEsc . e('/train') ?>">opening trainer</a>.
         </p>
     </section>
 </article>
@@ -109,27 +108,8 @@ $canonical = $siteUrl . $baseUrl . '/train/' . $o['slug'];
 // Indexed for the described openings, the ones /train lists; the other
 // lines' trainers would be the same page 3,500 times over.
 $noindex = empty($o['description']);
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'               => 'WebApplication',
-            'name'                => $o['name'] . ' trainer',
-            'url'                 => $canonical,
-            'description'         => $description,
-            'applicationCategory' => 'GameApplication',
-            'operatingSystem'     => 'Any',
-            'isAccessibleForFree' => true,
-            'inLanguage'          => 'en',
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Chess opening trainer', 'item' => $siteUrl . $baseUrl . '/train'],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => $o['name'] . ' trainer', 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::webApp($o['name'] . ' trainer', $canonical, $description),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['Chess opening trainer', $siteUrl . $baseUrl . '/train'], [$o['name'] . ' trainer', $canonical]),
+);
 require __DIR__ . '/layout.php';

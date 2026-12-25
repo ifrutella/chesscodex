@@ -327,22 +327,21 @@ class OpeningPage
         [$wPct, $dPct, $bPct] = $pcts;
         $plies      = (int) $o['move_count'];
         $childCount = count($children);
-        $nameEsc    = htmlspecialchars((string) $o['name'], ENT_QUOTES, 'UTF-8');
-        $ecoEsc     = htmlspecialchars((string) $o['eco'], ENT_QUOTES, 'UTF-8');
-        $movesEsc   = '<code class="opening-overview-moves">' . htmlspecialchars(trim((string) $o['pgn_moves']), ENT_QUOTES, 'UTF-8') . '</code>';
+        $nameEsc    = e($o['name']);
+        $ecoEsc     = e($o['eco']);
+        $movesEsc   = '<code class="opening-overview-moves">' . e(trim((string) $o['pgn_moves'])) . '</code>';
         $isGambit   = Opening::isGambit((string) $o['name']);
         // "Queen's Gambit Declined: …" and the like: named after a gambit that isn't taken.
         $isDeclined = !$isGambit && stripos((string) $o['name'], 'Gambit') !== false;
 
-        $h    = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
         $link = static fn (array $r, ?string $text = null): string =>
-            '<a href="' . $h($baseUrl . '/openings/' . $r['slug']) . '">' . $h($text ?? $r['name']) . '</a>';
+            '<a href="' . e($baseUrl . '/openings/' . $r['slug']) . '">' . e($text ?? $r['name']) . '</a>';
         $kind = $isGambit ? 'a gambit' : ($isDeclined ? 'a declined gambit' : null);
         $overview = [$parent
-            ? sprintf('<strong>%s</strong> (ECO %s, %s) is %s %s, reached after %s (%s).', $nameEsc, $ecoEsc, $h($ecoGroupLabel),
+            ? sprintf('<strong>%s</strong> (ECO %s, %s) is %s %s, reached after %s (%s).', $nameEsc, $ecoEsc, e($ecoGroupLabel),
                 $kind ?? 'a variation', ($kind ? 'in ' : 'of ') . Opening::article((string) $parent['name']) . $link($parent),
                 $movesEsc, Opening::movesLabel($plies))
-            : sprintf('<strong>%s</strong> (ECO %s, %s) is %s that starts %s.', $nameEsc, $ecoEsc, $h($ecoGroupLabel), $kind ?? 'a chess opening', $movesEsc)];
+            : sprintf('<strong>%s</strong> (ECO %s, %s) is %s that starts %s.', $nameEsc, $ecoEsc, e($ecoGroupLabel), $kind ?? 'a chess opening', $movesEsc)];
         if ($statsTotal > 0) {
             $sentence = sprintf('In %s rated Lichess games between players rated 1600 to 2500, White won %s%%, Black %s%% and %s%% were drawn.',
                 number_format($statsTotal), $wPct, $bPct, $dPct);
@@ -352,7 +351,7 @@ class OpeningPage
                 $whiteNext = $plies % 2 === 0;
                 $sentence .= sprintf(' %s most played move here is <strong>%s</strong>, in %d%% of those games.',
                     $whiteNext ? "White's" : "Black's",
-                    $h((intdiv($plies, 2) + 1) . ($whiteNext ? '. ' : '…') . $top['san']),
+                    e((intdiv($plies, 2) + 1) . ($whiteNext ? '. ' : '…') . $top['san']),
                     (int) round($topGames * 100 / $statsTotal));
             }
             if ($statsTotal < Opening::FEW_GAMES) $sentence .= ' That is too few games for the percentages to mean much.';
@@ -416,7 +415,7 @@ class OpeningPage
                 while (isset($usedSlugs[$slug])) $slug = $base . '-' . (++$n);
                 $usedSlugs[$slug] = true;
                 $toc[] = ['level' => $level, 'text' => $text, 'slug' => $slug];
-                return '<' . $level . ' id="' . htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') . '">' . $m[2] . '</' . $level . '>';
+                return '<' . $level . ' id="' . e($slug) . '">' . $m[2] . '</' . $level . '>';
             },
             $renderedDesc
         );
@@ -503,14 +502,9 @@ class OpeningPage
         // layout.php, including its ?v=.
         $ogImageUrl = $siteUrl . $baseUrl . '/og.php?slug=' . urlencode($o['slug']) . '&v=' . Opening::OG_VERSION;
 
-        $breadcrumbs = [
-            ['name' => t('site.name'), 'url' => $siteUrl . $baseUrl . '/'],
-            ['name' => 'ECO ' . $o['eco'], 'url' => $siteUrl . $baseUrl . '/eco/' . $o['eco']],
-        ];
-        if ($parent) {
-            $breadcrumbs[] = ['name' => $parent['name'], 'url' => $siteUrl . $baseUrl . '/openings/' . $parent['slug']];
-        }
-        $breadcrumbs[] = ['name' => $o['name'], 'url' => $canonical];
+        $steps = [['ECO ' . $o['eco'], $siteUrl . $baseUrl . '/eco/' . $o['eco']]];
+        if ($parent) $steps[] = [$parent['name'], $siteUrl . $baseUrl . '/openings/' . $parent['slug']];
+        $steps[] = [$o['name'], $canonical];
 
         $siteRootUrl  = $siteUrl . $baseUrl . '/';
         $publisherLd  = [
@@ -523,60 +517,47 @@ class OpeningPage
             ],
         ];
 
-        return [
-            '@context' => 'https://schema.org',
-            '@graph'   => [
-                [
-                    '@type'            => 'Article',
-                    'headline'         => $title,
-                    'name'             => $o['name'],
-                ] + ($aliases ? ['alternateName' => $aliases] : []) + [
-                    'description'      => $description,
-                    'url'              => $canonical,
-                    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonical],
-                    'image'            => [
-                        // The square diagram too: Google prefers several aspect ratios.
-                        ['@type' => 'ImageObject', 'url' => $diagramUrl, 'width' => 720, 'height' => 720],
-                        ['@type' => 'ImageObject', 'url' => $ogImageUrl, 'width' => 1200, 'height' => 630],
-                    ],
-                    'inLanguage'    => 'en',
-                    'articleSection'=> $ecoGroupLabel,
-                    'keywords'      => implode(', ', array_filter([
-                        $o['name'],
-                        $o['eco'],
-                        $ecoGroupLabel,
-                        'chess opening',
-                        'chess theory',
-                        $parent['name'] ?? null,
-                    ])),
-                    // Full ISO 8601 with offset — Google flags date-only values.
-                    // dateModified is when the Lichess numbers on the page were last
-                    // fetched: a real change, unlike "today" on every crawl.
-                    // The site went live on 2026-09-25.
-                    'datePublished' => '2026-09-25T12:00:00+02:00',
-                    'dateModified'  => $cachedAt !== null
-                        ? (new DateTimeImmutable($cachedAt))->format(DATE_ATOM)
-                        : '2026-09-25T12:00:00+02:00',
-                    'author'        => $publisherLd,
-                    'publisher'     => $publisherLd,
-                    'isPartOf'      => [
-                        '@type' => 'WebSite',
-                        'name'  => t('site.name'),
-                        'url'   => $siteRootUrl,
-                    ],
+        return JsonLd::graph(
+            [
+                '@type'            => 'Article',
+                'headline'         => $title,
+                'name'             => $o['name'],
+            ] + ($aliases ? ['alternateName' => $aliases] : []) + [
+                'description'      => $description,
+                'url'              => $canonical,
+                'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonical],
+                'image'            => [
+                    // The square diagram too: Google prefers several aspect ratios.
+                    ['@type' => 'ImageObject', 'url' => $diagramUrl, 'width' => 720, 'height' => 720],
+                    ['@type' => 'ImageObject', 'url' => $ogImageUrl, 'width' => 1200, 'height' => 630],
                 ],
-                [
-                    '@type' => 'BreadcrumbList',
-                    'itemListElement' => array_map(static function ($i, $b) {
-                        return [
-                            '@type'    => 'ListItem',
-                            'position' => $i + 1,
-                            'name'     => $b['name'],
-                            'item'     => $b['url'],
-                        ];
-                    }, array_keys($breadcrumbs), $breadcrumbs),
+                'inLanguage'    => 'en',
+                'articleSection'=> $ecoGroupLabel,
+                'keywords'      => implode(', ', array_filter([
+                    $o['name'],
+                    $o['eco'],
+                    $ecoGroupLabel,
+                    'chess opening',
+                    'chess theory',
+                    $parent['name'] ?? null,
+                ])),
+                // Full ISO 8601 with offset — Google flags date-only values.
+                // dateModified is when the Lichess numbers on the page were last
+                // fetched: a real change, unlike "today" on every crawl.
+                // The site went live on 2026-09-25.
+                'datePublished' => '2026-09-25T12:00:00+02:00',
+                'dateModified'  => $cachedAt !== null
+                    ? (new DateTimeImmutable($cachedAt))->format(DATE_ATOM)
+                    : '2026-09-25T12:00:00+02:00',
+                'author'        => $publisherLd,
+                'publisher'     => $publisherLd,
+                'isPartOf'      => [
+                    '@type' => 'WebSite',
+                    'name'  => t('site.name'),
+                    'url'   => $siteRootUrl,
                 ],
             ],
-        ];
+            JsonLd::breadcrumbs($siteUrl . $baseUrl, ...$steps),
+        );
     }
 }

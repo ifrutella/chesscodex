@@ -1,8 +1,7 @@
 <?php
 /** @var string $baseUrl */
 /** @var string $siteUrl */
-$esc     = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-$baseEsc = $esc($baseUrl);
+$baseEsc = e($baseUrl);
 ob_start();
 ?>
 <article class="ranking-page">
@@ -14,12 +13,12 @@ ob_start();
         <?php foreach (Rankings::LABELS as $path => $label):
             $side = preg_match('/^best-openings-for-(white|black)$/', $path, $m) ? $m[1] : null; ?>
             <li class="rankings-card">
-                <a class="rankings-card-title" href="<?= $baseEsc . $esc('/' . $path) ?>"><?= $esc($label) ?></a>
-                <p><?= $esc(Rankings::BLURBS[$path]) ?></p>
+                <a class="rankings-card-title" href="<?= $baseEsc . e('/' . $path) ?>"><?= e($label) ?></a>
+                <p><?= e(Rankings::BLURBS[$path]) ?></p>
                 <?php if ($side): ?>
                     <p class="rankings-card-levels"><span>By level:</span>
                         <?php foreach (LevelStats::LEVELS as $key => $l): ?>
-                            <a href="<?= $baseEsc . $esc('/best-openings-for-' . $side . '/' . $key) ?>"><?= $esc($l['label']) ?></a>
+                            <a href="<?= $baseEsc . e('/best-openings-for-' . $side . '/' . $key) ?>"><?= e($l['label']) ?></a>
                         <?php endforeach; ?>
                     </p>
                 <?php endif; ?>
@@ -32,23 +31,8 @@ $body        = ob_get_clean();
 $title       = 'Chess Opening Rankings from Lichess Games | Caissa Codex';
 $description = 'Best chess openings for White and for Black, the most popular openings and the most-played gambits, ranked from rated Lichess games.';
 $canonical   = $siteUrl . $baseUrl . '/rankings';
-$jsonLd = [
-    '@context' => 'https://schema.org',
-    '@graph'   => [
-        [
-            '@type'       => 'CollectionPage',
-            'name'        => 'Chess opening rankings',
-            'url'         => $canonical,
-            'description' => $description,
-            'inLanguage'  => 'en',
-        ],
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => t('site.name'), 'item' => $siteUrl . $baseUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Chess opening rankings', 'item' => $canonical],
-            ],
-        ],
-    ],
-];
+$jsonLd = JsonLd::graph(
+    JsonLd::page('CollectionPage', 'Chess opening rankings', $canonical, $description),
+    JsonLd::breadcrumbs($siteUrl . $baseUrl, ['Chess opening rankings', $canonical]),
+);
 require __DIR__ . '/layout.php';

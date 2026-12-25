@@ -8,20 +8,20 @@
  * @var string|null $nameSearchPlaceholder
  * @var string|null $nameSearchValue        text to start with; suggestions show at once
  */
-$nsId          = htmlspecialchars($nameSearchId, ENT_QUOTES, 'UTF-8');
+$nsId          = e($nameSearchId);
 $nsLabel       = $nameSearchLabel ?? null;
 $nsPlaceholder = $nameSearchPlaceholder ?? "Najdorf, Queen's Gambit, B20…";
 $nsValue       = (string) ($nameSearchValue ?? '');
 ?>
 <div class="name-search">
     <label for="<?= $nsId ?>-input" class="<?= $nsLabel === null ? 'visually-hidden' : 'name-search-label' ?>">
-        <?= htmlspecialchars($nsLabel ?? 'Search openings by name or ECO code', ENT_QUOTES, 'UTF-8') ?>
+        <?= e($nsLabel ?? 'Search openings by name or ECO code') ?>
     </label>
     <div class="name-search-field">
         <input type="search" id="<?= $nsId ?>-input" name="q"
                data-name-search="<?= $nsId ?>-results"
-               placeholder="<?= htmlspecialchars($nsPlaceholder, ENT_QUOTES, 'UTF-8') ?>"
-               <?php if ($nsValue !== ''): ?>value="<?= htmlspecialchars($nsValue, ENT_QUOTES, 'UTF-8') ?>" data-name-search-prefilled<?php endif; ?>
+               placeholder="<?= e($nsPlaceholder) ?>"
+               <?php if ($nsValue !== ''): ?>value="<?= e($nsValue) ?>" data-name-search-prefilled<?php endif; ?>
                autocomplete="off" spellcheck="false" enterkeyhint="search"
                role="combobox" aria-expanded="false" aria-autocomplete="list"
                aria-controls="<?= $nsId ?>-results">

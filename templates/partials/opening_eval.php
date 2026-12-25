@@ -18,12 +18,12 @@ if ($eval):
             <section class="engine-eval" aria-labelledby="engine-eval-title">
                 <h2 id="engine-eval-title" class="engine-eval-title">Engine evaluation</h2>
                 <p class="engine-eval-score">
-                    <span class="engine-eval-num" data-lean="<?= $lean > 0 ? 'white' : ($lean < 0 ? 'black' : 'equal') ?>"><?= htmlspecialchars($score, ENT_QUOTES, 'UTF-8') ?></span>
-                    <?= htmlspecialchars(EngineEval::verdict($eval), ENT_QUOTES, 'UTF-8') ?>
+                    <span class="engine-eval-num" data-lean="<?= $lean > 0 ? 'white' : ($lean < 0 ? 'black' : 'equal') ?>"><?= e($score) ?></span>
+                    <?= e(EngineEval::verdict($eval)) ?>
                 </p>
-                <?php if ($practice !== null): ?><p class="engine-eval-practice"><?= htmlspecialchars($practice, ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-                <p class="engine-eval-line">Best play: <span class="engine-eval-pv"><?= htmlspecialchars(EngineEval::lineText((string) $o['fen'], $eval['pv']), ENT_QUOTES, 'UTF-8') ?></span></p>
-                <p class="engine-eval-src"><small><?= htmlspecialchars($eval['engine'], ENT_QUOTES, 'UTF-8') ?>, depth <?= (int) $eval['depth'] ?>,
+                <?php if ($practice !== null): ?><p class="engine-eval-practice"><?= e($practice) ?></p><?php endif; ?>
+                <p class="engine-eval-line">Best play: <span class="engine-eval-pv"><?= e(EngineEval::lineText((string) $o['fen'], $eval['pv'])) ?></span></p>
+                <p class="engine-eval-src"><small><?= e($eval['engine']) ?>, depth <?= (int) $eval['depth'] ?>,
                     after the line's last move. Scores are in pawns, from White's side.</small></p>
             </section>
 <?php endif; ?>
