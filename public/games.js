@@ -1,4 +1,4 @@
-import { store } from './lib/game-ui.js';
+import { store } from './lib/store.js';
 import { signed } from './lib/games.js';
 
 // /games: what the visitor did today in each game, from what the game pages saved.

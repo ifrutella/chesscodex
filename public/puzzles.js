@@ -2,7 +2,9 @@ import { Chess } from '../vendor/chess.min.js';
 import { Chessground } from '../vendor/chessground.min.js';
 import { moveInput, boardText, describeBoard } from './lib/move-input.js';
 import { PUZZLE_START, puzzleRating, nearestBand, signed, themeLabel } from './lib/games.js';
-import { store, backToTop } from './lib/game-ui.js';
+import { backToTop } from './lib/game-ui.js';
+import { legalDests } from './lib/board.js';
+import { store } from './lib/store.js';
 
 // Puzzles (/puzzles): tactics from the Lichess puzzle database, without a
 // daily limit. A puzzle opens with the opponent's move and the visitor finds
@@ -41,15 +43,6 @@ if (node) {
     const typed = moveInput('pz-move', () => chess, (orig, dest, promotion) => { onMove(orig, dest, promotion); return ''; });
     const setBoardLabel = describeBoard($('pz-board'), 'pz-move');
 
-    function dests() {
-        const map = new Map();
-        for (const m of chess.moves({ verbose: true })) {
-            if (!map.has(m.from)) map.set(m.from, []);
-            map.get(m.from).push(m.to);
-        }
-        return map;
-    }
-
     // "24… Bxg3" for the last move, numbered from the puzzle's position.
     function lastLabel() {
         const last = chess.history({ verbose: true }).slice(-1)[0];
@@ -70,7 +63,7 @@ if (node) {
             turnColor: turn,
             check: chess.in_check(),
             lastMove: last ? [last.from, last.to] : undefined,
-            movable: { color: mine ? color : undefined, dests: mine ? dests() : new Map() },
+            movable: { color: mine ? color : undefined, dests: mine ? legalDests(chess) : new Map() },
         });
         typed.setEnabled(mine);
         setBoardLabel(boardText(lastLabel(), chess.fen()));

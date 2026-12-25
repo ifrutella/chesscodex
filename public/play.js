@@ -2,6 +2,9 @@ import { Chess } from '../vendor/chess.min.js';
 import { Chessground } from '../vendor/chessground.min.js';
 import { gamePgn, label } from './lib/helpers.js';
 import { moveInput, boardText, describeBoard } from './lib/move-input.js';
+import { legalDests } from './lib/board.js';
+import { copyToClipboard } from './lib/clipboard.js';
+import { store } from './lib/store.js';
 
 const dataNode = document.getElementById('play-data');
 if (dataNode) {
@@ -30,29 +33,23 @@ if (dataNode) {
     // the game-in-progress. Cleared when the user starts a new game.
     const SAVE_KEY = 'codex-play-' + (cfg.slug || location.pathname);
     function saveGame() {
-        try {
-            localStorage.setItem(SAVE_KEY, JSON.stringify({
-                pgn:   chess.pgn(),
-                color: userColor,
-                level: skillLevel,
-                mt:    moveTimeMs,
-                novice: noviceMode ? 1 : 0,
-                ts:    Date.now(),
-            }));
-        } catch { /* quota / privacy mode — silent failure is fine */ }
+        store.set(SAVE_KEY, {
+            pgn:   chess.pgn(),
+            color: userColor,
+            level: skillLevel,
+            mt:    moveTimeMs,
+            novice: noviceMode ? 1 : 0,
+            ts:    Date.now(),
+        });
     }
     function clearGame() { try { localStorage.removeItem(SAVE_KEY); } catch {} }
     function loadGame() {
-        try {
-            const raw = localStorage.getItem(SAVE_KEY);
-            if (!raw) return null;
-            const data = JSON.parse(raw);
-            if (!data || typeof data.pgn !== 'string') return null;
-            // Stale games (older than 30 days) are not restored — feels weird
-            // to re-open something you started a month ago.
-            if (data.ts && Date.now() - data.ts > 30 * 86400 * 1000) return null;
-            return data;
-        } catch { return null; }
+        const data = store.get(SAVE_KEY);
+        if (typeof data.pgn !== 'string') return null;
+        // Stale games (older than 30 days) are not restored — feels weird
+        // to re-open something you started a month ago.
+        if (data.ts && Date.now() - data.ts > 30 * 86400 * 1000) return null;
+        return data;
     }
     const savedGame = loadGame();
     if (savedGame) {
@@ -209,21 +206,6 @@ if (dataNode) {
 
     // ---------------- Board ---------------------------------------------------
     const boardEl = document.getElementById('play-board');
-    const ALL_SQUARES = (() => {
-        const out = [];
-        for (let r = 8; r >= 1; r--) for (const f of 'abcdefgh') out.push(f + r);
-        return out;
-    })();
-
-    function legalDests() {
-        const dests = new Map();
-        ALL_SQUARES.forEach((sq) => {
-            const moves = chess.moves({ square: sq, verbose: true });
-            if (moves.length > 0) dests.set(sq, moves.map((m) => m.to));
-        });
-        return dests;
-    }
-
     const board = Chessground(boardEl, {
         fen: chess.fen(),
         orientation: userColor,
@@ -231,7 +213,7 @@ if (dataNode) {
         movable: {
             free: false,
             color: userColor,
-            dests: legalDests(),
+            dests: legalDests(chess),
             showDests: true,
             events: { after: (orig, dest, meta) => onUserMove(orig, dest, typeof meta === 'string' ? meta : 'q') },
         },
@@ -274,7 +256,7 @@ if (dataNode) {
             lastMove: last ? [last.from, last.to] : undefined,
             movable: {
                 color: sideToMove === userColor ? userColor : undefined,
-                dests: sideToMove === userColor ? legalDests() : new Map(),
+                dests: sideToMove === userColor ? legalDests(chess) : new Map(),
             },
         });
         typed.setEnabled(sideToMove === userColor);
@@ -337,20 +319,8 @@ if (dataNode) {
     document.getElementById('play-copy-pgn').addEventListener('click', async (e) => {
         const btn = e.currentTarget;
         const text = gamePgn(openingSans.concat(chess.history()));
-        let ok;
-        try {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-        } catch {
-            // Denied (an embedded browser, a page without focus): try the old way.
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
-            document.body.appendChild(ta);
-            ta.select();
-            ok = document.execCommand('copy');
-            ta.remove();
-        }
+        let ok = true;
+        try { await copyToClipboard(text); } catch { ok = false; }
         btn.textContent = ok ? 'Copied' : 'Copy failed';
         setTimeout(() => { btn.textContent = 'Copy PGN'; }, 1500);
     });

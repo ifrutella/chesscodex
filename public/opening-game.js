@@ -2,7 +2,8 @@ import { Chess } from '../vendor/chess.min.js';
 import { Chessground } from '../vendor/chessground.min.js';
 import { gamePgn } from './lib/helpers.js';
 import { openingPoints, family, signed } from './lib/games.js';
-import { store, renderSummary, backToTop } from './lib/game-ui.js';
+import { renderSummary, backToTop } from './lib/game-ui.js';
+import { store } from './lib/store.js';
 
 // Guess the opening (/games/guess-the-opening): five lines a day. The moves
 // play out on the board and the visitor picks the line's name from four

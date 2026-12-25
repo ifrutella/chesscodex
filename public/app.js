@@ -2,6 +2,9 @@ import { Chess } from '../vendor/chess.min.js';
 import { Chessground } from '../vendor/chessground.min.js';
 import { moveNoOf, updatedLabel, barLabel, compactCount, label } from './lib/helpers.js';
 import { moveInput, boardText, describeBoard } from './lib/move-input.js';
+import { legalDests } from './lib/board.js';
+import { copyToClipboard } from './lib/clipboard.js';
+import { store } from './lib/store.js';
 
 // ----------------------------------------------------------------------
 // Recently viewed openings — passive browser-history-style log of the
@@ -14,21 +17,14 @@ const RecentHistory = (function () {
     const KEY = 'codex-recent';
     const MAX = 8;
     function load() {
-        try {
-            const raw = localStorage.getItem(KEY);
-            if (!raw) return [];
-            const data = JSON.parse(raw);
-            return Array.isArray(data) ? data.filter((x) => x && x.slug) : [];
-        } catch { return []; }
-    }
-    function save(list) {
-        try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); } catch {}
+        const data = store.get(KEY);
+        return Array.isArray(data) ? data.filter((x) => x && x.slug) : [];
     }
     function record(slug, name, eco) {
         if (!slug) return;
         const list = load().filter((x) => x.slug !== slug);
         list.unshift({ slug, name, eco, ts: Date.now() });
-        save(list);
+        store.set(KEY, list.slice(0, MAX));
     }
     return { load, record };
 })();
@@ -136,27 +132,6 @@ const Toast = (function () {
     onScroll();
 })();
 
-// Generic clipboard helper used by share + tools buttons.
-async function copyToClipboard(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-            await navigator.clipboard.writeText(text);
-            return;
-        } catch {
-            // Denied (an embedded browser, a page without focus): try the old way.
-        }
-    }
-    // execCommand fallback for older browsers / non-HTTPS dev contexts.
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    if (!ok) throw new Error('copy failed');
-}
-
 // "Copy citation" under the opening page.
 (function () {
     const btn = document.querySelector('[data-cite-copy]');
@@ -196,7 +171,7 @@ async function copyToClipboard(text) {
     const box = document.querySelector('.repertoire-toggle');
     if (!box) return;
     const KEY = 'codex-repertoire';
-    const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+    const read = () => store.get(KEY);
     const { slug, name, eco, pgn } = box.dataset;
     box.querySelectorAll('[data-repertoire-side]').forEach((btn) => {
         const side = btn.dataset.repertoireSide;
@@ -211,10 +186,9 @@ async function copyToClipboard(text) {
             const rep = read();
             const list = rep[side] || [];
             rep[side] = has() ? list.filter((l) => l.slug !== slug) : list.concat([{ slug, name, eco, pgn }]);
-            try {
-                localStorage.setItem(KEY, JSON.stringify(rep));
+            if (store.set(KEY, rep)) {
                 Toast.show((has() ? 'Added to your ' : 'Removed from your ') + sideName + ' repertoire');
-            } catch {
+            } else {
                 Toast.show('Your browser blocked local storage', 'error');
             }
             label();
@@ -404,19 +378,8 @@ if (!dataNode) {
 
     // Every legal move can be played: the line's next move steps along the
     // line, any other starts exploring from that position (see explore below).
-    const SQUARES = [];
-    for (let r = 8; r >= 1; r--) for (const f of 'abcdefgh') SQUARES.push(f + r);
-    function legalDests(fen) {
-        const c = new Chess(fen);
-        const dests = new Map();
-        SQUARES.forEach((sq) => {
-            const ms = c.moves({ square: sq, verbose: true });
-            if (ms.length) dests.set(sq, ms.map((m) => m.to));
-        });
-        return dests;
-    }
     function movableForPosition(i) {
-        return { color: turnColor(positions[i].fen), dests: legalDests(positions[i].fen) };
+        return { color: turnColor(positions[i].fen), dests: legalDests(new Chess(positions[i].fen)) };
     }
 
     // Exploring: moves played off the line, from the line's position `base`.
@@ -434,7 +397,7 @@ if (!dataNode) {
             fen,
             turnColor: turnColor(fen),
             lastMove: last ? [last.from, last.to] : undefined,
-            movable: { color: turnColor(fen), dests: legalDests(fen) },
+            movable: { color: turnColor(fen), dests: legalDests(c) },
         });
         moveListEl.querySelectorAll('button').forEach((b) => b.classList.remove('is-active'));
         if (prevBtn) prevBtn.disabled = false;

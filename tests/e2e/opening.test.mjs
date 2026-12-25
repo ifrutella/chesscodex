@@ -148,3 +148,30 @@ test('an opened opening appears under "pick up where you left off" on the home p
     assert.equal(await page.$eval('#home-recent', (s) => s.hidden), true);
   } finally { await page.close(); }
 });
+
+test('the copy buttons work with the clipboard API and, where it is refused, without it', async () => {
+  for (const denied of [false, true]) {
+    const page = await newPage(browser);
+    try {
+      await page.evaluateOnNewDocument((no) => {
+        window.copied = [];
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { if (no) throw new Error('denied'); window.copied.push(t); } } });
+        document.execCommand = () => { window.copied.push(document.activeElement.value); return true; };
+      }, denied);
+      await go(page, '/openings/sicilian-defense');
+      for (const btn of ['[data-share-copy]', '[data-tool-copy-pgn]', '[data-tool-copy-fen]', '[data-cite-copy]']) {
+        const before = await page.evaluate((sel) => { const n = window.copied.length; document.querySelector(sel).click(); return n; }, btn);
+        await page.waitForFunction((n) => window.copied.length > n, {}, before);
+      }
+      const [link, pgn, fen, cite] = await page.evaluate(() => window.copied);
+      assert.match(link, /\/openings\/sicilian-defense$/);
+      assert.equal(pgn.trim(), '1. e4 c5');
+      assert.equal(fen, at('e4', 'c5').fen());
+      assert.match(cite, /Sicilian Defense/);
+      await go(page, '/play/sicilian-defense');
+      await page.click('#play-copy-pgn');
+      await page.waitForFunction(() => document.getElementById('play-copy-pgn').textContent === 'Copied');
+      assert.match((await page.evaluate(() => window.copied))[0], /^1\. e4 c5/);
+    } finally { await page.close(); }
+  }
+});

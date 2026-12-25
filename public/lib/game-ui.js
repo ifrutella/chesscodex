@@ -1,11 +1,6 @@
-// Shared by the games pages: their results in localStorage, the day's summary
-// and its "Copy result" button.
+// Shared by the games pages: the day's summary and its "Copy result" button.
+import { copyToClipboard } from './clipboard.js';
 import { resultText, signed } from './games.js';
-
-export const store = {
-    get(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } },
-    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } },
-};
 
 // Copies `text`, then says "Copied" (or "Copy failed") in `status`, a role="status"
 // element next to the button, for two seconds. The button is never disabled:
@@ -15,7 +10,7 @@ const timers = new WeakMap();
 export async function copyText(button, status, text) {
     let message;
     try {
-        await navigator.clipboard.writeText(text);
+        await copyToClipboard(text);
         message = 'Copied';
     } catch {
         message = 'Copy failed';

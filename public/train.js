@@ -2,6 +2,8 @@ import { Chess } from '../vendor/chess.min.js';
 import { Chessground } from '../vendor/chessground.min.js';
 import { plain, label } from './lib/helpers.js';
 import { moveInput, boardText, describeBoard } from './lib/move-input.js';
+import { legalDests } from './lib/board.js';
+import { store } from './lib/store.js';
 
 // Opening trainer (/train/<slug>): the user plays one side of a line, the
 // other side's moves are played for them. Lines come from the page (this
@@ -13,11 +15,6 @@ const node = document.getElementById('train-data');
 if (node) {
     const cfg = JSON.parse(node.textContent);
     const $ = (id) => document.getElementById(id);
-    const store = {
-        get(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } },
-        set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } },
-    };
-
     const params = new URLSearchParams(location.search);
     const fromRepertoire = params.get('from') === 'repertoire';
     let color = cfg.color;
@@ -73,15 +70,6 @@ if (node) {
     const chess = new Chess();
     let line = null, sans = [], ply = 0, mistakes = 0, wrongHere = 0, busy = false;
 
-    function dests() {
-        const map = new Map();
-        for (const m of chess.moves({ verbose: true })) {
-            if (!map.has(m.from)) map.set(m.from, []);
-            map.get(m.from).push(m.to);
-        }
-        return map;
-    }
-
     const board = Chessground($('train-board'), {
         orientation: color,
         coordinates: true,
@@ -102,7 +90,7 @@ if (node) {
             fen: chess.fen(),
             turnColor: turn,
             lastMove: last ? [last.from, last.to] : undefined,
-            movable: { color: mine ? color : undefined, dests: mine ? dests() : new Map() },
+            movable: { color: mine ? color : undefined, dests: mine ? legalDests(chess) : new Map() },
         });
         typed.setEnabled(mine);
         const done = sans.length > 0 && ply >= sans.length;

@@ -1,7 +1,8 @@
 import { Chess } from '../vendor/chess.min.js';
 import { Chessground } from '../vendor/chessground.min.js';
 import { ratingPoints, signed, speedLabel } from './lib/games.js';
-import { store, renderSummary, backToTop } from './lib/game-ui.js';
+import { renderSummary, backToTop } from './lib/game-ui.js';
+import { store } from './lib/store.js';
 
 // Guess the rating (/games/guess-the-rating): five Lichess games a day. The
 // visitor steps through a game, guesses the players' average rating and scores

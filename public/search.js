@@ -1,6 +1,7 @@
 import { Chess } from '../vendor/chess.min.js';
 import { Chessground } from '../vendor/chessground.min.js';
 import { sanTokens, tryMove, guessCastling } from './lib/helpers.js';
+import { legalDests } from './lib/board.js';
 
 const dataNode = document.getElementById('search-data');
 if (dataNode) {
@@ -18,26 +19,6 @@ if (dataNode) {
     const continuationsTitle = continuationsEl.querySelector('h3').textContent;
 
     const turnColor = (c) => (c.turn() === 'w' ? 'white' : 'black');
-
-    // 64 algebraic squares — generated once, used to ask chess.js for
-    // legal moves per origin so chessground knows which squares are draggable.
-    const ALL_SQUARES = (() => {
-        const out = [];
-        const files = 'abcdefgh';
-        for (let r = 8; r >= 1; r--) for (const f of files) out.push(f + r);
-        return out;
-    })();
-
-    function legalDests(c) {
-        const dests = new Map();
-        ALL_SQUARES.forEach((sq) => {
-            const moves = c.moves({ square: sq, verbose: true });
-            if (moves.length > 0) {
-                dests.set(sq, moves.map((m) => m.to));
-            }
-        });
-        return dests;
-    }
 
     const board = Chessground(boardEl, {
         fen: chess.fen(),

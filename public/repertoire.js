@@ -2,12 +2,14 @@
 // "codex-repertoire": { white: [line], black: [line] }, line = { slug, name,
 // eco, pgn }), with remove buttons, a trainer link and a PGN download.
 
+import { store } from './lib/store.js';
+
 const root = document.getElementById('repertoire');
 if (root) {
     const base = root.dataset.base || '';
     const KEY = 'codex-repertoire';
-    const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-    const write = (rep) => { try { localStorage.setItem(KEY, JSON.stringify(rep)); } catch { /* private mode */ } };
+    const read = () => store.get(KEY);
+    const write = (rep) => store.set(KEY, rep);
 
     // After a removal: one line under that list naming the line, with a
     // button that puts it back where it was.
